@@ -41,13 +41,13 @@ export default function OctopusLineConseil() {
 
   const modes = {
     fr: [
-      { icon: "🎯", color: "#00bfff", title: "Mission directe", desc: "Un expert senior de notre réseau intervient directement chez vous — DSI, CDO, CTO ou RSSI/CISO de transition. Opérationnel sous 48h, niveau CODIR/COMEX/DG." },
-      { icon: "🤝", color: "#00ffd5", title: "Placement & Recrutement IT", desc: "Mise en relation entre entreprises et profils IT senior — DSI, CDO, RSSI/CISO, CTO, architectes, chefs de projet. Réseau qualifié, approche directe et ciblée." },
+      { icon: "🎯", color: "#00bfff", title: "Mission directe", desc: "Un expert senior de notre réseau intervient directement chez vous — DSI, CTO, CDAO ou RSSI/CISO de transition. Opérationnel sous 48h, niveau CODIR/COMEX/DG." },
+      { icon: "🤝", color: "#00ffd5", title: "Placement & Recrutement IT", desc: "Mise en relation entre entreprises et profils IT senior — DSI, CTO, CDAO, RSSI/CISO, architectes, chefs de projet. Réseau qualifié, approche directe et ciblée." },
       { icon: "🔗", color: "#ff9800", title: "Partenariat & Apporteur d'affaires", desc: "Collaboration avec cabinets partenaires (Pharos, IMT, Valtus, Reactive Executive...) — co-traitance, chargé de mission, apport d'affaires." },
     ],
     en: [
-      { icon: "🎯", color: "#00bfff", title: "Direct assignment", desc: "A senior expert from our network intervenes directly — interim CIO, CDO, CTO or CISO. Operational within 48h, Board level." },
-      { icon: "🤝", color: "#00ffd5", title: "IT Placement & Recruitment", desc: "Connecting companies with senior IT profiles — CIO, CDO, CISO, CTO, architects, project managers. Qualified network, direct approach." },
+      { icon: "🎯", color: "#00bfff", title: "Direct assignment", desc: "A senior expert from our network intervenes directly — interim CIO, CTO, CDAO or CISO. Operational within 48h, Board level." },
+      { icon: "🤝", color: "#00ffd5", title: "IT Placement & Recruitment", desc: "Connecting companies with senior IT profiles — CIO, CTO, CDAO, CISO, architects, project managers. Qualified network, direct approach." },
       { icon: "🔗", color: "#ff9800", title: "Partnership & Business Introduction", desc: "Collaboration with partner firms (Pharos, IMT, Valtus, Reactive Executive...) — co-delivery, sub-contracting, business referrals." },
     ]
   };
@@ -251,7 +251,7 @@ export default function OctopusLineConseil() {
             </span>
             <span style={{opacity:0.6}}>·</span>
             <span style={{whiteSpace:"nowrap"}}>
-              {lang==="fr"?"DSI · CDO · RSSI / CISO":"CIO · CDO · CISO · CTO"}
+              {lang==="fr"?"DSI · CTO · CDAO · RSSI / CISO":"CIO · CTO · CDAO · CISO"}
             </span>
           </div>
           <h1>{lang==="fr"?"Transformation SI, gestion de crise & management de transition.":"IT transformation, crisis management & interim leadership."}<br/><em>{lang==="fr"?"Opérationnel dès le premier jour.":"Operational from day one."}</em></h1>
@@ -291,16 +291,16 @@ export default function OctopusLineConseil() {
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie cybersécurité, NIS2, ISO 27001, gestion des risques et réponse aux incidents.":"Cybersecurity strategy, NIS2, ISO 27001, risk management and incident response."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(190,100,255,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>🗄️</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#c084fc"}}>CDO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#a78bfa",textTransform:"uppercase"}}>DIGITAL & IA</div></div></div>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>🤖</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#c084fc"}}>CDAO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#a78bfa",textTransform:"uppercase"}}>{lang==="fr"?"DATA & IA":"DATA & AI"}</div></div></div>
               <div style={{height:"2px",background:"rgba(190,100,255,0.5)",marginBottom:"12px"}}></div>
-              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Data, IA & Automatisation · Valeur, Innovation & Pilotage":"Data, AI & Automation · Value, Innovation & Leadership"}</div>
-              <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Valorisation donnée, stratégie data & IA, gouvernance, automatisation et création de valeur.":"Data valorization, data & AI strategy, governance, automation and value creation."}</div>
+              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"IA générative & agentique · Gouvernance IA & AI Act":"Generative & agentic AI · AI governance & AI Act"}</div>
+              <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie data & IA, comité IA, maîtrise du shadow AI, passage du POC à l'industrialisation. +15 à 20 % de productivité documentés.":"Data & AI strategy, AI committee, shadow AI control, from POC to production. +15 to 20% documented productivity."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(0,240,192,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>☁️</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#00f0c0"}}>CTO</div></div></div>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>☁️</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#00f0c0"}}>CTO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#00f0c0",textTransform:"uppercase"}}>{lang==="fr"?"CLOUD & ARCHITECTURE":"CLOUD & ARCHITECTURE"}</div></div></div>
               <div style={{height:"2px",background:"rgba(0,240,192,0.5)",marginBottom:"12px"}}></div>
-              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Architecture, Cloud & Delivery · Scalabilité, Intégration & Exécution":"Architecture, Cloud & Delivery · Scalability, Integration & Execution"}</div>
-              <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Architecture moderne, cloud & infrastructure, intégration des systèmes et excellence opérationnelle.":"Modern architecture, cloud & infrastructure, systems integration and operational excellence."}</div>
+              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Architecture, urbanisation & orchestration · Cloud, API & agents IA":"Architecture, enterprise design & orchestration · Cloud, APIs & AI agents"}</div>
+              <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Architecture et urbanisation du SI, cloud hybride (Azure), intégration et orchestration des API et des agents, excellence opérationnelle.":"Enterprise architecture, hybrid cloud (Azure), integration and orchestration of APIs and agents, operational excellence."}</div>
             </div>
           </div>
           <div className="tag-list">
@@ -750,7 +750,7 @@ export default function OctopusLineConseil() {
             </div>
           </div>
           <div style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"16px",flexWrap:"wrap",marginTop:"16px"}}>
-            <div style={{color:"rgba(255,255,255,0.5)",fontSize:"0.85rem"}}>{lang==="fr"?"Managers de transition · DSI / CIO · CDO · RSSI / CISO · CTO":"Interim Managers · CIO · CDO · CISO · CTO"}</div>
+            <div style={{color:"rgba(255,255,255,0.5)",fontSize:"0.85rem"}}>{lang==="fr"?"Managers de transition · DSI / CIO · CTO · CDAO · RSSI / CISO":"Interim Managers · CIO · CTO · CDAO · CISO"}</div>
             <button className="btn-primary" type="button" onClick={(e)=>{
               const section = (e.currentTarget as HTMLElement).closest('section');
               const get = (placeholder:string) => (section?.querySelector(`input[placeholder*="${placeholder}"], input[placeholder*="${placeholder.toLowerCase()}"]`) as HTMLInputElement)?.value || '';
@@ -995,7 +995,7 @@ export default function OctopusLineConseil() {
           <strong>Octopus <span style={{color:"#00bfff"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
         <div>© 2025 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"}</div>
-        <div style={{color:"rgba(255,255,255,0.3)"}}>DSI · CDO · CTO · RSSI · CISO · {lang==="fr"?"Sophia Antipolis · Monaco · Paris · International":"Sophia Antipolis · Monaco · Paris · International"}</div>
+        <div style={{color:"rgba(255,255,255,0.3)"}}>DSI · CTO · CDAO · RSSI · CISO · {lang==="fr"?"Sophia Antipolis · Monaco · Paris · International":"Sophia Antipolis · Monaco · Paris · International"}</div>
       </footer>
     </>
   );
