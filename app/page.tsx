@@ -346,15 +346,15 @@ export default function OctopusLineConseil() {
             </div>
           </div>
           <div className="tag-list">
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Management de Transition":"Interim Management"}</div>
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Schéma directeur":"IT Master Plan"}</div>
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Cloud & Architecture":"Cloud & Architecture"}</div>
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Direction de Programme":"Programme Direction"}</div>
-            <div className="tag" style={{borderColor:"#6fd3bd",color:"#000",background:"#6fd3bd",fontWeight:800}}>{lang==="fr"?"IA & Gouvernance IA":"AI & AI Governance"}</div>
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Green IT":"Green IT"}</div>
-            <div className="tag" style={{borderColor:"#6fd3bd",color:"#000",background:"#6fd3bd",fontWeight:800}}>{lang==="fr"?"Cybersécurité":"Cybersecurity"}</div>
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Fusion & M&A":"M&A"}</div>
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Gestion de Crise":"Crisis Management"}</div>
+            <div className="tag" style={{borderColor:"rgba(111,211,189,0.4)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Management de Transition":"Interim Management"}</div>
+            <div className="tag" style={{borderColor:"rgba(184,108,255,0.4)",color:"#b86cff",background:"rgba(184,108,255,0.06)"}}>{lang==="fr"?"Schéma directeur":"IT Master Plan"}</div>
+            <div className="tag" style={{borderColor:"rgba(40,156,255,0.4)",color:"#289cff",background:"rgba(40,156,255,0.06)"}}>{lang==="fr"?"Cloud & Architecture":"Cloud & Architecture"}</div>
+            <div className="tag" style={{borderColor:"rgba(255,152,0,0.4)",color:"#ff9800",background:"rgba(255,152,0,0.06)"}}>{lang==="fr"?"Direction de Programme":"Programme Direction"}</div>
+            <div className="tag" style={{borderColor:"rgba(0,255,213,0.55)",color:"#00ffd5",background:"rgba(0,255,213,0.16)",fontWeight:800}}>{lang==="fr"?"IA & Gouvernance IA":"AI & AI Governance"}</div>
+            <div className="tag" style={{borderColor:"rgba(53,255,156,0.4)",color:"#35ff9c",background:"rgba(53,255,156,0.06)"}}>{lang==="fr"?"Green IT":"Green IT"}</div>
+            <div className="tag" style={{borderColor:"rgba(255,77,77,0.55)",color:"#ff4d4d",background:"rgba(255,77,77,0.16)",fontWeight:800}}>{lang==="fr"?"Cybersécurité":"Cybersecurity"}</div>
+            <div className="tag" style={{borderColor:"rgba(184,108,255,0.4)",color:"#b86cff",background:"rgba(184,108,255,0.06)"}}>{lang==="fr"?"Fusion & M&A":"M&A"}</div>
+            <div className="tag" style={{borderColor:"rgba(255,107,107,0.4)",color:"#ff6b6b",background:"rgba(255,107,107,0.06)"}}>{lang==="fr"?"Gestion de Crise":"Crisis Management"}</div>
           </div>
           <div style={{background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:12,padding:"18px"}}>
             <p style={{fontSize:"0.78rem",color:"rgba(255,255,255,0.5)",lineHeight:1.7,marginBottom:"8px"}}>{lang==="fr"?"Missions directes ou via cabinets partenaires. Management de transition, transformation SI, gouvernance IT, cybersécurité, IA & Innovation.":"Direct assignments or partner firms. Interim management, IT transformation, IT governance, cybersecurity, AI & Innovation."}</p>
