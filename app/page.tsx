@@ -190,7 +190,7 @@ export default function OctopusLineConseil() {
       {/* NAV */}
       <nav>
         <div className="logo">
-          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={32} height={32} style={{flexShrink:0,borderRadius:"22%"}}/>
+          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={52} height={52} style={{flexShrink:0,borderRadius:"22%"}}/>
           <span style={{display:"flex",alignItems:"center",gap:"5px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff",fontWeight:800}}>Conseil</strong></span>
         </div>
         <div style={{display:"flex",alignItems:"center",gap:"18px",marginLeft:"auto"}}>
@@ -233,7 +233,7 @@ export default function OctopusLineConseil() {
         <div className="grid-bg"></div>
         <div style={{position:"relative",zIndex:2,maxWidth:"1280px",width:"100%",margin:"0 auto",textAlign:"left"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:"0.4rem"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={24} height={24} style={{flexShrink:0,borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={40} height={40} style={{flexShrink:0,borderRadius:"22%"}}/>
             <span style={{whiteSpace:"nowrap"}}>
               {lang==="fr"?"Manager de Transition":"Interim Management"}
             </span>
@@ -253,7 +253,7 @@ export default function OctopusLineConseil() {
         {/* HERO CARD */}
         <div className="hero-card reveal">
           <div style={{display:"flex",alignItems:"center",gap:"14px",marginBottom:"24px",paddingBottom:"18px",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={72} height={72} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:900,color:"#fff"}}>Octopus<span style={{color:"#6fd3bd"}}>Line</span> <strong>Conseil</strong></div>
               <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Cabinet · Executive IT Network"}</div>
@@ -307,7 +307,7 @@ export default function OctopusLineConseil() {
       <section id="modes" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"COMMENT NOUS INTERVENONS":"HOW WE WORK"}
           </div>
           <h2 className="section-title">{lang==="fr"?"Trois façons d'intervenir,":"Three ways to engage,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"une seule exigence : l'impact.":"one single requirement: impact."}</span></h2>
@@ -326,7 +326,7 @@ export default function OctopusLineConseil() {
       <section id="expertises" style={{alignItems:"center",background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
           <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1rem"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={52} height={52} style={{flexShrink:0,borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></div>
               <div style={{fontSize:"0.7rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Cabinet · Expert Network"}</div>
@@ -383,7 +383,7 @@ export default function OctopusLineConseil() {
       <section id="strategie" style={{background:"#030d1a",borderTop:"1px solid rgba(111,211,189,0.06)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"STRATÉGIE SI & GOUVERNANCE":"IT STRATEGY & GOVERNANCE"}
           </div>
           <h2 className="section-title">
@@ -484,7 +484,7 @@ export default function OctopusLineConseil() {
       <section id="ai" style={{background:"#020b18",borderTop:"1px solid rgba(111,211,189,0.06)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",color:"#00ffd5"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"IA & INNOVATION":"AI & INNOVATION"}
           </div>
           <h2 className="section-title">
@@ -639,7 +639,7 @@ export default function OctopusLineConseil() {
       <section id="cyber" style={{background:"#020409",borderTop:"1px solid rgba(255,80,80,0.08)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",color:"#ff6b6b"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"CYBERSÉCURITÉ & GOUVERNANCE":"CYBERSECURITY & GOVERNANCE"}
           </div>
           <h2 className="section-title">{lang==="fr"?"Cybersécurité & conformité":"Cybersecurity & compliance"}<br/><span style={{color:"#ff6b6b"}}>{lang==="fr"?"ne sont plus des options.":"are no longer optional."}</span></h2>
@@ -724,7 +724,7 @@ export default function OctopusLineConseil() {
       <section id="network" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 2rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"CABINETS PARTENAIRES & RÉSEAU EXECUTIVE":"PARTNER FIRMS & EXECUTIVE NETWORK"}
           </div>
           <h2 className="section-title">{lang==="fr"?"Missions directes,":"Direct assignments,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"cabinets partenaires &":"executive partner firms &"}</span><br/>{lang==="fr"?"réseau executive IT.":"executive IT network."}</h2>
@@ -781,7 +781,7 @@ export default function OctopusLineConseil() {
       <section id="methode" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"MÉTHODE & POSTURE":"METHOD & APPROACH"}
           </div>
           <h2 className="section-title">{lang==="fr"?"Notre méthode, votre impact.":"Our method, your impact."}</h2>
@@ -884,7 +884,7 @@ export default function OctopusLineConseil() {
       <section id="contact" style={{background:"#020817",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 2rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             CONTACT
           </div>
           <h2 className="section-title">{lang==="fr"?"Un besoin critique,":"A critical need,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"un projet stratégique ?":"a strategic project?"}</span></h2>
@@ -946,14 +946,14 @@ export default function OctopusLineConseil() {
               btn.disabled = true;
               btn.textContent = fr?"Envoi en cours...":"Sending...";
               btn.style.opacity="0.7";
-              const data = new FormData();
+              const data: Record<string,string> = {};
               section?.querySelectorAll('input[name],select[name],textarea[name]').forEach((el:any) => {
-                if (el.type === "checkbox") { if (el.checked) data.append(el.name, el.value); return; }
+                if (el.type === "checkbox") { if (el.checked) data[el.name] = el.value; return; }
                 const v = String(el.value ?? "").trim();
-                if (v) data.append(el.name, v.slice(0, 3000));
+                if (v) data[el.name] = v.slice(0, 3000);
               });
               try {
-                const res = await fetch("https://formspree.io/f/xgoqkywk", {method:"POST",body:data,headers:{"Accept":"application/json"}});
+                const res = await fetch("/api/contact", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
                 btn.disabled = false;
                 if(res.ok){
                   w.__olcLastSend = Date.now();
@@ -973,7 +973,7 @@ export default function OctopusLineConseil() {
 
       <footer style={{maxWidth:"1680px",width:"100%",margin:"0 auto"}}>
         <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
-          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,borderRadius:"22%"}}/>
+          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={44} height={44} style={{flexShrink:0,borderRadius:"22%"}}/>
           <strong>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
         <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a></div>
