@@ -26,7 +26,7 @@ export default function OctopusLineConseil() {
       { color: "#00ffd5", label: "🤖 DSI · IA & Automatisation", company: "Pharma multi-pays · 400M€ · 600 collaborateurs", result: "+15 à 20% productivité documentés en 6 mois", desc: "Migration SAP. Déploiement ChatGPT & Claude — cas d'usage métier (support, opérations, commercial). Automatisation 12 processus critiques via Make.com & n8n · API. LLM & copilots IA sur fonctions clés." },
       { color: "#00ffd5", label: "🤖 IA & Automatisation", company: "Promotion immobilière · 300M€", result: "+25% gain de temps documentés", desc: "Déploiement ChatGPT & Copilot sur fonctions support, opérations et commercial. Automatisation processus répétitifs via Make.com, Zapier & n8n · API. Conduite du changement incluse." },
       { color: "#ff9800", label: "DSI de Transition", company: "Assurance · 789M€", result: "DSI opérationnel J+1 · ITIL", desc: "Départ soudain du DSI. Remplacement en urgence, reprise SI, restructuration de l'organisation DSI, catalogue de services et gouvernance SI. Stabilisation équipes en 30 jours." },
-      { color: "#00bfff", label: "🎯 Pilotage Projet", company: "Assurance · 174M€", result: "Livraison dans les délais", desc: "Migration plateforme e-commerce & Extranet courtiers. Pilotage bout en bout, COPIL, reporting direction. Budget & délais respectés." },
+      { color: "#6fd3bd", label: "🎯 Pilotage Projet", company: "Assurance · 174M€", result: "Livraison dans les délais", desc: "Migration plateforme e-commerce & Extranet courtiers. Pilotage bout en bout, COPIL, reporting direction. Budget & délais respectés." },
     ],
     en: [
       { color: "#ff4d4d", label: "CISO", company: "Insurance ETI · €150M", result: "DPO appointed in 3 months", desc: "NIS2, ISO 27001, GDPR compliance. Full audit + security policy." },
@@ -35,18 +35,18 @@ export default function OctopusLineConseil() {
       { color: "#00ffd5", label: "🤖 CIO · AI & Automation", company: "Pharma multi-country · €400M · 600 users", result: "+15 to 20% productivity documented in 6 months", desc: "SAP migration. ChatGPT & Claude deployment — business use cases (support, ops, commercial). 12 critical processes automated via Make.com & n8n · API. LLM & AI copilots on key functions." },
       { color: "#00ffd5", label: "🤖 AI & Automation", company: "Real Estate · €300M", result: "+25% time savings documented", desc: "ChatGPT & Copilot deployment on support, operations and commercial teams. Repetitive process automation via Make.com, Zapier & n8n · API. Change management included." },
       { color: "#ff9800", label: "Interim CIO", company: "Insurance · €789M", result: "CIO operational day 1 · ITIL", desc: "Sudden departure of the CIO. Emergency replacement, IT takeover, IT organization restructuring, service catalogue and IT governance. Teams stabilized within 30 days." },
-      { color: "#00bfff", label: "🎯 Project Management", company: "Insurance · €174M", result: "On-time delivery", desc: "E-commerce & broker Extranet platform migration. End-to-end management, steering committee, exec reporting. Budget & deadlines met." },
+      { color: "#6fd3bd", label: "🎯 Project Management", company: "Insurance · €174M", result: "On-time delivery", desc: "E-commerce & broker Extranet platform migration. End-to-end management, steering committee, exec reporting. Budget & deadlines met." },
     ]
   };
 
   const modes = {
     fr: [
-      { icon: "🎯", color: "#00bfff", title: "Mission directe", desc: "Un expert senior de notre réseau intervient directement chez vous — DSI, CTO, CDAO ou RSSI/CISO de transition. Opérationnel sous 48h, niveau CODIR/COMEX/DG." },
+      { icon: "🎯", color: "#6fd3bd", title: "Mission directe", desc: "Un expert senior de notre réseau intervient directement chez vous — DSI, CTO, CDAO ou RSSI/CISO de transition. Opérationnel sous 48h, niveau CODIR/COMEX/DG." },
       { icon: "🤝", color: "#00ffd5", title: "Placement & Recrutement IT", desc: "Mise en relation entre entreprises et profils IT senior — DSI, CTO, CDAO, RSSI/CISO, architectes, chefs de projet. Réseau qualifié, approche directe et ciblée." },
       { icon: "🔗", color: "#ff9800", title: "Partenariat & Apporteur d'affaires", desc: "Collaboration avec cabinets partenaires (Pharos, IMT, Valtus, Reactive Executive...) — co-traitance, chargé de mission, apport d'affaires." },
     ],
     en: [
-      { icon: "🎯", color: "#00bfff", title: "Direct assignment", desc: "A senior expert from our network intervenes directly — interim CIO, CTO, CDAO or CISO. Operational within 48h, Board level." },
+      { icon: "🎯", color: "#6fd3bd", title: "Direct assignment", desc: "A senior expert from our network intervenes directly — interim CIO, CTO, CDAO or CISO. Operational within 48h, Board level." },
       { icon: "🤝", color: "#00ffd5", title: "IT Placement & Recruitment", desc: "Connecting companies with senior IT profiles — CIO, CTO, CDAO, CISO, architects, project managers. Qualified network, direct approach." },
       { icon: "🔗", color: "#ff9800", title: "Partnership & Business Introduction", desc: "Collaboration with partner firms (Pharos, IMT, Valtus, Reactive Executive...) — co-delivery, sub-contracting, business referrals." },
     ]
@@ -58,7 +58,7 @@ export default function OctopusLineConseil() {
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family: Inter, sans-serif; background: #020817; color: white; overflow-x: hidden; }
         html { scroll-behavior: smooth; }
-        :root { --blue:#00bfff; --bg:#020817; --card:#071120; --border:rgba(0,191,255,0.15); --muted:rgba(255,255,255,0.6); }
+        :root { --blue:#6fd3bd; --bg:#020817; --card:#071120; --border:rgba(111,211,189,0.15); --muted:rgba(255,255,255,0.6); }
 
         nav {
           position:fixed; top:0; left:0; right:0; z-index:100;
@@ -78,11 +78,11 @@ export default function OctopusLineConseil() {
           grid-template-columns:minmax(0,1.3fr) minmax(320px,560px);
           align-items:center; gap:24px; padding:7vw 4vw 5vw;
           max-width:1680px; margin:0 auto; position:relative;
-          background: radial-gradient(circle at top right, rgba(0,191,255,0.12), transparent 35%), linear-gradient(#020817,#020b18);
+          background: radial-gradient(circle at top right, rgba(111,211,189,0.12), transparent 35%), linear-gradient(#020817,#020b18);
         }
         .grid-bg {
           position:absolute; inset:0; pointer-events:none;
-          background-image: linear-gradient(rgba(0,191,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,191,255,0.04) 1px, transparent 1px);
+          background-image: linear-gradient(rgba(111,211,189,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(111,211,189,0.04) 1px, transparent 1px);
           background-size:60px 60px;
         }
         .hero h1 { font-size:clamp(2.8rem,7vw,5rem); line-height:0.95; letter-spacing:-0.05em; font-weight:900; margin-bottom:24px; }
@@ -105,7 +105,7 @@ export default function OctopusLineConseil() {
         .section-label { color:var(--blue); text-transform:uppercase; letter-spacing:0.12em; font-size:0.95rem; font-weight:900; margin-bottom:16px; line-height:1.5; }
         .section-sub { color:rgba(255,255,255,0.6); max-width:760px; line-height:1.8; margin-bottom:42px; }
 
-        .expertise-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:rgba(0,191,255,0.08); }
+        .expertise-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:rgba(111,211,189,0.08); }
         .expertise-card { background:#071120; padding:34px 24px; }
         .expertise-card h3 { font-size:1.05rem; margin:14px 0; font-weight:900; }
         .expertise-card p { color:rgba(255,255,255,0.58); line-height:1.7; font-size:0.9rem; }
@@ -124,7 +124,7 @@ export default function OctopusLineConseil() {
         .methode-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
         .step-item { display:flex; gap:1.5rem; padding:1.5rem 0; border-bottom:1px solid rgba(255,255,255,0.06); }
         .step-dot { width:10px; height:10px; border-radius:50%; background:var(--blue); flex-shrink:0; margin-top:4px; }
-        .step-line { width:1px; flex:1; background:rgba(0,191,255,0.15); margin-top:4px; }
+        .step-line { width:1px; flex:1; background:rgba(111,211,189,0.15); margin-top:4px; }
         .step-marker { display:flex; flex-direction:column; align-items:center; min-width:18px; }
 
         /* MISSIONS */
@@ -179,7 +179,7 @@ export default function OctopusLineConseil() {
           .kpi-row { grid-template-columns:1fr 1fr !important; }
           .kpi-row > div:nth-child(2) { border-right:none !important; }
           .kpi-row > div:nth-child(1),
-          .kpi-row > div:nth-child(2) { border-bottom:1px solid rgba(0,191,255,0.08) !important; }
+          .kpi-row > div:nth-child(2) { border-bottom:1px solid rgba(111,211,189,0.08) !important; }
         }
         @media(max-width:480px){
           .hero h1 { font-size:2rem; }
@@ -190,14 +190,8 @@ export default function OctopusLineConseil() {
       {/* NAV */}
       <nav>
         <div className="logo">
-          <svg width="32" height="32" viewBox="0 0 38 38" style={{flexShrink:0}}>
-            <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-            <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-            <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-            <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-          </svg>
-          <span style={{display:"flex",alignItems:"center",gap:"5px"}}>Octopus <span style={{color:"#00bfff"}}>Line</span> <strong style={{color:"#fff",fontWeight:800}}>Conseil</strong></span>
+          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={32} height={32} style={{flexShrink:0,borderRadius:"22%"}}/>
+          <span style={{display:"flex",alignItems:"center",gap:"5px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff",fontWeight:800}}>Conseil</strong></span>
         </div>
         <div style={{display:"flex",alignItems:"center",gap:"18px",marginLeft:"auto"}}>
           <div className="nav-links">
@@ -213,10 +207,10 @@ export default function OctopusLineConseil() {
             <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.65)"}}>
               <span style={{color:"#00ff9d"}}>●</span> {lang==="fr"?"Disponible sous 48h":"Available within 48h"}
             </div>
-            <a href="tel:+33623733484" className="nav-phone" style={{fontSize:"0.72rem",color:"#00bfff",fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"}}>📞 +33 (0)6 23 73 34 84</a>
+            <a href="tel:+33623733484" className="nav-phone" style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"}}>📞 +33 (0)6 23 73 34 84</a>
             <div style={{display:"flex",border:"1px solid rgba(255,255,255,0.08)",borderRadius:"4px",overflow:"hidden"}}>
-              <button onClick={()=>setLang("fr")} style={{background:lang==="fr"?"#00bfff":"transparent",color:lang==="fr"?"#000":"#fff",border:"none",padding:"8px 10px",fontWeight:800,cursor:"pointer"}}>FR</button>
-              <button onClick={()=>setLang("en")} style={{background:lang==="en"?"#00bfff":"transparent",color:lang==="en"?"#000":"#fff",border:"none",padding:"8px 10px",fontWeight:800,cursor:"pointer"}}>EN</button>
+              <button onClick={()=>setLang("fr")} style={{background:lang==="fr"?"#6fd3bd":"transparent",color:lang==="fr"?"#000":"#fff",border:"none",padding:"8px 10px",fontWeight:800,cursor:"pointer"}}>FR</button>
+              <button onClick={()=>setLang("en")} style={{background:lang==="en"?"#6fd3bd":"transparent",color:lang==="en"?"#000":"#fff",border:"none",padding:"8px 10px",fontWeight:800,cursor:"pointer"}}>EN</button>
             </div>
           </div>
 
@@ -226,26 +220,20 @@ export default function OctopusLineConseil() {
             {/* HERO */}
       <section id="transition" className="hero">
         <svg style={{position:"absolute",right:"4%",top:"50%",transform:"translateY(-50%)",width:"28vw",minWidth:"220px",maxWidth:"420px",opacity:0.08,zIndex:1}} viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="85" r="40" stroke="#00bfff" strokeWidth="1.5"/>
-          <ellipse cx="100" cy="88" rx="22" ry="26" fill="rgba(0,191,255,0.08)" stroke="#00bfff" strokeWidth="1"/>
-          <path d="M72 115 Q55 135 48 155" stroke="#00bfff" strokeWidth="1.2" fill="none"/>
-          <path d="M80 120 Q68 145 65 168" stroke="#00bfff" strokeWidth="1.2" fill="none"/>
-          <path d="M90 122 Q85 150 86 172" stroke="#00bfff" strokeWidth="1.2" fill="none"/>
-          <path d="M100 123 Q100 152 102 174" stroke="#00bfff" strokeWidth="1.2" fill="none"/>
-          <path d="M110 121 Q118 148 120 170" stroke="#00bfff" strokeWidth="1.2" fill="none"/>
-          <circle cx="91" cy="82" r="4" fill="#00bfff"/>
-          <circle cx="109" cy="82" r="4" fill="#00bfff"/>
+          <circle cx="100" cy="85" r="40" stroke="#6fd3bd" strokeWidth="1.5"/>
+          <ellipse cx="100" cy="88" rx="22" ry="26" fill="rgba(111,211,189,0.08)" stroke="#6fd3bd" strokeWidth="1"/>
+          <path d="M72 115 Q55 135 48 155" stroke="#6fd3bd" strokeWidth="1.2" fill="none"/>
+          <path d="M80 120 Q68 145 65 168" stroke="#6fd3bd" strokeWidth="1.2" fill="none"/>
+          <path d="M90 122 Q85 150 86 172" stroke="#6fd3bd" strokeWidth="1.2" fill="none"/>
+          <path d="M100 123 Q100 152 102 174" stroke="#6fd3bd" strokeWidth="1.2" fill="none"/>
+          <path d="M110 121 Q118 148 120 170" stroke="#6fd3bd" strokeWidth="1.2" fill="none"/>
+          <circle cx="91" cy="82" r="4" fill="#6fd3bd"/>
+          <circle cx="109" cy="82" r="4" fill="#6fd3bd"/>
         </svg>
         <div className="grid-bg"></div>
         <div style={{position:"relative",zIndex:2,maxWidth:"1280px",width:"100%",margin:"0 auto",textAlign:"left"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:"0.4rem"}}>
-            <svg width="24" height="24" viewBox="0 0 38 38" style={{flexShrink:0}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={24} height={24} style={{flexShrink:0,borderRadius:"22%"}}/>
             <span style={{whiteSpace:"nowrap"}}>
               {lang==="fr"?"Manager de Transition":"Interim Management"}
             </span>
@@ -265,22 +253,16 @@ export default function OctopusLineConseil() {
         {/* HERO CARD */}
         <div className="hero-card reveal">
           <div style={{display:"flex",alignItems:"center",gap:"14px",marginBottom:"24px",paddingBottom:"18px",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
-            <svg width="36" height="36" viewBox="0 0 38 38" style={{flexShrink:0}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={36} height={36} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
-              <div style={{fontSize:"1rem",fontWeight:900,color:"#fff"}}>Octopus<span style={{color:"#00bfff"}}>Line</span> <strong>Conseil</strong></div>
-              <div style={{fontSize:"0.65rem",fontWeight:700,color:"#00bfff",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Cabinet · Executive IT Network"}</div>
+              <div style={{fontSize:"1rem",fontWeight:900,color:"#fff"}}>Octopus<span style={{color:"#6fd3bd"}}>Line</span> <strong>Conseil</strong></div>
+              <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Cabinet · Executive IT Network"}</div>
             </div>
           </div>
           <div className="role-grid">
-            <div className="role-box" style={{border:"1px solid rgba(0,191,255,0.25)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>👤</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#00bfff"}}>{lang==="fr"?"DSI / CIO":"CIO"}</div></div></div>
-              <div style={{height:"2px",background:"rgba(0,191,255,0.5)",marginBottom:"12px"}}></div>
+            <div className="role-box" style={{border:"1px solid rgba(111,211,189,0.25)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>👤</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#6fd3bd"}}>{lang==="fr"?"DSI / CIO":"CIO"}</div></div></div>
+              <div style={{height:"2px",background:"rgba(111,211,189,0.5)",marginBottom:"12px"}}></div>
               <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Transformation IT & Gouvernance · Alignement Business & Performance":"IT Transformation & Governance · Business & Performance Alignment"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Alignement stratégie IT, gouvernance DSI, pilotage de la performance et gestion du portefeuille IT.":"IT strategy alignment, IT governance, performance management and IT portfolio."}</div>
             </div>
@@ -304,19 +286,19 @@ export default function OctopusLineConseil() {
             </div>
           </div>
           <div className="tag-list">
-            <div className="tag" style={{borderColor:"rgba(0,191,255,0.3)",color:"#00bfff",background:"rgba(0,191,255,0.06)"}}>🔄 {lang==="fr"?"Management de Transition":"Interim Management"}</div>
+            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>🔄 {lang==="fr"?"Management de Transition":"Interim Management"}</div>
             <div className="tag" style={{borderColor:"rgba(0,240,192,0.3)",color:"#00f0c0",background:"rgba(0,240,192,0.05)"}}>🚀 {lang==="fr"?"Transformation IT":"IT Transformation"}</div>
             <div className="tag" style={{borderColor:"rgba(0,240,192,0.3)",color:"#00f0c0",background:"rgba(0,240,192,0.05)"}}>🏛️ {lang==="fr"?"Organisation DSI":"IT Organization"}</div>
-            <div className="tag" style={{borderColor:"rgba(0,191,255,0.3)",color:"#00bfff",background:"rgba(0,191,255,0.06)"}}>🎯 {lang==="fr"?"Pilotage de Projet":"Project Management"}</div>
+            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>🎯 {lang==="fr"?"Pilotage de Projet":"Project Management"}</div>
             <div className="tag" style={{borderColor:"rgba(0,240,192,0.5)",color:"#00f0c0",background:"rgba(0,240,192,0.1)",fontWeight:700,border:"2px solid rgba(0,240,192,0.5)"}}>🤖 {lang==="fr"?"IA & Automatisation":"AI & Automation"}</div>
             <div className="tag" style={{borderColor:"rgba(0,240,192,0.5)",color:"#00f0c0",background:"rgba(0,240,192,0.1)",fontWeight:700,border:"2px solid rgba(0,240,192,0.5)"}}>📊 {lang==="fr"?"Data & Gouvernance":"Data & Governance"}</div>
             <div className="tag" style={{borderColor:"rgba(255,80,80,0.3)",color:"#ff7070",background:"rgba(255,80,80,0.05)"}}>🔒 {lang==="fr"?"Cybersécurité":"Cybersecurity"}</div>
-            <div className="tag" style={{borderColor:"rgba(0,191,255,0.3)",color:"#00bfff",background:"rgba(0,191,255,0.06)"}}>🔀 {lang==="fr"?"Fusion & M&A":"M&A"}</div>
+            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>🔀 {lang==="fr"?"Fusion & M&A":"M&A"}</div>
             <div className="tag" style={{borderColor:"rgba(255,80,80,0.3)",color:"#ff7070",background:"rgba(255,80,80,0.05)"}}>🚨 {lang==="fr"?"Gestion de Crise":"Crisis Management"}</div>
           </div>
-          <div style={{background:"rgba(0,191,255,0.04)",border:"1px solid rgba(0,191,255,0.1)",borderRadius:12,padding:"18px"}}>
+          <div style={{background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:12,padding:"18px"}}>
             <p style={{fontSize:"0.78rem",color:"rgba(255,255,255,0.5)",lineHeight:1.7,marginBottom:"8px"}}>{lang==="fr"?"Missions directes ou via cabinets partenaires. Management de transition, transformation SI, gouvernance IT, cybersécurité, IA & Innovation.":"Direct assignments or partner firms. Interim management, IT transformation, IT governance, cybersecurity, AI & Innovation."}</p>
-            <div style={{fontSize:"0.72rem",fontWeight:800,color:"#00bfff"}}>🌍 {lang==="fr"?"Sophia Antipolis · Monaco · Nice · Marseille · Suisse · Paris · International":"Sophia Antipolis · Monaco · French Riviera · Marseille · Switzerland · Paris · International"}</div>
+            <div style={{fontSize:"0.72rem",fontWeight:800,color:"#6fd3bd"}}>🌍 {lang==="fr"?"Sophia Antipolis · Monaco · Nice · Marseille · Suisse · Paris · International":"Sophia Antipolis · Monaco · French Riviera · Marseille · Switzerland · Paris · International"}</div>
           </div>
         </div>
       </section>
@@ -325,16 +307,10 @@ export default function OctopusLineConseil() {
       <section id="modes" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <svg width="28" height="28" viewBox="0 0 38 38" style={{flexShrink:0,marginRight:"0.5rem"}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"COMMENT NOUS INTERVENONS":"HOW WE WORK"}
           </div>
-          <h2 className="section-title">{lang==="fr"?"Trois façons d'intervenir,":"Three ways to engage,"}<br/><span style={{color:"#00bfff"}}>{lang==="fr"?"une seule exigence : l'impact.":"one single requirement: impact."}</span></h2>
+          <h2 className="section-title">{lang==="fr"?"Trois façons d'intervenir,":"Three ways to engage,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"une seule exigence : l'impact.":"one single requirement: impact."}</span></h2>
         </div>
         <div className="modes-grid reveal" style={{maxWidth:"1280px",margin:"0 auto 3rem"}}>
           {modes[lang].map((m,i)=>(
@@ -350,26 +326,20 @@ export default function OctopusLineConseil() {
       <section id="expertises" style={{alignItems:"center",background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
           <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1rem"}}>
-            <svg width="52" height="52" viewBox="0 0 38 38" style={{flexShrink:0}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={52} height={52} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
-              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff"}}>Octopus <span style={{color:"#00bfff"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></div>
-              <div style={{fontSize:"0.7rem",fontWeight:700,color:"#00bfff",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Cabinet · Expert Network"}</div>
+              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></div>
+              <div style={{fontSize:"0.7rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Cabinet · Expert Network"}</div>
             </div>
           </div>
-          <h2 className="section-title">{lang==="fr"?"Une pieuvre, huit tentacules.":"One octopus, eight tentacles."}<br/><span style={{color:"#00bfff"}}>{lang==="fr"?"Un interlocuteur unique.":"A single strategic partner."}</span></h2>
+          <h2 className="section-title">{lang==="fr"?"Une pieuvre, huit tentacules.":"One octopus, eight tentacles."}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"Un interlocuteur unique.":"A single strategic partner."}</span></h2>
           <p style={{fontSize:"1rem",lineHeight:1.8,color:"rgba(255,255,255,0.7)",maxWidth:"1100px",marginBottom:"3rem"}}>
             {lang==="fr"?"DSI de transition, transformation IT, cybersécurité, gouvernance, ERP, IA & Innovation — une approche pragmatique centrée business.":"Interim CIO leadership, IT transformation, cybersecurity, governance, ERP, AI & Innovation — a pragmatic business-driven approach."}
           </p>
         </div>
         <div style={{maxWidth:"1280px",margin:"0 auto",width:"100%",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"24px"}} className="expertises-grid reveal">
           {(lang==="fr"?[
-            {n:"01",t:"DSI de Transition",c:"#00bfff",i:"🏛️",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
+            {n:"01",t:"DSI de Transition",c:"#6fd3bd",i:"🏛️",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
             {n:"02",t:"Transformation SI",c:"#b86cff",i:"🚀",d:"Stratégie & feuille de route, modernisation SI, architecture, cloud, automatisation et amélioration continue."},
             {n:"03",t:"Cybersécurité",c:"#ff4d4d",i:"🔒",d:"Stratégie cybersécurité, conformité NIS2 & ISO 27001, gestion des risques et résilience."},
             {n:"04",t:"IA, Digital & Innovation",c:"#00ffd5",i:"🤖",d:"Cas d'usage IA, copilots, gouvernance IA, automatisation métier et transformation digitale."},
@@ -378,7 +348,7 @@ export default function OctopusLineConseil() {
             {n:"07",t:"Cabinets Partenaires",c:"#289cff",i:"🤝",d:"Réseau de cabinets partenaires, placement IT, missions stratégiques et management de transition."},
             {n:"08",t:"Réseau Executive IT",c:"#35ff9c",i:"🌐",d:"Experts CIO, CTO, CISO, directeurs de programme et leadership IT pour contextes complexes."}
           ]:[
-            {n:"01",t:"Interim CIO",c:"#00bfff",i:"🏛️",d:"Interim leadership, IT governance, restructuring and business alignment."},
+            {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"🏛️",d:"Interim leadership, IT governance, restructuring and business alignment."},
             {n:"02",t:"IT Transformation",c:"#b86cff",i:"🚀",d:"Roadmap, modernization, cloud, automation and continuous improvement."},
             {n:"03",t:"Cybersecurity",c:"#ff4d4d",i:"🔒",d:"Cybersecurity strategy, NIS2 compliance, risk management and resilience."},
             {n:"04",t:"AI, Digital & Innovation",c:"#00ffd5",i:"🤖",d:"AI use cases, copilots, AI governance, business automation and digital transformation."},
@@ -403,28 +373,22 @@ export default function OctopusLineConseil() {
           <div style={{display:"flex",flexWrap:"wrap",gap:"0.6rem"}}>
             {(lang==="fr"?["Stratégie des systèmes d'information","Gouvernance des SI","Architecture et urbanisation du SI","Direction de programme","Transformation digitale","ERP et CRM : SAP S/4HANA, Microsoft Dynamics 365, Salesforce","E-commerce et portails : Magento, PIM, DAM, PLM","Data Platform et MDM","IA générative et agentique : LLM et assistants IA internes, agents IA, RAG, automatisation (n8n, Make)","Cybersécurité et conformité : ISO 27001, NIS 2, RGPD, AI Act, PRA/PCA","Digital Workplace, infrastructures, cloud hybride et télécoms : Microsoft 365, Azure, datacenters, infogérance"]
             :["IT Strategy","IT Governance","Enterprise Architecture","Programme Management","Digital Transformation","ERP and CRM: SAP S/4HANA, Microsoft Dynamics 365, Salesforce","E-commerce and portals: Magento, PIM, DAM, PLM","Data Platform and MDM","Generative and agentic AI: LLMs and in-house AI assistants, AI agents, RAG, automation (n8n, Make)","Cybersecurity and compliance: ISO 27001, NIS 2, GDPR, AI Act, DRP/BCP","Digital Workplace, infrastructure, hybrid cloud and telecoms: Microsoft 365, Azure, data centres, managed services"]).map((d,i)=>(
-              <span key={i} style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.8)",border:"1px solid rgba(0,191,255,0.25)",background:"rgba(0,191,255,0.05)",borderRadius:"999px",padding:"0.45rem 0.9rem",lineHeight:1.4}}>{d}</span>
+              <span key={i} style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.8)",border:"1px solid rgba(111,211,189,0.25)",background:"rgba(111,211,189,0.05)",borderRadius:"999px",padding:"0.45rem 0.9rem",lineHeight:1.4}}>{d}</span>
             ))}
           </div>
         </div>
       </section>
 
             {/* STRATÉGIE SI & GOUVERNANCE */}
-      <section id="strategie" style={{background:"#030d1a",borderTop:"1px solid rgba(0,191,255,0.06)"}}>
+      <section id="strategie" style={{background:"#030d1a",borderTop:"1px solid rgba(111,211,189,0.06)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <svg width="28" height="28" viewBox="0 0 38 38" style={{flexShrink:0,marginRight:"0.5rem"}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"STRATÉGIE SI & GOUVERNANCE":"IT STRATEGY & GOVERNANCE"}
           </div>
           <h2 className="section-title">
             {lang==="fr"?"Schéma Directeur SI &":"IT Master Plan &"}<br/>
-            <span style={{color:"#00bfff"}}>{lang==="fr"?"Audit SI.":"IT Audit."}</span>
+            <span style={{color:"#6fd3bd"}}>{lang==="fr"?"Audit SI.":"IT Audit."}</span>
           </h2>
           <p className="section-sub">
             {lang==="fr"
@@ -436,12 +400,12 @@ export default function OctopusLineConseil() {
         <div className="two-col-grid reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",display:"grid",gridTemplateColumns:"1fr 1fr",gap:"2rem"}}>
 
           {/* Schéma Directeur SI */}
-          <div style={{background:"rgba(8,18,38,0.8)",border:"1px solid rgba(0,191,255,0.2)",borderRadius:"16px",padding:"2rem",borderTop:"3px solid #00bfff"}}>
+          <div style={{background:"rgba(8,18,38,0.8)",border:"1px solid rgba(111,211,189,0.2)",borderRadius:"16px",padding:"2rem",borderTop:"3px solid #6fd3bd"}}>
             <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1.5rem"}}>
               <span style={{fontSize:"2rem"}}>🗺️</span>
               <div>
                 <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Schéma Directeur SI":"IT Master Plan"}</div>
-                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#00bfff",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Aligner votre SI sur votre stratégie business":"Align your IT with your business strategy"}</div>
+                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Aligner votre SI sur votre stratégie business":"Align your IT with your business strategy"}</div>
               </div>
             </div>
             <div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
@@ -454,8 +418,8 @@ export default function OctopusLineConseil() {
                 {t:"IT Directional Plan",d:"Provide a 2 to 3-year vision of IT projects to plan, ensure functional consistency between them and deliver roadmaps."},
                 {t:"Master Plan Consistency",d:"Propose to management the consistency in PDI execution — arbitration, prioritization and project governance."},
               ]).map((item,i)=>(
-                <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"rgba(0,191,255,0.04)",border:"1px solid rgba(0,191,255,0.1)",borderRadius:"8px"}}>
-                  <span style={{color:"#00bfff",fontWeight:900,flexShrink:0,fontSize:"0.8rem"}}>→</span>
+                <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:"8px"}}>
+                  <span style={{color:"#6fd3bd",fontWeight:900,flexShrink:0,fontSize:"0.8rem"}}>→</span>
                   <div>
                     <div style={{fontSize:"0.82rem",fontWeight:700,color:"#fff",marginBottom:"0.25rem"}}>{item.t}</div>
                     <div style={{fontSize:"0.73rem",color:"rgba(255,255,255,0.45)",lineHeight:1.65}}>{item.d}</div>
@@ -498,7 +462,7 @@ export default function OctopusLineConseil() {
         </div>
 
         {/* KPIs */}
-        <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0",display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:0,background:"rgba(0,191,255,0.04)",border:"1px solid rgba(0,191,255,0.1)",borderRadius:"12px",overflow:"hidden"}}>
+        <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0",display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:0,background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:"12px",overflow:"hidden"}}>
           {(lang==="fr"?[
             {v:"30j",l:"Audit flash & diagnostic"},
             {v:"2-3 ans",l:"Vision PDI"},
@@ -508,8 +472,8 @@ export default function OctopusLineConseil() {
             {v:"2-3 yrs",l:"Master Plan vision"},
             {v:"CODIR/DG",l:"Gov. level"},
           ]).map((s,i,arr)=>(
-            <div key={i} style={{flex:1,padding:"1.5rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(0,191,255,0.1)":"none"}}>
-              <div style={{fontSize:"1.8rem",fontWeight:900,color:"#00bfff",lineHeight:1}}>{s.v}</div>
+            <div key={i} style={{flex:1,padding:"1.5rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(111,211,189,0.1)":"none"}}>
+              <div style={{fontSize:"1.8rem",fontWeight:900,color:"#6fd3bd",lineHeight:1}}>{s.v}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",textTransform:"uppercase",letterSpacing:"0.06em",marginTop:"0.3rem"}}>{s.l}</div>
             </div>
           ))}
@@ -517,16 +481,10 @@ export default function OctopusLineConseil() {
       </section>
 
             {/* IA & INNOVATION */}
-      <section id="ai" style={{background:"#020b18",borderTop:"1px solid rgba(0,191,255,0.06)"}}>
+      <section id="ai" style={{background:"#020b18",borderTop:"1px solid rgba(111,211,189,0.06)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",color:"#00ffd5"}}>
-            <svg width="28" height="28" viewBox="0 0 38 38" style={{flexShrink:0,marginRight:"0.5rem"}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"IA & INNOVATION":"AI & INNOVATION"}
           </div>
           <h2 className="section-title">
@@ -594,12 +552,12 @@ export default function OctopusLineConseil() {
         <div className="two-col-grid reveal" style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0",display:"grid",gridTemplateColumns:"1fr 1fr",gap:"2rem"}}>
 
           {/* Diagnostic IA */}
-          <div style={{background:"rgba(8,18,38,0.8)",border:"1px solid rgba(0,191,255,0.2)",borderRadius:"16px",padding:"2rem",borderTop:"3px solid #00bfff"}}>
+          <div style={{background:"rgba(8,18,38,0.8)",border:"1px solid rgba(111,211,189,0.2)",borderRadius:"16px",padding:"2rem",borderTop:"3px solid #6fd3bd"}}>
             <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1.5rem"}}>
               <span style={{fontSize:"2rem"}}>🔍</span>
               <div>
                 <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Diagnostic IA":"AI Diagnostic"}</div>
-                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#00bfff",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Où sont vos gains IA ?":"Where are your AI gains?"}</div>
+                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Où sont vos gains IA ?":"Where are your AI gains?"}</div>
               </div>
             </div>
             <div style={{display:"flex",flexDirection:"column",gap:"0.8rem"}}>
@@ -612,8 +570,8 @@ export default function OctopusLineConseil() {
                 {t:"Quick win identification",d:"Mapping processes with high AI potential. Fast ROI vs structural projects."},
                 {t:"Data quality & availability",d:"Data mapping, quality level, governance and technical prerequisites for AI."},
               ]).map((item,i)=>(
-                <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"rgba(0,191,255,0.04)",border:"1px solid rgba(0,191,255,0.1)",borderRadius:"8px"}}>
-                  <span style={{color:"#00bfff",fontWeight:900,flexShrink:0}}>→</span>
+                <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:"8px"}}>
+                  <span style={{color:"#6fd3bd",fontWeight:900,flexShrink:0}}>→</span>
                   <div>
                     <div style={{fontSize:"0.82rem",fontWeight:700,color:"#fff",marginBottom:"0.2rem"}}>{item.t}</div>
                     <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.65}}>{item.d}</div>
@@ -681,13 +639,7 @@ export default function OctopusLineConseil() {
       <section id="cyber" style={{background:"#020409",borderTop:"1px solid rgba(255,80,80,0.08)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",color:"#ff6b6b"}}>
-            <svg width="28" height="28" viewBox="0 0 38 38" style={{flexShrink:0,marginRight:"0.5rem"}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"CYBERSÉCURITÉ & GOUVERNANCE":"CYBERSECURITY & GOVERNANCE"}
           </div>
           <h2 className="section-title">{lang==="fr"?"Cybersécurité & conformité":"Cybersecurity & compliance"}<br/><span style={{color:"#ff6b6b"}}>{lang==="fr"?"ne sont plus des options.":"are no longer optional."}</span></h2>
@@ -722,19 +674,13 @@ export default function OctopusLineConseil() {
       <section id="network" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 2rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <svg width="28" height="28" viewBox="0 0 38 38" style={{flexShrink:0,marginRight:"0.5rem"}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"CABINETS PARTENAIRES & RÉSEAU EXECUTIVE":"PARTNER FIRMS & EXECUTIVE NETWORK"}
           </div>
-          <h2 className="section-title">{lang==="fr"?"Missions directes,":"Direct assignments,"}<br/><span style={{color:"#00bfff"}}>{lang==="fr"?"cabinets partenaires &":"executive partner firms &"}</span><br/>{lang==="fr"?"réseau executive IT.":"executive IT network."}</h2>
+          <h2 className="section-title">{lang==="fr"?"Missions directes,":"Direct assignments,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"cabinets partenaires &":"executive partner firms &"}</span><br/>{lang==="fr"?"réseau executive IT.":"executive IT network."}</h2>
           <p className="section-sub">{lang==="fr"?"Octopus Line Conseil développe un réseau de managers de transition, experts CIO/CISO/CTO et cabinets partenaires pour répondre rapidement aux contextes stratégiques, critiques ou de transformation.":"Octopus Line Conseil develops a network of interim executives, CIO/CISO/CTO experts and executive partner firms for strategic, transformation and critical environments."}</p>
         </div>
-        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(0,191,255,0.05)",border:"1px solid rgba(0,191,255,0.18)",borderRadius:"20px",padding:"32px"}}>
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(111,211,189,0.05)",border:"1px solid rgba(111,211,189,0.18)",borderRadius:"20px",padding:"32px"}}>
           <h3 style={{fontSize:"1.4rem",fontWeight:900,marginBottom:"20px"}}>{lang==="fr"?"Nous rejoindre":"Join our network"}</h3>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:"14px"}}>
             <input name="nom" placeholder={lang==="fr"?"Nom & prénom":"Full name"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
@@ -743,13 +689,13 @@ export default function OctopusLineConseil() {
             <input placeholder={lang==="fr"?"TJM souhaité":"Expected daily rate"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
           </div>
           <textarea placeholder={lang==="fr"?"Résumé de profil, missions, secteurs, ERP, cybersécurité, transformation, management de transition...":"Profile summary, missions, ERP, cybersecurity, transformation, interim leadership..."} style={{width:"100%",minHeight:"120px",marginTop:"14px",padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white",resize:"vertical"}}/>
-          <div style={{marginTop:"14px",padding:"14px",border:"1px dashed rgba(0,191,255,0.35)",borderRadius:"12px",background:"rgba(0,191,255,0.04)"}}>
-            <div style={{fontWeight:700,color:"#00bfff",fontSize:"0.88rem",marginBottom:"6px"}}>📎 {lang==="fr"?"Lien vers votre CV":"Link to your CV"}</div>
+          <div style={{marginTop:"14px",padding:"14px",border:"1px dashed rgba(111,211,189,0.35)",borderRadius:"12px",background:"rgba(111,211,189,0.04)"}}>
+            <div style={{fontWeight:700,color:"#6fd3bd",fontSize:"0.88rem",marginBottom:"6px"}}>📎 {lang==="fr"?"Lien vers votre CV":"Link to your CV"}</div>
             <div style={{fontSize:"0.75rem",color:"rgba(255,255,255,0.4)",marginBottom:"8px"}}>{lang==="fr"?"Partagez via LinkedIn, Google Drive ou Dropbox":"Share via LinkedIn, Google Drive or Dropbox"}</div>
-            <input type="url" placeholder={lang==="fr"?"https://linkedin.com/in/votre-profil ou Google Drive...":"https://linkedin.com/in/your-profile or Google Drive..."} style={{width:"100%",padding:"10px 12px",borderRadius:"8px",border:"1px solid rgba(0,191,255,0.2)",background:"#071120",color:"white",fontSize:"0.82rem"}}/>
+            <input type="url" placeholder={lang==="fr"?"https://linkedin.com/in/votre-profil ou Google Drive...":"https://linkedin.com/in/your-profile or Google Drive..."} style={{width:"100%",padding:"10px 12px",borderRadius:"8px",border:"1px solid rgba(111,211,189,0.2)",background:"#071120",color:"white",fontSize:"0.82rem"}}/>
             <div style={{display:"flex",gap:"6px",marginTop:"8px",flexWrap:"wrap"}}>
               {["💼 LinkedIn","📁 Google Drive","📦 Dropbox","🔗 Autre lien"].map(t=>(
-                <span key={t} style={{fontSize:"0.68rem",padding:"3px 8px",borderRadius:"12px",border:"0.5px solid rgba(0,191,255,0.2)",color:"#00bfff"}}>{t}</span>
+                <span key={t} style={{fontSize:"0.68rem",padding:"3px 8px",borderRadius:"12px",border:"0.5px solid rgba(111,211,189,0.2)",color:"#6fd3bd"}}>{t}</span>
               ))}
             </div>
           </div>
@@ -785,13 +731,7 @@ export default function OctopusLineConseil() {
       <section id="methode" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <svg width="28" height="28" viewBox="0 0 38 38" style={{flexShrink:0,marginRight:"0.5rem"}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             {lang==="fr"?"MÉTHODE & POSTURE":"METHOD & APPROACH"}
           </div>
           <h2 className="section-title">{lang==="fr"?"Notre méthode, votre impact.":"Our method, your impact."}</h2>
@@ -811,17 +751,17 @@ export default function OctopusLineConseil() {
               <div key={i} className="step-item">
                 <div className="step-marker"><div className="step-dot"></div>{i<arr.length-1&&<div className="step-line"></div>}</div>
                 <div>
-                  <div style={{fontSize:"0.65rem",fontWeight:700,color:"#00bfff",textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:"0.3rem"}}>{s.w}</div>
+                  <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:"0.3rem"}}>{s.w}</div>
                   <div style={{fontSize:"0.95rem",fontWeight:700,color:"#fff",marginBottom:"0.3rem"}}>{s.t}</div>
                   <div style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.5)",lineHeight:1.7}}>{s.b}</div>
                 </div>
               </div>
             ))}
-            <div style={{background:"rgba(0,191,255,0.05)",border:"1px solid rgba(0,191,255,0.15)",padding:"1.5rem",borderRadius:"8px",marginTop:"2rem"}}>
+            <div style={{background:"rgba(111,211,189,0.05)",border:"1px solid rgba(111,211,189,0.15)",padding:"1.5rem",borderRadius:"8px",marginTop:"2rem"}}>
               <blockquote style={{fontSize:"0.95rem",fontStyle:"italic",color:"rgba(255,255,255,0.65)",lineHeight:1.8,marginBottom:"0.8rem"}}>
                 &ldquo;{lang==="fr"?"La DSI ne doit pas être un centre de coûts — c'est un levier de croissance. Notre réseau transforme votre SI en avantage concurrentiel mesurable.":"IT should not be a cost center — it's a growth lever. Our network transforms your IT into measurable competitive advantage."}&rdquo;
               </blockquote>
-              <div style={{fontSize:"0.72rem",color:"#00bfff",fontWeight:600}}>— Octopus Line Conseil · {lang==="fr"?"Cabinet de Conseil & Management de Transition IT":"IT Consulting & Interim Management"}</div>
+              <div style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:600}}>— Octopus Line Conseil · {lang==="fr"?"Cabinet de Conseil & Management de Transition IT":"IT Consulting & Interim Management"}</div>
             </div>
           </div>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>
@@ -855,10 +795,10 @@ export default function OctopusLineConseil() {
           <div className="section-label" style={{marginBottom:"1.5rem"}}>{lang==="fr"?"MISSIONS DE CONSEIL ET DE MANAGEMENT DE TRANSITION":"CONSULTING & INTERIM MANAGEMENT ASSIGNMENTS"}</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:"1rem"}}>
             {(lang==="fr"?[
-              {c:"#00bfff",l:"Direction de programme",t:"Groupe international de cosmétique",b:["Appel d'offres TMA/TME sur 5 ans, multi-lots : co-pilotage de la réponse, de la due diligence à la soutenance","Cadrage du schéma directeur SI et de la roadmap ERP Groupe"]},
+              {c:"#6fd3bd",l:"Direction de programme",t:"Groupe international de cosmétique",b:["Appel d'offres TMA/TME sur 5 ans, multi-lots : co-pilotage de la réponse, de la due diligence à la soutenance","Cadrage du schéma directeur SI et de la roadmap ERP Groupe"]},
               {c:"#00ffd5",l:"Diagnostic & schéma directeur",t:"Groupe international d'arômes et parfums",b:["Diagnostic stratégique et audit de maturité du SI pour la Direction générale, sur 7 axes (applicatif, architecture, infrastructure, sécurité, organisation, gouvernance, data et IA)","Schéma directeur SI 2026-2030 présenté à la DG : gouvernance IT, organisation DSI, stratégie ERP, IA","Audit cybersécurité et plan de remédiation priorisé : accès, sauvegardes, PRA","Plan de mise en œuvre et roadmap projets : quick wins priorisés, scénarios ERP"]},
             ]:[
-              {c:"#00bfff",l:"Programme direction",t:"International cosmetics group",b:["5-year AMS/infrastructure outsourcing tender, multi-lot: co-led the bid, from due diligence to final presentation","Scoping of the IT master plan and Group ERP roadmap"]},
+              {c:"#6fd3bd",l:"Programme direction",t:"International cosmetics group",b:["5-year AMS/infrastructure outsourcing tender, multi-lot: co-led the bid, from due diligence to final presentation","Scoping of the IT master plan and Group ERP roadmap"]},
               {c:"#00ffd5",l:"Assessment & IT master plan",t:"International flavours & fragrances group",b:["Strategic IT assessment and maturity audit for executive management, across 7 dimensions (applications, architecture, infrastructure, security, organisation, governance, data & AI)","2026-2030 IT master plan presented to the CEO: IT governance, IT organisation, ERP strategy, AI","Cybersecurity audit and prioritised remediation plan: access, backups, disaster recovery","Implementation plan and project roadmap: prioritised quick wins, ERP scenarios"]},
             ]).map((m,i)=>(
               <div key={i} className="mission-card">
@@ -894,19 +834,13 @@ export default function OctopusLineConseil() {
       <section id="contact" style={{background:"#020817",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 2rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <svg width="28" height="28" viewBox="0 0 38 38" style={{flexShrink:0,marginRight:"0.5rem"}}>
-              <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-              <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-              <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-              <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            </svg>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
             CONTACT
           </div>
-          <h2 className="section-title">{lang==="fr"?"Un besoin critique,":"A critical need,"}<br/><span style={{color:"#00bfff"}}>{lang==="fr"?"un projet stratégique ?":"a strategic project?"}</span></h2>
+          <h2 className="section-title">{lang==="fr"?"Un besoin critique,":"A critical need,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"un projet stratégique ?":"a strategic project?"}</span></h2>
           <p className="section-sub">{lang==="fr"?"Direction générale, DSI, cabinets partenaires ou contexte critique : échangeons rapidement sur votre situation, vos enjeux de transformation ou vos besoins en management de transition.":"Executive management, CIO office, partner firms or critical environments: let's discuss your transformation, governance or interim leadership needs."}</p>
         </div>
-        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(0,191,255,0.04)",border:"1px solid rgba(0,191,255,0.15)",borderRadius:"18px",padding:"32px"}}>
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.15)",borderRadius:"18px",padding:"32px"}}>
           <h3 style={{fontSize:"1.4rem",fontWeight:900,marginBottom:"20px"}}>{lang==="fr"?"Échangez avec un expert":"Talk with an expert"}</h3>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:"14px"}}>
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{display:"none"}}/>
@@ -940,8 +874,8 @@ export default function OctopusLineConseil() {
           </label>
           <div style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"16px",flexWrap:"wrap",marginTop:"20px"}}>
             <div style={{display:"flex",alignItems:"center",gap:"1rem",flexWrap:"wrap"}}>
-              <a href="tel:+33623733484" style={{fontSize:"0.88rem",fontWeight:700,color:"#00bfff",textDecoration:"none"}}>📞 +33 (0)6 23 73 34 84</a>
-              <a href="mailto:contact@octopus-line-conseil.com" style={{fontSize:"0.88rem",fontWeight:700,color:"#00bfff",textDecoration:"none"}}>✉️ contact@octopus-line-conseil.com</a>
+              <a href="tel:+33623733484" style={{fontSize:"0.88rem",fontWeight:700,color:"#6fd3bd",textDecoration:"none"}}>📞 +33 (0)6 23 73 34 84</a>
+              <a href="mailto:contact@octopus-line-conseil.com" style={{fontSize:"0.88rem",fontWeight:700,color:"#6fd3bd",textDecoration:"none"}}>✉️ contact@octopus-line-conseil.com</a>
               <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.4)"}}>{lang==="fr"?"Sophia Antipolis · Monaco · Paris · International":"Sophia Antipolis · Monaco · Paris · International"}</div>
             </div>
             <button className="btn-primary" type="button" onClick={async (e)=>{
@@ -989,14 +923,8 @@ export default function OctopusLineConseil() {
 
       <footer style={{maxWidth:"1680px",width:"100%",margin:"0 auto"}}>
         <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
-          <svg width="28" height="28" viewBox="0 0 38 38" style={{flexShrink:0}}>
-            <text x="19" y="30" fontSize="28" textAnchor="middle">🐙</text>
-            <circle cx="14" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-            <circle cx="24" cy="15" r="2.2" fill="#000" opacity="0.9"/>
-            <circle cx="14.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-            <circle cx="24.7" cy="14.3" r="0.8" fill="white" opacity="0.95"/>
-          </svg>
-          <strong>Octopus <span style={{color:"#00bfff"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
+          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={28} height={28} style={{flexShrink:0,borderRadius:"22%"}}/>
+          <strong>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
         <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a></div>
         <div style={{color:"rgba(255,255,255,0.3)"}}>DSI · CTO · CDAO · RSSI · CISO · {lang==="fr"?"Sophia Antipolis · Monaco · Paris · International":"Sophia Antipolis · Monaco · Paris · International"}</div>
