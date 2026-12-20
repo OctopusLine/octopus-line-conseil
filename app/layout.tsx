@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Octopus Line Conseil · Transformation SI, gestion de crise & management de transition",
-  description: "Transformation SI, gestion de crise & management de transition. Opérationnel dès le premier jour.",
+  title: "Octopus Line Conseil · DSI de transition, expert IA et cybersécurité",
+  description: "Management de transition, direction de programme, IA, cloud et cybersécurité à Sophia Antipolis, Nice, Monaco et Aix-Marseille. Opérationnel dès le premier jour.",
 };
 
 export default function RootLayout({

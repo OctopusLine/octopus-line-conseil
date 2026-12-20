@@ -25,16 +25,16 @@ export default function OctopusLineConseil() {
       { color: "#ff4d4d", label: "RSSI / CISO", company: "ETI Assurance · 150M€", result: "DPO désigné en 3 mois (accompagnement)", desc: "Mise en conformité NIS2, ISO 27001, RGPD. Audit complet + PSSI." },
       { color: "#b86cff", label: "CDO · Post-Fusion M&A", company: "Immobilier · 300M€", result: "-30% délais de traitement", desc: "Harmonisation Data Hub 4 ERP, Cloud Azure, carve-out SI." },
       { color: "#ff9800", label: "Gestion de Crise", company: "Énergie · 65M€", result: "100M€ levés · Continuité garantie", desc: "Crise COVID, PRA déployé sous 48h, levée de capital réussie." },
-      { color: "#00ffd5", label: "🤖 DSI · IA & Automatisation", company: "Pharma multi-pays · 400M€ · 600 collaborateurs", result: "+15 à 20% productivité documentés en 6 mois", desc: "Migration SAP. Déploiement ChatGPT & Claude — cas d'usage métier (support, opérations, commercial). Automatisation 12 processus critiques via Make.com & n8n · API. LLM & copilots IA sur fonctions clés." },
-      { color: "#00ffd5", label: "🤖 IA & Automatisation", company: "Promotion immobilière · 300M€", result: "+25% gain de temps documentés", desc: "Déploiement ChatGPT & Copilot sur fonctions support, opérations et commercial. Automatisation processus répétitifs via Make.com, Zapier & n8n · API. Conduite du changement incluse." },
-      { color: "#ff9800", label: "DSI de Transition", company: "Assurance · 789M€", result: "DSI opérationnel J+1 · ITIL", desc: "Départ soudain du DSI. Remplacement en urgence, reprise SI, restructuration de l'organisation DSI, catalogue de services et gouvernance SI. Stabilisation équipes en 30 jours." },
+      { color: "#00ffd5", label: "🤖 DSI · IA & Automatisation", company: "Pharma multi-pays · 400M€ · 600 collaborateurs", result: "+15 à 20 % de productivité, documentés en 6 mois", desc: "Migration SAP. Déploiement ChatGPT & Claude — cas d'usage métier (support, opérations, commercial). Automatisation 12 processus critiques via Make.com & n8n · API. LLM & copilots IA sur fonctions clés." },
+      { color: "#00ffd5", label: "🤖 IA & Automatisation", company: "Promotion immobilière · 300M€", result: "+25 % de gain de temps, documenté", desc: "Déploiement ChatGPT & Copilot sur fonctions support, opérations et commercial. Automatisation processus répétitifs via Make.com, Zapier & n8n · API. Conduite du changement incluse." },
+      { color: "#ff9800", label: "DSI de Transition", company: "Assurance · 789M€", result: "DSI opérationnel J+1 · ITIL", desc: "Départ soudain du DSI. Remplacement en urgence, reprise SI, restructuration de l'organisation DSI, catalogue de services et gouvernance SI. Stabilisation des équipes en 30 jours." },
       { color: "#6fd3bd", label: "🎯 Pilotage Projet", company: "Assurance · 174M€", result: "Livraison dans les délais", desc: "Migration plateforme e-commerce & Extranet courtiers. Pilotage bout en bout, COPIL, reporting direction. Budget & délais respectés." },
     ],
     en: [
-      { color: "#ff4d4d", label: "CISO", company: "Insurance ETI · €150M", result: "DPO appointed in 3 months (support)", desc: "NIS2, ISO 27001, GDPR compliance. Full audit + security policy." },
-      { color: "#b86cff", label: "CDO · Post M&A", company: "Real Estate · €300M", result: "-30% processing delays", desc: "Data Hub harmonization across 4 ERPs, Azure Cloud, SI carve-out." },
+      { color: "#ff4d4d", label: "CISO", company: "Insurance mid-cap · €150M", result: "DPO appointed in 3 months (support)", desc: "NIS2, ISO 27001, GDPR compliance. Full audit + security policy." },
+      { color: "#b86cff", label: "CDO · Post M&A", company: "Real Estate · €300M", result: "-30% processing delays", desc: "Data Hub harmonization across 4 ERPs, Azure Cloud, IT carve-out." },
       { color: "#ff9800", label: "Crisis Management", company: "Energy · €65M", result: "€100M raised · Continuity guaranteed", desc: "COVID crisis, DRP deployed within 48h, successful capital raise." },
-      { color: "#00ffd5", label: "🤖 CIO · AI & Automation", company: "Pharma multi-country · €400M · 600 users", result: "+15 to 20% productivity documented in 6 months", desc: "SAP migration. ChatGPT & Claude deployment — business use cases (support, ops, commercial). 12 critical processes automated via Make.com & n8n · API. LLM & AI copilots on key functions." },
+      { color: "#00ffd5", label: "🤖 CIO · AI & Automation", company: "Pharma multi-country · €400M · 600 employees", result: "+15 to 20% productivity documented in 6 months", desc: "SAP migration. ChatGPT & Claude deployment — business use cases (support, ops, commercial). 12 critical processes automated via Make.com & n8n · API. LLM & AI copilots on key functions." },
       { color: "#00ffd5", label: "🤖 AI & Automation", company: "Real Estate · €300M", result: "+25% time savings documented", desc: "ChatGPT & Copilot deployment on support, operations and commercial teams. Repetitive process automation via Make.com, Zapier & n8n · API. Change management included." },
       { color: "#ff9800", label: "Interim CIO", company: "Insurance · €789M", result: "CIO operational day 1 · ITIL", desc: "Sudden departure of the CIO. Emergency replacement, IT takeover, IT organization restructuring, service catalogue and IT governance. Teams stabilized within 30 days." },
       { color: "#6fd3bd", label: "🎯 Project Management", company: "Insurance · €174M", result: "On-time delivery", desc: "E-commerce & broker Extranet platform migration. End-to-end management, steering committee, exec reporting. Budget & deadlines met." },
@@ -245,7 +245,7 @@ export default function OctopusLineConseil() {
             </span>
           </div>
           <h1>{lang==="fr"?"DSI de transition, expert IA et cybersécurité.":"Interim CIO, AI and cybersecurity expert."}<br/><em>{lang==="fr"?"Sur place, opérationnel dès le premier jour.":"On site, operational from day one."}</em></h1>
-          <p>{lang==="fr"?"Management de transition, direction de programme, cloud et cybersécurité pour les ETI et les groupes de Sophia Antipolis, Nice, Monaco et Aix-Marseille. 20 ans de direction SI en CODIR, des budgets de 3,5 à 27 M€ et des gains de productivité par l'IA mesurés en production.":"Interim management, programme direction, cloud and cybersecurity for mid-sized companies and groups in Sophia Antipolis, Nice, Monaco and Aix-Marseille. 20 years leading IT at executive-committee level, budgets from €3.5M to €27M, and AI productivity gains measured in production."}</p>
+          <p>{lang==="fr"?"Management de transition, direction de programme, transformation SI et cloud pour les ETI et les groupes de Sophia Antipolis, Nice, Monaco et Aix-Marseille. 20 ans de direction SI en CODIR, des budgets de 3,5 à 27 M€ et des gains de productivité par l'IA mesurés en production.":"Interim management, programme direction, IT transformation and cloud for mid-sized companies and groups in Sophia Antipolis, Nice, Monaco and Aix-Marseille. 20 years leading IT at executive-committee level, budgets from €3.5M to €27M, and AI productivity gains measured in production."}</p>
           <div className="buttons">
             <button className="btn-primary" onClick={()=>document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}>{lang==="fr"?"Échangez avec un expert →":"Talk with an expert →"}</button>
             <button className="btn-secondary" style={{border:"1px solid rgba(255,255,255,0.2)",color:"white",padding:"14px 24px",borderRadius:"4px",cursor:"pointer",background:"transparent"}} onClick={()=>document.getElementById('expertises')?.scrollIntoView({behavior:'smooth'})}>{lang==="fr"?"Découvrir les expertises":"Discover expertise"}</button>
@@ -266,13 +266,13 @@ export default function OctopusLineConseil() {
             <div className="role-box" style={{border:"1px solid rgba(111,211,189,0.25)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
               <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>👤</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#6fd3bd"}}>{lang==="fr"?"DSI / CIO":"CIO"}</div></div></div>
               <div style={{height:"2px",background:"rgba(111,211,189,0.5)",marginBottom:"12px"}}></div>
-              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Transformation IT & Gouvernance · Alignement Business & Performance":"IT Transformation & Governance · Business & Performance Alignment"}</div>
+              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Transformation SI & gouvernance · Alignement métier & performance":"IT Transformation & Governance · Business & Performance Alignment"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Alignement stratégie IT, gouvernance DSI, pilotage de la performance et gestion du portefeuille IT.":"IT strategy alignment, IT governance, performance management and IT portfolio."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(255,80,80,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
               <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>🛡️</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#ff6060"}}>{lang==="fr"?"RSSI / CISO":"CISO"}</div></div></div>
               <div style={{height:"2px",background:"rgba(255,80,80,0.5)",marginBottom:"12px"}}></div>
-              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Cybersécurité, Résilience & Risk Management":"Cybersecurity, Resilience & Risk Management"}</div>
+              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Cybersécurité, résilience & gestion des risques":"Cybersecurity, Resilience & Risk Management"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie cybersécurité, NIS2, ISO 27001, gestion des risques et réponse aux incidents.":"Cybersecurity strategy, NIS2, ISO 27001, risk management and incident response."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(190,100,255,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
@@ -335,7 +335,7 @@ export default function OctopusLineConseil() {
             <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></div>
-              <div style={{fontSize:"0.7rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Cabinet · Expert Network"}</div>
+              <div style={{fontSize:"0.7rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Firm · Expert Network"}</div>
             </div>
           </div>
           <h2 className="section-title">{lang==="fr"?"Une pieuvre, huit tentacules.":"One octopus, eight tentacles."}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"Un interlocuteur unique.":"A single strategic partner."}</span></h2>
@@ -479,7 +479,7 @@ export default function OctopusLineConseil() {
           ]:[
             {v:"30d",l:"Flash assessment"},
             {v:"3 yrs",l:"IT trajectory"},
-            {v:"CODIR/DG",l:"Gov. level"},
+            {v:"Board",l:"Gov. level"},
           ]).map((s,i,arr)=>(
             <div key={i} style={{flex:1,padding:"1.5rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(111,211,189,0.1)":"none"}}>
               <div style={{fontSize:"1.8rem",fontWeight:900,color:"#6fd3bd",lineHeight:1}}>{s.v}</div>
@@ -543,7 +543,7 @@ export default function OctopusLineConseil() {
         <div className="ia-cards-grid reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"1px",background:"rgba(0,255,213,0.06)"}}>
           {(lang==="fr"?[
             {t:"Data First",i:"📊",d:"Gouvernance & qualité de la donnée avant tout. Architecture data, Data Platform, BI & Analytics au service de la performance."},
-            {t:"IA & LLM",i:"🤖",d:"Déploiement IA générative, LLM, copilots métier. Cas d'usage concrets, mesurés, +15 à 20% de productivité documentés."},
+            {t:"IA & LLM",i:"🤖",d:"Déploiement IA générative, LLM, copilots métier. Cas d'usage concrets, mesurés, +15 à 20 % de productivité documentés."},
             {t:"Automatisation",i:"🔄",d:"Agents IA, n8n, Make, workflows intelligents. Automatisation des processus métier répétitifs pour libérer la valeur humaine."},
             {t:"Gouvernance IA",i:"🏛️",d:"Cadre éthique, gestion des risques IA, conformité réglementaire et adoption responsable dans l'entreprise."}
           ]:[
@@ -635,7 +635,7 @@ export default function OctopusLineConseil() {
           ]:[
             {v:"30d",l:"Flash diagnostic"},
             {v:"12 months",l:"AI roadmap"},
-            {v:"CODIR/DG",l:"Gov. level"},
+            {v:"Board",l:"Gov. level"},
             {v:"+15-20%",l:"Documented productivity"},
           ]).map((s,i,arr)=>(
             <div key={i} style={{padding:"1rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(0,255,213,0.1)":"none"}}>
@@ -689,7 +689,7 @@ export default function OctopusLineConseil() {
               <span style={{fontSize:"2rem"}}>🔍</span>
               <div>
                 <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Diagnostic cyber & conformité":"Cyber & compliance assessment"}</div>
-                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#ff6b6b",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Où en êtes-vous face à NIS2 et compagnie":"Where you stand on NIS2 and beyond"}</div>
+                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#ff6b6b",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Où en êtes-vous face à NIS2, DORA et l'AI Act":"Where you stand on NIS2 and beyond"}</div>
               </div>
             </div>
             <div style={{display:"flex",flexDirection:"column",gap:"0.8rem"}}>
@@ -742,10 +742,10 @@ export default function OctopusLineConseil() {
             <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
-              <div>{lang==="fr"?"CABINETS PARTENAIRES & RÉSEAU EXECUTIVE":"PARTNER FIRMS & EXECUTIVE NETWORK"}</div>
+              <div>{lang==="fr"?"CABINETS PARTENAIRES & RÉSEAU DE DIRIGEANTS":"PARTNER FIRMS & IT LEADERSHIP NETWORK"}</div>
             </div>
           </div>
-          <h2 className="section-title">{lang==="fr"?"Missions directes,":"Direct assignments,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"cabinets partenaires &":"executive partner firms &"}</span><br/>{lang==="fr"?"réseau de dirigeants IT.":"IT leadership network."}</h2>
+          <h2 className="section-title">{lang==="fr"?"Missions directes,":"Direct assignments,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"cabinets partenaires &":"partner firms &"}</span><br/>{lang==="fr"?"réseau de dirigeants IT.":"IT leadership network."}</h2>
           <p className="section-sub">{lang==="fr"?"Octopus Line Conseil s'appuie sur un réseau de DSI de transition, directeurs de programme, RSSI, CAIO et experts cloud, et sur des cabinets partenaires, pour intervenir rapidement dans les contextes stratégiques, critiques ou de transformation.":"Octopus Line Conseil draws on a network of interim CIOs, programme directors, CISOs, CAIOs and cloud experts, alongside partner firms, to act quickly in strategic, critical or transformation contexts."}</p>
         </div>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(111,211,189,0.05)",border:"1px solid rgba(111,211,189,0.18)",borderRadius:"20px",padding:"32px"}}>
@@ -889,7 +889,7 @@ export default function OctopusLineConseil() {
           <strong>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
         <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a></div>
-        <div style={{color:"rgba(255,255,255,0.3)"}}>DSI · CTO · CAIO · RSSI · CISO · {lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
+        <div style={{color:"rgba(255,255,255,0.3)"}}>{lang==="fr"?"DSI · CTO · CAIO · RSSI / CISO · ":"CIO · CTO · CAIO · CISO · "}{lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
       </footer>
     </>
   );
