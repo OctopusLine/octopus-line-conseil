@@ -244,7 +244,7 @@ export default function OctopusLineConseil() {
               {lang==="fr"?"DSI · CTO · CAIO · RSSI / CISO":"CIO · CTO · CAIO · CISO"}
             </span>
           </div>
-          <h1>{lang==="fr"?"DSI de transition, expert en IA.":"Interim CIO, AI expert."}<br/><em>{lang==="fr"?"Sur place, opérationnel dès le premier jour.":"On site, operational from day one."}</em></h1>
+          <h1>{lang==="fr"?"DSI de transition, expert IA et cybersécurité.":"Interim CIO, AI and cybersecurity expert."}<br/><em>{lang==="fr"?"Sur place, opérationnel dès le premier jour.":"On site, operational from day one."}</em></h1>
           <p>{lang==="fr"?"Management de transition, direction de programme, cloud et cybersécurité pour les ETI et les groupes de Sophia Antipolis, Nice, Monaco et Aix-Marseille. 20 ans de direction SI en CODIR, des budgets de 3,5 à 27 M€ et des gains de productivité par l'IA mesurés en production.":"Interim management, programme direction, cloud and cybersecurity for mid-sized companies and groups in Sophia Antipolis, Nice, Monaco and Aix-Marseille. 20 years leading IT at executive-committee level, budgets from €3.5M to €27M, and AI productivity gains measured in production."}</p>
           <div className="buttons">
             <button className="btn-primary" onClick={()=>document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}>{lang==="fr"?"Échangez avec un expert →":"Talk with an expert →"}</button>
