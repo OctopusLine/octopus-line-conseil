@@ -14,8 +14,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { validateContact, validateCandidate, checkCv } from "../_shared/validate.ts";
 
-const ORIGINS = (Deno.env.get("CONTACT_ORIGINS") ?? "").split(",").map((o) => o.trim()).filter(Boolean);
-const SALT = Deno.env.get("CONTACT_SALT") ?? "";
 const LIMIT_PER_HOUR = 5;
 
 function cors(origin: string): HeadersInit {
@@ -45,6 +43,9 @@ function clientIp(req: Request): string {
 }
 
 Deno.serve(async (req) => {
+  // Secrets relus à chaque appel : une modification dans Supabase s'applique tout de suite.
+  const ORIGINS = (Deno.env.get("CONTACT_ORIGINS") ?? "").split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean);
+  const SALT = Deno.env.get("CONTACT_SALT") ?? "";
   const origin = req.headers.get("origin") ?? "";
   if (!ORIGINS.includes(origin)) return new Response("Forbidden", { status: 403 });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
