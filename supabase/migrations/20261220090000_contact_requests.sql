@@ -20,6 +20,7 @@ comment on table public.contact_requests is
 -- Sécurité au niveau des lignes : aucune politique, donc aucun accès pour anon et authenticated.
 alter table public.contact_requests enable row level security;
 revoke all on table public.contact_requests from anon, authenticated;
+grant select, insert, delete on table public.contact_requests to service_role;
 
 -- Limite de 5 demandes par heure et par connexion.
 create index if not exists contact_requests_ip_hash_created_at_idx
