@@ -895,7 +895,7 @@ export default function OctopusLineConseil() {
               <option>{lang==="fr"?"IA & Transformation Digitale":"AI & Digital Transformation"}</option>
               <option>{lang==="fr"?"Post-fusion / M&A":"Post-merger / M&A"}</option>
             </select>
-            <select style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}>
+            <select name="delai" style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}>
               <option value="">{lang==="fr"?"— Délai souhaité —":"— Expected timeline —"}</option>
               <option>{lang==="fr"?"🔴 Urgence — sous 48h":"🔴 Urgent — within 48h"}</option>
               <option>{lang==="fr"?"🟡 Rapide — cette semaine":"🟡 Fast — this week"}</option>
