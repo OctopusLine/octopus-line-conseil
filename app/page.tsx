@@ -7,6 +7,20 @@ import Icon from "./Icons";
 
 export default function OctopusLineConseil() {
   const [lang, setLang] = useState<"fr" | "en">("fr");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const goTo = (id: string) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -61,6 +75,7 @@ export default function OctopusLineConseil() {
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family: Inter, sans-serif; background: #020817; color: white; overflow-x: hidden; }
         html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 80px; }
         :root { --blue:#6fd3bd; --bg:#020817; --card:#071120; --border:rgba(111,211,189,0.15); --muted:rgba(255,255,255,0.6); }
 
         nav {
@@ -75,6 +90,7 @@ export default function OctopusLineConseil() {
         .nav-links { display:flex; flex-wrap:wrap; gap:clamp(6px,0.7vw,14px); }
         .nav-links a { color:rgba(255,255,255,0.65); text-decoration:none; font-size:clamp(0.54rem,0.68vw,0.72rem); text-transform:uppercase; font-weight:700; transition:color 0.2s; }
         .nav-links a:hover { color:var(--blue); }
+        .nav-burger { display:none; }
 
         .hero {
           width:100%; min-height:100vh; display:grid;
@@ -165,6 +181,7 @@ export default function OctopusLineConseil() {
           .nav-logo-img { width:44px !important; height:44px !important; }
           .nav-links { display:none; }
           .nav-phone { display:none !important; }
+          .nav-burger { display:block; }
           .hero, section { padding-left:4% !important; padding-right:4% !important; }
           .hero { padding-top:96px; min-height:auto; }
           .hero h1 { font-size:2.4rem; }
@@ -197,6 +214,7 @@ export default function OctopusLineConseil() {
           nav { padding:8px 12px; }
           .nav-dispo { display:none; }
           .eyebrow-sep { display:none; }
+          .expertises-grid, .ia-cards-grid, .principes-grid { grid-template-columns:1fr !important; }
           .logo { font-size:0.95rem; }
         }
       `}</style>
@@ -226,10 +244,35 @@ export default function OctopusLineConseil() {
               <button onClick={()=>setLang("fr")} style={{background:lang==="fr"?"#6fd3bd":"transparent",color:lang==="fr"?"#000":"#fff",border:"none",padding:"8px 10px",fontWeight:800,cursor:"pointer"}}>FR</button>
               <button onClick={()=>setLang("en")} style={{background:lang==="en"?"#6fd3bd":"transparent",color:lang==="en"?"#000":"#fff",border:"none",padding:"8px 10px",fontWeight:800,cursor:"pointer"}}>EN</button>
             </div>
+            <button className="nav-burger" aria-label={lang==="fr"?"Menu":"Menu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)} style={{background:"transparent",border:"1px solid rgba(255,255,255,0.15)",borderRadius:"4px",width:"40px",height:"36px",cursor:"pointer",color:"#fff",fontSize:"1.2rem",lineHeight:1}}>{menuOpen?"✕":"☰"}</button>
           </div>
 
         </div>
       </nav>
+
+      {menuOpen && (
+        <div className="mobile-menu" style={{position:"fixed",top:"64px",left:0,right:0,zIndex:99,background:"rgba(2,8,23,0.98)",borderBottom:"1px solid rgba(111,211,189,0.2)",padding:"8px 20px 16px",display:"flex",flexDirection:"column"}}>
+          {([
+            ["situations",lang==="fr"?"Votre situation":"Your situation"],
+            ["expertises",lang==="fr"?"Expertises":"Expertise"],
+            ["strategie",lang==="fr"?"Schéma directeur SI":"IT master plan"],
+            ["ai",lang==="fr"?"IA & innovation":"AI & innovation"],
+            ["cyber",lang==="fr"?"Cybersécurité":"Cybersecurity"],
+            ["methode",lang==="fr"?"Méthode & engagements":"Method & commitments"],
+            ["contact","Contact"],
+          ] as const).map(([id,label])=>(
+            <a key={id} href={"#"+id} onClick={(e)=>{e.preventDefault();goTo(id)}} style={{color:"#fff",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{label}</a>
+          ))}
+          <a href="/dsi-de-transition" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre DSI de transition →":"Interim CIO offer →"}</a>
+          <a href="/ia-cybersecurite" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre IA & cybersécurité →":"AI & cybersecurity offer →"}</a>
+          <a href="/diagnostic" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0"}}>{lang==="fr"?"Évaluer la maturité de mon SI →":"Assess my IT maturity →"}</a>
+          <a href="tel:+33623733484" style={{marginTop:"10px",textAlign:"center",background:"#6fd3bd",color:"#000",fontWeight:800,padding:"12px",borderRadius:"4px",textDecoration:"none"}}>📞 +33 (0)6 23 73 34 84</a>
+        </div>
+      )}
+
+      {showTop && (
+        <button aria-label={lang==="fr"?"Revenir en haut":"Back to top"} onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} style={{position:"fixed",right:"16px",bottom:"84px",zIndex:98,width:"44px",height:"44px",borderRadius:"50%",border:"1px solid rgba(111,211,189,0.5)",background:"rgba(2,8,23,0.9)",color:"#6fd3bd",fontSize:"1.2rem",cursor:"pointer",boxShadow:"0 4px 16px rgba(0,0,0,0.4)"}}>↑</button>
+      )}
 
             {/* HERO */}
       <section id="transition" className="hero">
@@ -855,7 +898,7 @@ export default function OctopusLineConseil() {
               <div style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:600}}>— Octopus Line Conseil · {lang==="fr"?"Cabinet de Conseil & Management de Transition IT":"IT Consulting & Interim Management"}</div>
             </div>
           </div>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>
+          <div className="principes-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>
             {(lang==="fr"?[
               ["🎯 Pragmatiques","Toujours centrés sur l'enjeu business. Pas de technologie pour la technologie."],
               ["⚡ Démarrage rapide","Intervention sous 48h selon le contexte. Sans courbe d'apprentissage."],
