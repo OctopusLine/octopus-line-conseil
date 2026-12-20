@@ -745,8 +745,8 @@ export default function OctopusLineConseil() {
               <div>{lang==="fr"?"CABINETS PARTENAIRES & RÉSEAU EXECUTIVE":"PARTNER FIRMS & EXECUTIVE NETWORK"}</div>
             </div>
           </div>
-          <h2 className="section-title">{lang==="fr"?"Missions directes,":"Direct assignments,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"cabinets partenaires &":"executive partner firms &"}</span><br/>{lang==="fr"?"réseau executive IT.":"executive IT network."}</h2>
-          <p className="section-sub">{lang==="fr"?"Octopus Line Conseil développe un réseau de managers de transition, experts CIO/CISO/CTO et cabinets partenaires pour répondre rapidement aux contextes stratégiques, critiques ou de transformation.":"Octopus Line Conseil develops a network of interim executives, CIO/CISO/CTO experts and executive partner firms for strategic, transformation and critical environments."}</p>
+          <h2 className="section-title">{lang==="fr"?"Missions directes,":"Direct assignments,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"cabinets partenaires &":"executive partner firms &"}</span><br/>{lang==="fr"?"réseau de dirigeants IT.":"IT leadership network."}</h2>
+          <p className="section-sub">{lang==="fr"?"Octopus Line Conseil s'appuie sur un réseau de DSI de transition, directeurs de programme, RSSI, CAIO et experts cloud, et sur des cabinets partenaires, pour intervenir rapidement dans les contextes stratégiques, critiques ou de transformation.":"Octopus Line Conseil draws on a network of interim CIOs, programme directors, CISOs, CAIOs and cloud experts, alongside partner firms, to act quickly in strategic, critical or transformation contexts."}</p>
         </div>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(111,211,189,0.05)",border:"1px solid rgba(111,211,189,0.18)",borderRadius:"20px",padding:"32px"}}>
           <h3 style={{fontSize:"1.4rem",fontWeight:900,marginBottom:"20px"}}>{lang==="fr"?"Nous rejoindre":"Join our network"}</h3>
