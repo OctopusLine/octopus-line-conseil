@@ -398,6 +398,15 @@ export default function OctopusLineConseil() {
             </div>
           ))}
         </div>
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"2.5rem auto 0"}}>
+          <div className="section-label" style={{marginBottom:"1rem"}}>{lang==="fr"?"DOMAINES D'INTERVENTION":"AREAS OF EXPERTISE"}</div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:"0.6rem"}}>
+            {(lang==="fr"?["Stratégie des systèmes d'information","Gouvernance des SI","Architecture et urbanisation du SI","Direction de programme","Transformation digitale","ERP et CRM : SAP S/4HANA, Microsoft Dynamics 365, Salesforce","E-commerce et portails : Magento, PIM, DAM, PLM","Data Platform et MDM","IA générative et agentique : LLM et assistants IA internes, agents IA, RAG, automatisation (n8n, Make)","Cybersécurité et conformité : ISO 27001, NIS 2, RGPD, AI Act, PRA/PCA","Digital Workplace, infrastructures, cloud hybride et télécoms : Microsoft 365, Azure, datacenters, infogérance"]
+            :["IT Strategy","IT Governance","Enterprise Architecture","Programme Management","Digital Transformation","ERP and CRM: SAP S/4HANA, Microsoft Dynamics 365, Salesforce","E-commerce and portals: Magento, PIM, DAM, PLM","Data Platform and MDM","Generative and agentic AI: LLMs and in-house AI assistants, AI agents, RAG, automation (n8n, Make)","Cybersecurity and compliance: ISO 27001, NIS 2, GDPR, AI Act, DRP/BCP","Digital Workplace, infrastructure, hybrid cloud and telecoms: Microsoft 365, Azure, data centres, managed services"]).map((d,i)=>(
+              <span key={i} style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.8)",border:"1px solid rgba(0,191,255,0.25)",background:"rgba(0,191,255,0.05)",borderRadius:"999px",padding:"0.45rem 0.9rem",lineHeight:1.4}}>{d}</span>
+            ))}
+          </div>
+        </div>
       </section>
 
             {/* STRATÉGIE SI & GOUVERNANCE */}
@@ -836,6 +845,29 @@ export default function OctopusLineConseil() {
         </div>
       </section>
 
+
+                        {/* MISSIONS DE CONSEIL */}
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
+          <div className="section-label" style={{marginBottom:"1.5rem"}}>{lang==="fr"?"MISSIONS DE CONSEIL ET DE MANAGEMENT DE TRANSITION":"CONSULTING & INTERIM MANAGEMENT ASSIGNMENTS"}</div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:"1rem"}}>
+            {(lang==="fr"?[
+              {c:"#00bfff",l:"Direction de programme",t:"Groupe international de cosmétique",b:["Appel d'offres TMA/TME sur 5 ans, multi-lots : co-pilotage de la réponse, de la due diligence à la soutenance","Cadrage du schéma directeur SI et de la roadmap ERP Groupe"]},
+              {c:"#00ffd5",l:"Diagnostic & schéma directeur",t:"Groupe international d'arômes et parfums",b:["Diagnostic stratégique et audit de maturité du SI pour la Direction générale, sur 7 axes (applicatif, architecture, infrastructure, sécurité, organisation, gouvernance, data et IA)","Schéma directeur SI 2026-2030 présenté à la DG : gouvernance IT, organisation DSI, stratégie ERP, IA","Audit cybersécurité et plan de remédiation priorisé : accès, sauvegardes, PRA","Plan de mise en œuvre et roadmap projets : quick wins priorisés, scénarios ERP"]},
+            ]:[
+              {c:"#00bfff",l:"Programme direction",t:"International cosmetics group",b:["5-year AMS/infrastructure outsourcing tender, multi-lot: co-led the bid, from due diligence to final presentation","Scoping of the IT master plan and Group ERP roadmap"]},
+              {c:"#00ffd5",l:"Assessment & IT master plan",t:"International flavours & fragrances group",b:["Strategic IT assessment and maturity audit for executive management, across 7 dimensions (applications, architecture, infrastructure, security, organisation, governance, data & AI)","2026-2030 IT master plan presented to the CEO: IT governance, IT organisation, ERP strategy, AI","Cybersecurity audit and prioritised remediation plan: access, backups, disaster recovery","Implementation plan and project roadmap: prioritised quick wins, ERP scenarios"]},
+            ]).map((m,i)=>(
+              <div key={i} className="mission-card">
+                <div style={{fontSize:"0.62rem",fontWeight:700,color:m.c,textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:"0.4rem"}}>{m.l}</div>
+                <div style={{fontSize:"0.95rem",fontWeight:700,color:"#fff",marginBottom:"0.3rem"}}>{m.t}</div>
+                <div style={{height:"1px",background:`${m.c}44`,margin:"0.5rem 0"}}></div>
+                <ul style={{listStyle:"none",padding:0,margin:0}}>
+                  {m.b.map((x,j)=>(<li key={j} style={{fontSize:"0.78rem",color:"rgba(255,255,255,0.6)",lineHeight:1.6,marginBottom:"0.35rem"}}>› {x}</li>))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
 
                         {/* EXEMPLES DE MISSIONS */}
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
