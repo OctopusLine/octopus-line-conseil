@@ -155,11 +155,12 @@ export default function OctopusLineConseil() {
         @media(max-width:768px){
           .two-col-grid { grid-template-columns:1fr !important; }
           .expertises-grid { grid-template-columns:1fr 1fr !important; }
-          nav { padding:12px 16px; flex-wrap:wrap; gap:8px; }
+          nav { padding:10px 16px; flex-wrap:nowrap; gap:8px; }
+          .nav-logo-img { width:44px !important; height:44px !important; }
           .nav-links { display:none; }
           .nav-phone { display:none !important; }
           .hero, section { padding-left:4% !important; padding-right:4% !important; }
-          .hero { padding-top:80px; }
+          .hero { padding-top:96px; min-height:auto; }
           .hero h1 { font-size:2.4rem; }
           .buttons { flex-direction:column; width:100%; }
           .btn-primary, .btn-secondary { width:100%; text-align:center; display:block; }
@@ -185,14 +186,16 @@ export default function OctopusLineConseil() {
         }
         @media(max-width:480px){
           .hero h1 { font-size:2rem; }
-          nav { padding:10px 12px; }
+          nav { padding:8px 12px; }
+          .nav-dispo { display:none; }
+          .logo { font-size:0.95rem; }
         }
       `}</style>
 
       {/* NAV */}
       <nav>
         <div className="logo">
-          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={64} height={64} style={{flexShrink:0,borderRadius:"22%"}}/>
+          <img className="nav-logo-img" src="/logo-symbole.svg" alt="Octopus Line Conseil" width={64} height={64} style={{flexShrink:0,borderRadius:"22%"}}/>
           <span style={{display:"flex",alignItems:"center",gap:"5px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff",fontWeight:800}}>Conseil</strong></span>
         </div>
         <div style={{display:"flex",alignItems:"center",gap:"18px",marginLeft:"auto"}}>
@@ -206,7 +209,7 @@ export default function OctopusLineConseil() {
             <a href="#contact" onClick={(e)=>{e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}><strong>CONTACT</strong></a>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:"14px"}}>
-            <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.65)"}}>
+            <div className="nav-dispo" style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.65)",whiteSpace:"nowrap"}}>
               <span style={{color:"#00ff9d"}}>●</span> {lang==="fr"?"Disponible sous 48h":"Available within 48h"}
             </div>
             <a href="tel:+33623733484" className="nav-phone" style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"}}>📞 +33 (0)6 23 73 34 84</a>
