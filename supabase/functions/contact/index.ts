@@ -12,7 +12,7 @@
 // SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont fournis automatiquement par Supabase.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { validateContact, validateCandidate } from "../_shared/validate.ts";
+import { validateContact, validateCandidate, checkCv } from "../_shared/validate.ts";
 
 const ORIGINS = (Deno.env.get("CONTACT_ORIGINS") ?? "").split(",").map((o) => o.trim()).filter(Boolean);
 const SALT = Deno.env.get("CONTACT_SALT") ?? "";
@@ -55,7 +55,18 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json({ ok: false, error: "format" }, 400, origin); }
 
   const isCandidate = body.type === "candidature";
-  const v = isCandidate ? validateCandidate(body) : validateContact(body);
+
+  // CV joint facultatif (candidatures) : { type, data } en base64, 4 Mo maximum, PDF ou DOCX.
+  let cvBytes: Uint8Array | null = null, cvType = "", cvExt: string | null = null;
+  const cv = body.cv as { type?: unknown; data?: unknown } | undefined;
+  if (isCandidate && cv && typeof cv.data === "string" && typeof cv.type === "string") {
+    try { cvBytes = Uint8Array.from(atob(cv.data), (c) => c.charCodeAt(0)); } catch { cvBytes = null; }
+    cvType = cv.type;
+    cvExt = cvBytes ? checkCv(cvType, cvBytes) : null;
+    if (!cvExt) return json({ ok: false, error: "validation", fields: ["cv"] }, 422, origin);
+  }
+
+  const v = isCandidate ? validateCandidate(body, !!cvExt) : validateContact(body);
   if (v.ok && v.bot) return json({ ok: true }, 200, origin);
   if (!v.ok) return json({ ok: false, error: "validation", fields: v.errors }, 422, origin);
 
@@ -71,13 +82,31 @@ Deno.serve(async (req) => {
 
   // deno-lint-ignore no-explicit-any
   const d: any = v.data;
+
+  // Dépôt du CV dans un espace de stockage privé (bucket candidate-cv), jamais public.
+  let cvPath: string | null = null;
+  if (cvBytes && cvExt) {
+    cvPath = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}.${cvExt}`;
+    const { error: upErr } = await db.storage.from("candidate-cv").upload(cvPath, cvBytes, { contentType: cvType, upsert: false });
+    if (upErr) { console.error("contact: dépôt du CV", upErr.name); return json({ ok: false, error: "server" }, 500, origin); }
+  }
   const row = isCandidate
     ? { name: d.name, email: d.email, phone: d.phone, profile: d.profile, daily_rate: d.daily_rate || null,
-        summary: d.summary || null, profile_url: d.profile_url, consent: true, ip_hash: ipHash }
+        summary: d.summary || null, profile_url: d.profile_url, cv_path: cvPath, consent: true, ip_hash: ipHash }
     : { name: d.name, email: d.email, phone: d.phone, company: d.company, role: d.role || null,
         message: d.message || null, consent: true, ip_hash: ipHash };
   const { error: insErr } = await db.from(table).insert(row);
-  if (insErr) { console.error("contact: enregistrement", insErr.code); return json({ ok: false, error: "server" }, 500, origin); }
+  if (insErr) {
+    if (cvPath) await db.storage.from("candidate-cv").remove([cvPath]);
+    console.error("contact: enregistrement", insErr.code); return json({ ok: false, error: "server" }, 500, origin);
+  }
+
+  // Lien de téléchargement temporaire (7 jours) pour la notification.
+  let cvLink = "";
+  if (cvPath) {
+    const { data: signed } = await db.storage.from("candidate-cv").createSignedUrl(cvPath, 7 * 24 * 3600);
+    cvLink = signed?.signedUrl ?? "";
+  }
 
   // Notification e-mail (facultative). Les données ne sont jamais journalisées.
   const key = Deno.env.get("RESEND_API_KEY");
@@ -87,7 +116,8 @@ Deno.serve(async (req) => {
     const subject = isCandidate ? `Candidature réseau : ${d.name}` : `Demande de contact : ${d.company}`;
     const lines = isCandidate
       ? [`Nom : ${d.name}`, `Profil : ${d.profile}`, `E-mail : ${d.email}`, `Téléphone : ${d.phone || "—"}`,
-         `TJM souhaité : ${d.daily_rate || "—"}`, `Lien : ${d.profile_url}`, "", d.summary || "(pas de résumé)"]
+         `TJM souhaité : ${d.daily_rate || "—"}`, `Lien : ${d.profile_url || "—"}`,
+         `CV : ${cvLink ? cvLink + " (lien valable 7 jours)" : "non joint"}`, "", d.summary || "(pas de résumé)"]
       : [`Nom : ${d.name}`, `Fonction : ${d.role || "—"}`, `Entreprise : ${d.company}`,
          `E-mail : ${d.email}`, `Téléphone : ${d.phone}`, "", d.message || "(pas de message)"];
     try {

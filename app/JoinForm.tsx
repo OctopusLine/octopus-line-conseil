@@ -5,7 +5,7 @@
 // Pas de dépôt de CV : un lien (LinkedIn, Drive, Dropbox) suffit, ce qui limite les données stockées.
 
 import { useRef, useState } from "react";
-import { PROFILES, CANDIDATE_LIMITS, isValidEmail, isValidProfileUrl, normalizePhone, firstName } from "../supabase/functions/_shared/validate";
+import { PROFILES, CANDIDATE_LIMITS, CV_MAX_BYTES, CV_TYPES, isValidEmail, isValidProfileUrl, normalizePhone, firstName } from "../supabase/functions/_shared/validate";
 
 type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error"; text: string; mailto?: string } | null;
@@ -14,6 +14,15 @@ const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxx
 const PROFILE_EN: Record<string, string> = { "DSI / CIO": "CIO", CTO: "CTO", CAIO: "CAIO", "RSSI / CISO": "CISO", "Directeur de programme": "Programme director", "Chef de projet": "Project manager", Architecte: "Architect", Autre: "Other" };
 const field = { padding: "12px", borderRadius: "8px", border: "1px solid rgba(111,211,189,0.2)", background: "#071120", color: "white", width: "100%" } as const;
 const fallbackAddress = () => ["contact", ["octopus-line-conseil", "com"].join(".")].join("@");
+
+function toBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1] ?? "");
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
+}
 
 export default function JoinForm({ lang }: { lang: Lang }) {
   const fr = lang === "fr";
@@ -30,20 +39,24 @@ export default function JoinForm({ lang }: { lang: Lang }) {
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
     const name = get("name"), email = get("email"), url = get("profile_url"), rawPhone = get("phone");
+    const file = f.get("cv") instanceof File && (f.get("cv") as File).size > 0 ? (f.get("cv") as File) : null;
     const phone = rawPhone ? normalizePhone(rawPhone) : "";
     const missing: string[] = [];
     if (name.length < 2) missing.push(fr ? "nom" : "name");
     if (!isValidEmail(email)) missing.push(fr ? "e-mail valide" : "valid email");
     if (!get("profile")) missing.push(fr ? "profil" : "profile");
     if (rawPhone && !phone) missing.push(fr ? "téléphone valide" : "valid phone");
-    if (!isValidProfileUrl(url)) missing.push(fr ? "lien de profil en https (LinkedIn, Drive…)" : "https profile link (LinkedIn, Drive…)");
+    if (file && (!CV_TYPES[file.type] || file.size > CV_MAX_BYTES)) missing.push(fr ? "CV au format PDF ou Word (.docx), 4 Mo maximum" : "CV as PDF or Word (.docx), 4 MB max");
+    if (url ? !isValidProfileUrl(url) : !file) missing.push(fr ? "un CV joint ou un lien de profil en https" : "an attached CV or an https profile link");
     if (f.get("consent") !== "on") missing.push(fr ? "consentement" : "consent");
     if (missing.length) return show({ kind: "error", text: (fr ? "Merci de compléter : " : "Please complete: ") + missing.join(", ") + "." });
 
     const payload = { type: "candidature", name, email, phone: rawPhone, profile: get("profile"), profile_other: get("profile_other"),
-      daily_rate: get("daily_rate"), summary: get("summary"), profile_url: url, consent: true, website: get("website") };
+      daily_rate: get("daily_rate"), summary: get("summary"), profile_url: url, consent: true, website: get("website"),
+      cv: undefined as undefined | { type: string; data: string } };
     setSending(true);
     try {
+      if (file) payload.cv = { type: file.type, data: await toBase64(file) };
       const res = await fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       if (res.ok) {
         (e.target as HTMLFormElement).reset(); setProfile("");
@@ -80,9 +93,17 @@ export default function JoinForm({ lang }: { lang: Lang }) {
         {profile === "Autre" && <label>{label(fr ? "Précisez" : "Specify")}<input name="profile_other" maxLength={CANDIDATE_LIMITS.profile} style={field} /></label>}
         <label>{label(fr ? "TJM souhaité" : "Expected daily rate")}<input name="daily_rate" maxLength={CANDIDATE_LIMITS.rate} style={field} /></label>
       </div>
-      <label style={{ display: "block", marginTop: "12px" }}>{label(fr ? "Lien vers votre profil ou CV * (LinkedIn, Google Drive, Dropbox)" : "Link to your profile or CV * (LinkedIn, Google Drive, Dropbox)")}
-        <input name="profile_url" type="url" maxLength={CANDIDATE_LIMITS.link} placeholder="https://www.linkedin.com/in/…" style={field} />
-      </label>
+      <div style={{ marginTop: "12px", padding: "14px", border: "1px dashed rgba(111,211,189,0.35)", borderRadius: "10px", background: "rgba(111,211,189,0.04)" }}>
+        <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#6fd3bd", marginBottom: "4px" }}>{fr ? "Votre CV * : joignez le fichier ou donnez un lien" : "Your CV *: attach the file or share a link"}</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "12px", marginTop: "8px" }}>
+          <label>{label(fr ? "Fichier PDF ou Word (.docx), 4 Mo maximum" : "PDF or Word (.docx) file, 4 MB max")}
+            <input name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style={{ ...field, padding: "9px" }} />
+          </label>
+          <label>{label(fr ? "Ou lien : LinkedIn, Google Drive, Dropbox…" : "Or link: LinkedIn, Google Drive, Dropbox…")}
+            <input name="profile_url" type="url" maxLength={CANDIDATE_LIMITS.link} placeholder="https://www.linkedin.com/in/…" style={field} />
+          </label>
+        </div>
+      </div>
       <label style={{ display: "block", marginTop: "12px" }}>{label(fr ? "Résumé de profil (facultatif)" : "Profile summary (optional)")}
         <textarea name="summary" maxLength={CANDIDATE_LIMITS.summary} placeholder={fr ? "Missions, secteurs, ERP, cybersécurité, IA, management de transition…" : "Assignments, sectors, ERP, cybersecurity, AI, interim leadership…"} style={{ ...field, minHeight: "110px", resize: "vertical" }} />
       </label>

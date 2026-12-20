@@ -86,7 +86,7 @@ export const PROFILES = ["DSI / CIO", "CTO", "CAIO", "RSSI / CISO", "Directeur d
 export const CANDIDATE_LIMITS = { name: 120, email: 200, profile: 120, rate: 40, summary: 1500, link: 300 } as const;
 
 export type CandidateClean = {
-  name: string; email: string; phone: string | null; profile: string; daily_rate: string; summary: string; profile_url: string; consent: true;
+  name: string; email: string; phone: string | null; profile: string; daily_rate: string; summary: string; profile_url: string | null; consent: true;
 };
 
 export type CandidateResult =
@@ -103,7 +103,7 @@ export function isValidProfileUrl(url: string): boolean {
   } catch { return false; }
 }
 
-export function validateCandidate(input: Record<string, unknown>): CandidateResult {
+export function validateCandidate(input: Record<string, unknown>, hasCv = false): CandidateResult {
   if (typeof input.website === "string" && input.website.trim() !== "") return { ok: true, bot: true };
   const errors: string[] = [];
   const name = text(input.name, CANDIDATE_LIMITS.name);
@@ -120,10 +120,29 @@ export function validateCandidate(input: Record<string, unknown>): CandidateResu
   if (!isValidEmail(email)) errors.push("email");
   if (!rawProfile || !(PROFILES as readonly string[]).includes(rawProfile)) errors.push("profile");
   if (rawPhone && !phone) errors.push("phone");
-  if (!isValidProfileUrl(profile_url)) errors.push("profile_url");
+  if (profile_url ? !isValidProfileUrl(profile_url) : !hasCv) errors.push("profile_url");
   if (input.consent !== true) errors.push("consent");
   const profile = rawProfile === "Autre" && profileOther ? `Autre : ${profileOther}`.slice(0, CANDIDATE_LIMITS.profile) : rawProfile;
 
   if (errors.length) return { ok: false, errors };
-  return { ok: true, bot: false, data: { name, email, phone, profile, daily_rate, summary, profile_url, consent: true } };
+  return { ok: true, bot: false, data: { name, email, phone, profile, daily_rate, summary, profile_url: profile_url || null, consent: true } };
+}
+
+// ---------- CV joint ----------
+
+export const CV_MAX_BYTES = 4 * 1024 * 1024;
+export const CV_TYPES: Record<string, string> = {
+  "application/pdf": "pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+};
+
+/** Vérifie le type déclaré, la taille et la signature réelle du fichier (PDF : %PDF, DOCX : PK). */
+export function checkCv(type: string, bytes: Uint8Array): string | null {
+  const ext = CV_TYPES[type];
+  if (!ext) return null;
+  if (bytes.length === 0 || bytes.length > CV_MAX_BYTES) return null;
+  const sig = String.fromCharCode(...bytes.slice(0, 4));
+  if (ext === "pdf" && sig !== "%PDF") return null;
+  if (ext === "docx" && sig.slice(0, 2) !== "PK") return null;
+  return ext;
 }

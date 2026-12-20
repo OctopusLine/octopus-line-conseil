@@ -96,3 +96,18 @@ test("candidature : profil hors liste refusé, piège à robots", () => {
   assert.deepEqual(validateCandidate({ ...cand, website: "x" }), { ok: true, bot: true });
   assert.equal(validateCandidate({ ...cand, consent: false }).ok, false);
 });
+
+import { checkCv } from "../supabase/functions/_shared/validate.ts";
+
+test("CV : signature et taille vérifiées", () => {
+  const pdf = new TextEncoder().encode("%PDF-1.7 test");
+  assert.equal(checkCv("application/pdf", pdf), "pdf");
+  assert.equal(checkCv("application/pdf", new TextEncoder().encode("MZ fake")), null);
+  assert.equal(checkCv("application/x-msdownload", pdf), null);
+  assert.equal(checkCv("application/pdf", new Uint8Array(5 * 1024 * 1024)), null);
+});
+
+test("candidature : CV joint dispense du lien", () => {
+  assert.equal(validateCandidate({ ...cand, profile_url: "" }, true).ok, true);
+  assert.equal(validateCandidate({ ...cand, profile_url: "" }, false).ok, false);
+});
