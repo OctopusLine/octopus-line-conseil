@@ -21,7 +21,7 @@ export default function OctopusLineConseil() {
 
   const missions = {
     fr: [
-      { color: "#ff4d4d", label: "RSSI / CISO", company: "ETI Assurance · 150M€", result: "DPO désigné en 3 mois", desc: "Mise en conformité NIS2, ISO 27001, RGPD. Audit complet + PSSI." },
+      { color: "#ff4d4d", label: "RSSI / CISO", company: "ETI Assurance · 150M€", result: "DPO désigné en 3 mois (accompagnement)", desc: "Mise en conformité NIS2, ISO 27001, RGPD. Audit complet + PSSI." },
       { color: "#b86cff", label: "CDO · Post-Fusion M&A", company: "Immobilier · 300M€", result: "-30% délais de traitement", desc: "Harmonisation Data Hub 4 ERP, Cloud Azure, carve-out SI." },
       { color: "#ff9800", label: "Gestion de Crise", company: "Énergie · 65M€", result: "100M€ levés · Continuité garantie", desc: "Crise COVID, PRA déployé sous 48h, levée de capital réussie." },
       { color: "#00ffd5", label: "🤖 DSI · IA & Automatisation", company: "Pharma multi-pays · 400M€ · 600 collaborateurs", result: "+15 à 20% productivité documentés en 6 mois", desc: "Migration SAP. Déploiement ChatGPT & Claude — cas d'usage métier (support, opérations, commercial). Automatisation 12 processus critiques via Make.com & n8n · API. LLM & copilots IA sur fonctions clés." },
@@ -30,7 +30,7 @@ export default function OctopusLineConseil() {
       { color: "#6fd3bd", label: "🎯 Pilotage Projet", company: "Assurance · 174M€", result: "Livraison dans les délais", desc: "Migration plateforme e-commerce & Extranet courtiers. Pilotage bout en bout, COPIL, reporting direction. Budget & délais respectés." },
     ],
     en: [
-      { color: "#ff4d4d", label: "CISO", company: "Insurance ETI · €150M", result: "DPO appointed in 3 months", desc: "NIS2, ISO 27001, GDPR compliance. Full audit + security policy." },
+      { color: "#ff4d4d", label: "CISO", company: "Insurance ETI · €150M", result: "DPO appointed in 3 months (support)", desc: "NIS2, ISO 27001, GDPR compliance. Full audit + security policy." },
       { color: "#b86cff", label: "CDO · Post M&A", company: "Real Estate · €300M", result: "-30% processing delays", desc: "Data Hub harmonization across 4 ERPs, Azure Cloud, SI carve-out." },
       { color: "#ff9800", label: "Crisis Management", company: "Energy · €65M", result: "€100M raised · Continuity guaranteed", desc: "COVID crisis, DRP deployed within 48h, successful capital raise." },
       { color: "#00ffd5", label: "🤖 CIO · AI & Automation", company: "Pharma multi-country · €400M · 600 users", result: "+15 to 20% productivity documented in 6 months", desc: "SAP migration. ChatGPT & Claude deployment — business use cases (support, ops, commercial). 12 critical processes automated via Make.com & n8n · API. LLM & AI copilots on key functions." },
@@ -42,14 +42,14 @@ export default function OctopusLineConseil() {
 
   const modes = {
     fr: [
-      { icon: "🎯", color: "#6fd3bd", title: "Mission directe", desc: "Un expert senior de notre réseau intervient directement chez vous — DSI, CTO, CAIO ou RSSI/CISO de transition. Opérationnel sous 48h, niveau CODIR/COMEX/DG." },
+      { icon: "🎯", color: "#6fd3bd", title: "Mission directe", desc: "Un expert senior de notre réseau intervient directement chez vous — DSI, CTO, CAIO ou RSSI/CISO de transition. Démarrage rapide, interlocuteur direct du CODIR et de la DG." },
       { icon: "🤝", color: "#00ffd5", title: "Placement & Recrutement IT", desc: "Mise en relation entre entreprises et profils IT senior — DSI, CTO, CAIO, RSSI/CISO, architectes, chefs de projet. Réseau qualifié, approche directe et ciblée." },
-      { icon: "🔗", color: "#ff9800", title: "Partenariat & Apporteur d'affaires", desc: "Collaboration avec cabinets partenaires (Pharos, IMT, Valtus, Reactive Executive...) — co-traitance, chargé de mission, apport d'affaires." },
+      { icon: "🔗", color: "#ff9800", title: "Partenariat & Apporteur d'affaires", desc: "Collaboration avec des cabinets de management de transition reconnus — co-traitance, chargé de mission, apport d'affaires." },
     ],
     en: [
-      { icon: "🎯", color: "#6fd3bd", title: "Direct assignment", desc: "A senior expert from our network intervenes directly — interim CIO, CTO, CAIO or CISO. Operational within 48h, Board level." },
+      { icon: "🎯", color: "#6fd3bd", title: "Direct assignment", desc: "A senior expert from our network intervenes directly — interim CIO, CTO, CAIO or CISO. Fast start, direct counterpart of the executive team." },
       { icon: "🤝", color: "#00ffd5", title: "IT Placement & Recruitment", desc: "Connecting companies with senior IT profiles — CIO, CTO, CAIO, CISO, architects, project managers. Qualified network, direct approach." },
-      { icon: "🔗", color: "#ff9800", title: "Partnership & Business Introduction", desc: "Collaboration with partner firms (Pharos, IMT, Valtus, Reactive Executive...) — co-delivery, sub-contracting, business referrals." },
+      { icon: "🔗", color: "#ff9800", title: "Partnership & Business Introduction", desc: "Collaboration with recognised interim management firms — co-delivery, sub-contracting, business referrals." },
     ]
   };
 
@@ -258,7 +258,7 @@ export default function OctopusLineConseil() {
             <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:900,color:"#fff"}}>Octopus<span style={{color:"#6fd3bd"}}>Line</span> <strong>Conseil</strong></div>
-              <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Cabinet · Executive IT Network"}</div>
+              <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Firm · Operational Expert Network"}</div>
             </div>
           </div>
           <div className="role-grid">
@@ -289,11 +289,11 @@ export default function OctopusLineConseil() {
           </div>
           <div className="tag-list">
             <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>🔄 {lang==="fr"?"Management de Transition":"Interim Management"}</div>
-            <div className="tag" style={{borderColor:"rgba(0,240,192,0.3)",color:"#00f0c0",background:"rgba(0,240,192,0.05)"}}>🚀 {lang==="fr"?"Transformation IT":"IT Transformation"}</div>
-            <div className="tag" style={{borderColor:"rgba(0,240,192,0.3)",color:"#00f0c0",background:"rgba(0,240,192,0.05)"}}>🏛️ {lang==="fr"?"Organisation DSI":"IT Organization"}</div>
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>🎯 {lang==="fr"?"Pilotage de Projet":"Project Management"}</div>
-            <div className="tag" style={{borderColor:"rgba(0,240,192,0.5)",color:"#00f0c0",background:"rgba(0,240,192,0.1)",fontWeight:700,border:"2px solid rgba(0,240,192,0.5)"}}>🤖 {lang==="fr"?"IA & Automatisation":"AI & Automation"}</div>
-            <div className="tag" style={{borderColor:"rgba(0,240,192,0.5)",color:"#00f0c0",background:"rgba(0,240,192,0.1)",fontWeight:700,border:"2px solid rgba(0,240,192,0.5)"}}>📊 {lang==="fr"?"Data & Gouvernance":"Data & Governance"}</div>
+            <div className="tag" style={{borderColor:"rgba(0,240,192,0.3)",color:"#00f0c0",background:"rgba(0,240,192,0.05)"}}>🚀 {lang==="fr"?"Schéma directeur":"IT Master Plan"}</div>
+            <div className="tag" style={{borderColor:"rgba(0,240,192,0.3)",color:"#00f0c0",background:"rgba(0,240,192,0.05)"}}>🏛️ {lang==="fr"?"Cloud & Architecture":"Cloud & Architecture"}</div>
+            <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>🎯 {lang==="fr"?"Direction de Programme":"Programme Direction"}</div>
+            <div className="tag" style={{borderColor:"rgba(0,240,192,0.5)",color:"#00f0c0",background:"rgba(0,240,192,0.1)",fontWeight:700,border:"2px solid rgba(0,240,192,0.5)"}}>🤖 {lang==="fr"?"IA & Gouvernance IA":"AI & AI Governance"}</div>
+            <div className="tag" style={{borderColor:"rgba(0,240,192,0.5)",color:"#00f0c0",background:"rgba(0,240,192,0.1)",fontWeight:700,border:"2px solid rgba(0,240,192,0.5)"}}>📊 {lang==="fr"?"Green IT":"Green IT"}</div>
             <div className="tag" style={{borderColor:"rgba(255,80,80,0.3)",color:"#ff7070",background:"rgba(255,80,80,0.05)"}}>🔒 {lang==="fr"?"Cybersécurité":"Cybersecurity"}</div>
             <div className="tag" style={{borderColor:"rgba(111,211,189,0.3)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>🔀 {lang==="fr"?"Fusion & M&A":"M&A"}</div>
             <div className="tag" style={{borderColor:"rgba(255,80,80,0.3)",color:"#ff7070",background:"rgba(255,80,80,0.05)"}}>🚨 {lang==="fr"?"Gestion de Crise":"Crisis Management"}</div>
@@ -419,12 +419,12 @@ export default function OctopusLineConseil() {
             <div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
               {(lang==="fr"?[
                 {t:"Définition du Schéma Directeur Informatique",d:"Assister la Direction pour définir le plan pluriannuel destiné à aligner le développement du Système d'Information sur la stratégie de l'entreprise."},
-                {t:"Plan Directeur Informatique",d:"Transmettre une vision à 2 ou 3 ans des projets SI à planifier, assurer la cohérence fonctionnelle entre eux et la réalisation des feuilles de route."},
-                {t:"Cohérence du Plan Directeur",d:"Proposer à la Direction la cohérence dans l'exécution du PDI — arbitrage, priorisation et gouvernance des projets."},
+                {t:"Feuille de route SI",d:"Traduire le schéma directeur en une trajectoire à 3 ans et une feuille de route détaillée à 12 mois, en assurant la cohérence entre les projets."},
+                {t:"Pilotage du schéma directeur",d:"Garantir auprès de la Direction générale la cohérence de son exécution : arbitrage, priorisation et gouvernance des projets."},
               ]:[
                 {t:"IT Master Plan Definition",d:"Assist management in defining the multi-year plan to align IT system development with the company's strategy."},
-                {t:"IT Directional Plan",d:"Provide a 2 to 3-year vision of IT projects to plan, ensure functional consistency between them and deliver roadmaps."},
-                {t:"Master Plan Consistency",d:"Propose to management the consistency in PDI execution — arbitration, prioritization and project governance."},
+                {t:"IT roadmap",d:"Turn the master plan into a 3-year trajectory and a detailed 12-month roadmap, ensuring consistency across projects."},
+                {t:"Master plan governance",d:"Ensure consistent execution for executive management: arbitration, prioritisation and project governance."},
               ]).map((item,i)=>(
                 <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:"8px"}}>
                   <span style={{color:"#6fd3bd",fontWeight:900,flexShrink:0,fontSize:"0.8rem"}}>→</span>
@@ -472,12 +472,12 @@ export default function OctopusLineConseil() {
         {/* KPIs */}
         <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0",display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:0,background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:"12px",overflow:"hidden"}}>
           {(lang==="fr"?[
-            {v:"30j",l:"Audit flash & diagnostic"},
-            {v:"2-3 ans",l:"Vision PDI"},
+            {v:"30j",l:"Diagnostic flash"},
+            {v:"3 ans",l:"Trajectoire SI"},
             {v:"CODIR/DG",l:"Niveau pilotage"},
           ]:[
-            {v:"30d",l:"Flash audit & diagnostic"},
-            {v:"2-3 yrs",l:"Master Plan vision"},
+            {v:"30d",l:"Flash assessment"},
+            {v:"3 yrs",l:"IT trajectory"},
             {v:"CODIR/DG",l:"Gov. level"},
           ]).map((s,i,arr)=>(
             <div key={i} style={{flex:1,padding:"1.5rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(111,211,189,0.1)":"none"}}>
@@ -510,8 +510,8 @@ export default function OctopusLineConseil() {
           </p>
           <div style={{display:"flex",flexWrap:"wrap",gap:"10px",marginBottom:"2rem"}}>
             {(lang==="fr"
-              ?["🤖 Cas d'usage IA","✨ IA générative & LLM","🎯 Copilots IA","🏛️ Gouvernance IA","🚀 Innovation métier","🏢 Adoption entreprise","📊 Data & Analytics","🔄 Automatisation RPA"]
-              :["🤖 AI Use Cases","✨ Generative AI & LLM","🎯 AI Copilots","🏛️ AI Governance","🚀 Business Innovation","🏢 Enterprise Adoption","📊 Data & Analytics","🔄 RPA Automation"]
+              ?["🤖 Cas d'usage IA","✨ IA générative & LLM","🎯 Copilots IA","🏛️ Gouvernance IA","🚀 Innovation métier","🏢 Adoption entreprise","📊 Data intégrée","🔄 Automatisation & agents IA"]
+              :["🤖 AI Use Cases","✨ Generative AI & LLM","🎯 AI Copilots","🏛️ AI Governance","🚀 Business Innovation","🏢 Enterprise Adoption","📊 Built-in data","🔄 Automation & AI agents"]
             ).map((item,i)=>(
               <div key={i} style={{border:"1px solid rgba(0,255,213,0.2)",background:"rgba(0,255,213,0.05)",padding:"8px 14px",borderRadius:"999px",color:"#00ffd5",fontSize:"0.82rem",fontWeight:700}}>{item}</div>
             ))}
@@ -543,12 +543,12 @@ export default function OctopusLineConseil() {
           {(lang==="fr"?[
             {t:"Data First",i:"📊",d:"Gouvernance & qualité de la donnée avant tout. Architecture data, Data Platform, BI & Analytics au service de la performance."},
             {t:"IA & LLM",i:"🤖",d:"Déploiement IA générative, LLM, copilots métier. Cas d'usage concrets, mesurés, +15 à 20% de productivité documentés."},
-            {t:"Automatisation",i:"🔄",d:"RPA, n8n, workflows intelligents. Automatisation des processus métier répétitifs pour libérer la valeur humaine."},
+            {t:"Automatisation",i:"🔄",d:"Agents IA, n8n, Make, workflows intelligents. Automatisation des processus métier répétitifs pour libérer la valeur humaine."},
             {t:"Gouvernance IA",i:"🏛️",d:"Cadre éthique, gestion des risques IA, conformité réglementaire et adoption responsable dans l'entreprise."}
           ]:[
             {t:"Data First",i:"📊",d:"Data governance & quality above all. Data architecture, Data Platform, BI & Analytics for business performance."},
             {t:"AI & LLM",i:"🤖",d:"Generative AI deployment, LLM, business copilots. Concrete, measured use cases — +15 to 20% productivity documented."},
-            {t:"Automation",i:"🔄",d:"RPA, n8n, intelligent workflows. Automating repetitive business processes to unlock human value."},
+            {t:"Automation",i:"🔄",d:"AI agents, n8n, Make, intelligent workflows. Automating repetitive business processes to unlock human value."},
             {t:"AI Governance",i:"🏛️",d:"Ethical framework, AI risk management, regulatory compliance and responsible enterprise adoption."}
           ]).map((c,i)=>(
             <div key={i} style={{background:"#071120",padding:"2rem 1.5rem"}}>
@@ -598,17 +598,17 @@ export default function OctopusLineConseil() {
               <span style={{fontSize:"2rem"}}>🗺️</span>
               <div>
                 <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Stratégie IA":"AI Strategy"}</div>
-                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#00ffd5",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Comment les atteindre en 12-36 mois":"How to achieve them in 12-36 months"}</div>
+                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#00ffd5",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Feuille de route à 12 mois, trajectoire à 3 ans":"12-month roadmap, 3-year trajectory"}</div>
               </div>
             </div>
             <div style={{display:"flex",flexDirection:"column",gap:"0.8rem"}}>
               {(lang==="fr"?[
                 {t:"Vision IA & ROI mesuré",d:"Définir la vision IA alignée sur la stratégie business. Objectifs de gains documentés et mesurables."},
-                {t:"Feuille de route IA 12-36 mois",d:"Plan de déploiement priorisé, jalons, ressources, budget et KPIs de suivi."},
+                {t:"Feuille de route IA",d:"Plan de déploiement priorisé, jalons, ressources, budget et KPIs de suivi."},
                 {t:"Gouvernance IA & adoption",d:"Cadre éthique, gestion des risques IA, conformité réglementaire et conduite du changement."},
               ]:[
                 {t:"AI vision & measured ROI",d:"Define AI vision aligned with business strategy. Documented and measurable gain objectives."},
-                {t:"AI roadmap 12-36 months",d:"Prioritized deployment plan, milestones, resources, budget and tracking KPIs."},
+                {t:"AI roadmap",d:"Prioritized deployment plan, milestones, resources, budget and tracking KPIs."},
                 {t:"AI governance & adoption",d:"Ethical framework, AI risk management, regulatory compliance and change management."},
               ]).map((item,i)=>(
                 <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"rgba(0,255,213,0.04)",border:"1px solid rgba(0,255,213,0.1)",borderRadius:"8px"}}>
@@ -628,12 +628,12 @@ export default function OctopusLineConseil() {
         <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"1.5rem auto 0",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:0,background:"rgba(0,255,213,0.04)",border:"1px solid rgba(0,255,213,0.1)",borderRadius:"12px",overflow:"hidden"}}>
           {(lang==="fr"?[
             {v:"30j",l:"Diagnostic flash"},
-            {v:"12-36m",l:"Feuille de route"},
+            {v:"12 mois",l:"Feuille de route"},
             {v:"CODIR/DG",l:"Niveau pilotage"},
             {v:"+15-20%",l:"Productivité documentée"},
           ]:[
             {v:"30d",l:"Flash diagnostic"},
-            {v:"12-36m",l:"AI roadmap"},
+            {v:"12 months",l:"AI roadmap"},
             {v:"CODIR/DG",l:"Gov. level"},
             {v:"+15-20%",l:"Documented productivity"},
           ]).map((s,i,arr)=>(
@@ -810,11 +810,11 @@ export default function OctopusLineConseil() {
         <div className="methode-grid reveal" style={{maxWidth:"1280px",margin:"0 auto"}}>
           <div>
             {(lang==="fr"?[
-              {w:"Semaine 1",t:"Immersion & Audit Flash",b:"100% sur site. Rencontres IT & métiers, cartographie des dépendances critiques, signaux faibles."},
+              {w:"Semaine 1",t:"Immersion & Diagnostic flash",b:"100% sur site. Rencontres IT & métiers, cartographie des dépendances critiques, signaux faibles."},
               {w:"Semaines 2–3",t:"Stabilisation & Quick Wins",b:"Nous rassurons et remobilisons les équipes. Gains rapides visibles dès J+10. Priorisation urgence/importance."},
               {w:"Semaine 4",t:"Roadmap & Reporting COMEX/DG",b:"Plan d'action priorisé Valeur × Effort. Roadmap 6–24 mois livrée au COMEX/DG. Préparation de la succession dès J+1."}
             ]:[
-              {w:"Week 1",t:"Immersion & Flash Audit",b:"100% on-site. IT & business meetings, critical dependency mapping, early signals."},
+              {w:"Week 1",t:"Immersion & Flash assessment",b:"100% on-site. IT & business meetings, critical dependency mapping, early signals."},
               {w:"Weeks 2–3",t:"Stabilization & Quick Wins",b:"Reassure teams. Rapid gains visible from day 10. Urgency/importance prioritization."},
               {w:"Week 4",t:"Roadmap & Board Reporting",b:"Value × Effort action plan. 6–24 month roadmap delivered to the Board."}
             ]).map((s,i,arr)=>(
@@ -837,18 +837,18 @@ export default function OctopusLineConseil() {
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>
             {(lang==="fr"?[
               ["🎯 Pragmatiques","Toujours centrés sur l'enjeu business. Pas de technologie pour la technologie."],
-              ["⚡ Disponibles sous 48h","Nos experts interviennent immédiatement. Sans courbe d'apprentissage."],
+              ["⚡ Démarrage rapide","Intervention sous 48h selon le contexte. Sans courbe d'apprentissage."],
               ["🤝 Business Partners","Techniques avec les équipes, stratégiques avec la DG et le COMEX."],
               ["🔒 Sans langue de bois","Nous disons ce que nous voyons, avec diplomatie mais en toute franchise."],
-              ["🏛️ Niveau CODIR/COMEX/DG","Nos experts sont rattachés CODIR/COMEX/DG sur toutes les missions."],
-              ["🌍 Territoire","Sophia Antipolis · Monaco · Nice · Aix/Marseille · Suisse · Paris · International"]
+              ["🏛️ Niveau CODIR/COMEX/DG","Interlocuteurs directs du CODIR, du COMEX et de la Direction générale."],
+              ["🌍 Territoire","Sophia Antipolis · Monaco · Nice · Marseille · Suisse · Paris · International"]
             ]:[
               ["🎯 Pragmatic","Always focused on business impact. No technology for technology's sake."],
-              ["⚡ Available within 48h","Our experts intervene immediately. No learning curve."],
+              ["⚡ Fast start","On site within 48h depending on context. No learning curve."],
               ["🤝 Business Partners","Technical with teams, strategic with the Board and COMEX."],
               ["🔒 Transparent","We say what we see, with diplomacy but full honesty."],
-              ["🏛️ Board Level","Our experts operate at CODIR/COMEX/DG level on all assignments."],
-              ["🌍 Territory","Sophia Antipolis · Monaco · Nice · Aix/Marseille · Switzerland · Paris · International"]
+              ["🏛️ Board Level","Direct counterparts of the executive committee and the CEO."],
+              ["🌍 Territory","Sophia Antipolis · Monaco · Nice · Marseille · Switzerland · Paris · International"]
             ]).map(([h,p],i)=>(
               <div key={i} style={{padding:"1rem",background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"8px"}}>
                 <div style={{fontSize:"0.82rem",fontWeight:700,color:"#fff",marginBottom:"0.3rem"}}>{h}</div>
