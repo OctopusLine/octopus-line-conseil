@@ -137,6 +137,7 @@ export default function OctopusLineConseil() {
         /* MODES */
         .modes-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:2rem; }
         .mode-card { border-radius:10px; padding:1.5rem; }
+        .engagements-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
 
         footer { padding:2vw 4vw; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:flex-start; align-items:center; color:rgba(255,255,255,0.4); font-size:0.8rem; gap:2rem; flex-wrap:wrap; }
 
@@ -149,6 +150,7 @@ export default function OctopusLineConseil() {
           .methode-grid { grid-template-columns:1fr; gap:2rem; }
           .missions-grid { grid-template-columns:1fr 1fr; }
           .modes-grid { grid-template-columns:1fr; }
+          .engagements-grid { grid-template-columns:1fr 1fr; }
           .strategie-grid { grid-template-columns:1fr !important; }
           .diagnostic-grid { grid-template-columns:1fr !important; }
           .role-grid { grid-template-columns:1fr 1fr; }
@@ -170,6 +172,7 @@ export default function OctopusLineConseil() {
           .role-box { min-height:auto; }
           .missions-grid { grid-template-columns:1fr; }
           .modes-grid { grid-template-columns:1fr; }
+          .engagements-grid { grid-template-columns:1fr; }
           .methode-grid { grid-template-columns:1fr !important; gap:2rem !important; }
           .strategie-grid { grid-template-columns:1fr !important; }
           .diagnostic-grid { grid-template-columns:1fr !important; }
@@ -189,6 +192,7 @@ export default function OctopusLineConseil() {
           .hero h1 { font-size:2rem; }
           nav { padding:8px 12px; }
           .nav-dispo { display:none; }
+          .eyebrow-sep { display:none; }
           .logo { font-size:0.95rem; }
         }
       `}</style>
@@ -243,7 +247,7 @@ export default function OctopusLineConseil() {
             <span style={{whiteSpace:"nowrap"}}>
               {lang==="fr"?"Manager de Transition":"Interim Management"}
             </span>
-            <span style={{opacity:0.6}}>·</span>
+            <span className="eyebrow-sep" style={{opacity:0.6}}>·</span>
             <span style={{whiteSpace:"nowrap"}}>
               {lang==="fr"?"DSI · CTO · CAIO · RSSI / CISO":"CIO · CTO · CAIO · CISO"}
             </span>
@@ -817,6 +821,30 @@ export default function OctopusLineConseil() {
               <div key={i} style={{padding:"1rem",background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"8px"}}>
                 <div style={{fontSize:"0.82rem",fontWeight:700,color:"#fff",marginBottom:"0.3rem"}}>{h}</div>
                 <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.6}}>{p}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"3.5rem auto 0"}}>
+          <div className="section-label" style={{marginBottom:"1.2rem"}}>{lang==="fr"?"NOS ENGAGEMENTS":"OUR COMMITMENTS"}</div>
+          <div className="engagements-grid">
+            {(lang==="fr"?[
+              {i:"cadenas",t:"Confidentialité",d:"Accord de confidentialité signé dès le premier échange détaillé. Aucune référence citée sans l'accord du client."},
+              {i:"balance",t:"Neutralité",d:"Indépendant des éditeurs : aucune commission sur les solutions recommandées."},
+              {i:"dsi",t:"Un associé à vos côtés",d:"Un interlocuteur unique, du premier échange à la passation."},
+              {i:"relais",t:"Passation préparée",d:"Dès le premier jour, pour que vos équipes restent autonomes après la mission."},
+              {i:"equipe",t:"Conduite du changement",d:"Transformer, c'est d'abord remobiliser les équipes : adhésion, formation, adoption de l'IA."}
+            ]:[
+              {i:"cadenas",t:"Confidentiality",d:"NDA signed from the first detailed discussion. No reference cited without the client's consent."},
+              {i:"balance",t:"Neutrality",d:"Independent from software vendors: no commission on recommended solutions."},
+              {i:"dsi",t:"A partner at your side",d:"A single point of contact, from first call to handover."},
+              {i:"relais",t:"Planned handover",d:"From day one, so your teams stay autonomous after the assignment."},
+              {i:"equipe",t:"Change management",d:"Transformation starts with re-engaging teams: buy-in, training, AI adoption."}
+            ]).map((e)=>(
+              <div key={e.i} style={{background:"#071120",border:"1px solid rgba(111,211,189,0.15)",borderRadius:"12px",padding:"1.3rem"}}>
+                <Icon name={e.i} size={24}/>
+                <div style={{fontSize:"0.95rem",fontWeight:800,color:"#fff",margin:"0.9rem 0 0.4rem"}}>{e.t}</div>
+                <div style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.55)",lineHeight:1.6}}>{e.d}</div>
               </div>
             ))}
           </div>
