@@ -668,6 +668,56 @@ export default function OctopusLineConseil() {
             </div>
           ))}
         </div>
+              <div className="two-col-grid reveal" style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0",display:"grid",gridTemplateColumns:"1fr 1fr",gap:"2rem"}}>
+          <div style={{background:"rgba(8,18,38,0.8)",border:"1px solid #ff6b6b33",borderRadius:"16px",padding:"2rem",borderTop:"3px solid #ff6b6b"}}>
+            <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1.5rem"}}>
+              <span style={{fontSize:"2rem"}}>🔍</span>
+              <div>
+                <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Diagnostic cyber & conformité":"Cyber & compliance assessment"}</div>
+                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#ff6b6b",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Où en êtes-vous face à NIS2 et compagnie":"Where you stand on NIS2 and beyond"}</div>
+              </div>
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:"0.8rem"}}>
+              {(lang==="fr"?[{t:"Exposition réglementaire",d:"Êtes-vous concerné par NIS2 (entité essentielle ou importante), DORA, le RGPD et l'AI Act ? Obligations et calendrier."},{t:"Niveau de maturité cyber",d:"Écart avec les mesures de l'ANSSI et l'ISO 27001 : gouvernance, accès, sauvegardes, PRA, fournisseurs. Positionnement de 0 à 5."},{t:"Risques majeurs et IA",d:"Les cinq risques prioritaires pour l'activité, dont les usages de l'IA et le shadow AI."}]:[{t:"Regulatory exposure",d:"Are you in scope of NIS2 (essential or important entity), DORA, GDPR and the AI Act? Obligations and timeline."},{t:"Cyber maturity level",d:"Gap with ANSSI measures and ISO 27001: governance, access, backups, disaster recovery, suppliers. Scored from 0 to 5."},{t:"Major risks and AI",d:"The five priority risks for the business, including AI usage and shadow AI."}]).map((item,i)=>(
+                <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"#ff6b6b0a",border:"1px solid #ff6b6b1a",borderRadius:"8px"}}>
+                  <span style={{color:"#ff6b6b",fontWeight:900,flexShrink:0}}>→</span>
+                  <div>
+                    <div style={{fontSize:"0.82rem",fontWeight:700,color:"#fff",marginBottom:"0.2rem"}}>{item.t}</div>
+                    <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.65}}>{item.d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{background:"rgba(8,18,38,0.8)",border:"1px solid #ff9f6b33",borderRadius:"16px",padding:"2rem",borderTop:"3px solid #ff9f6b"}}>
+            <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1.5rem"}}>
+              <span style={{fontSize:"2rem"}}>🛡️</span>
+              <div>
+                <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Plan de mise en conformité":"Compliance roadmap"}</div>
+                <div style={{fontSize:"0.65rem",fontWeight:700,color:"#ff9f6b",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Comment combler l\'écart en 6 à 18 mois":"How to close the gap in 6 to 18 months"}</div>
+              </div>
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:"0.8rem"}}>
+              {(lang==="fr"?[{t:"Plan de remédiation priorisé",d:"Quick wins à 90 jours et chantiers structurants, chiffrés et séquencés."},{t:"Gouvernance et preuves",d:"Rôles, comité, politique de sécurité et preuves datées, prêtes pour l'assureur, l'auditeur ou un client."},{t:"Résilience et gestion de crise",d:"PCA/PRA testés, procédure de notification NIS2 sous 24 h et 72 h, exercice de crise."}]:[{t:"Prioritised remediation plan",d:"90-day quick wins and structural workstreams, costed and sequenced."},{t:"Governance and evidence",d:"Roles, committee, security policy and dated evidence, ready for insurers, auditors or clients."},{t:"Resilience and crisis management",d:"Tested BCP/DRP, NIS2 notification procedure within 24h and 72h, crisis exercise."}]).map((item,i)=>(
+                <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"#ff9f6b0a",border:"1px solid #ff9f6b1a",borderRadius:"8px"}}>
+                  <span style={{color:"#ff9f6b",fontWeight:900,flexShrink:0}}>→</span>
+                  <div>
+                    <div style={{fontSize:"0.82rem",fontWeight:700,color:"#fff",marginBottom:"0.2rem"}}>{item.t}</div>
+                    <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.65}}>{item.d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"1.5rem auto 0",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:0,background:"rgba(255,107,107,0.04)",border:"1px solid rgba(255,107,107,0.12)",borderRadius:"12px",overflow:"hidden"}}>
+          {(lang==="fr"?[{v:"30j",l:"Diagnostic flash"},{v:"NIS2 · DORA",l:"RGPD · AI Act"},{v:"6-18m",l:"Plan de conformité"},{v:"CODIR/DG",l:"Restitution"}]:[{v:"30d",l:"Flash assessment"},{v:"NIS2 · DORA",l:"GDPR · AI Act"},{v:"6-18m",l:"Compliance roadmap"},{v:"Board",l:"Debrief"}]).map((s,i,arr)=>(
+            <div key={i} style={{padding:"1rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(255,107,107,0.12)":"none"}}>
+              <div style={{fontSize:"clamp(1rem,2.5vw,1.6rem)",fontWeight:900,color:"#ff6b6b",lineHeight:1}}>{s.v}</div>
+              <div style={{fontSize:"clamp(0.5rem,1.2vw,0.62rem)",color:"rgba(255,255,255,0.3)",textTransform:"uppercase",letterSpacing:"0.04em",marginTop:"0.3rem"}}>{s.l}</div>
+            </div>
+          ))}
+        </div>
       </section>
 
             {/* RÉSEAU & PARTENAIRES */}
