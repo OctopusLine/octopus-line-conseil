@@ -7,44 +7,44 @@ import { useMemo, useState } from "react";
 
 type Q = { axe: number; q: string; opts: string[]; reco: string };
 
-const AXES = ["Gouvernance & pilotage", "Sécurité & conformité", "IA & data", "Socle & projets"];
+const AXES = ["Pilotage", "Sécurité & conformité", "IA & changement", "Projets & continuité"];
 
 const QUESTIONS: Q[] = [
-  { axe: 0, q: "Votre schéma directeur SI est-il à jour et partagé avec la direction générale ?",
-    opts: ["Il n'en existe pas", "Il existe mais date de plus de 3 ans", "Il existe, peu suivi", "À jour, revu chaque année", "À jour, piloté en comité de direction"],
-    reco: "Construire ou actualiser le schéma directeur, et le faire valider par la DG." },
-  { axe: 0, q: "Comment sont arbitrées les priorités IT ?",
-    opts: ["Au fil de l'eau, selon l'urgence", "Par la DSI seule", "Avec les métiers, ponctuellement", "En comité régulier avec les métiers", "En comité, sur des critères de valeur chiffrés"],
-    reco: "Mettre en place un comité d'arbitrage IT-métiers avec des critères de valeur." },
-  { axe: 0, q: "Suivez-vous des indicateurs de valeur et de coût de l'IT ?",
-    opts: ["Aucun", "Le budget uniquement", "Quelques indicateurs techniques", "Un tableau de bord partagé", "Coûts, valeur et satisfaction suivis en direction"],
+  { axe: 0, q: "Avez-vous une feuille de route informatique validée par la direction ?",
+    opts: ["Non", "Oui, mais ancienne", "Oui, peu suivie", "Oui, revue chaque année", "Oui, pilotée en comité de direction"],
+    reco: "Construire ou actualiser la feuille de route SI, et la faire valider par la direction." },
+  { axe: 0, q: "Qui décide des priorités informatiques ?",
+    opts: ["L'urgence du moment", "L'informatique seule", "Les métiers, au cas par cas", "Un comité régulier", "Un comité, sur des critères de valeur"],
+    reco: "Mettre en place un comité d'arbitrage direction-métiers avec des critères de valeur." },
+  { axe: 0, q: "Savez-vous ce que l'informatique vous coûte et vous rapporte ?",
+    opts: ["Non", "Le budget seulement", "En partie", "Oui, tableau de bord partagé", "Oui, suivi en comité de direction"],
     reco: "Installer un tableau de bord coûts, valeur et qualité de service lisible par la direction." },
-  { axe: 1, q: "Votre plan de reprise d'activité (PRA) a-t-il été testé dans les 12 derniers mois ?",
-    opts: ["Pas de PRA", "Un PRA existe, jamais testé", "Testé il y a plus d'un an", "Testé dans l'année", "Testé, avec des améliorations suivies"],
-    reco: "Formaliser et tester le PRA, en priorité sur les applications critiques." },
-  { axe: 1, q: "Connaissez-vous votre exposition à NIS2, DORA et au RGPD ?",
-    opts: ["Pas du tout", "Vaguement", "Analyse en cours", "Exposition connue, plan défini", "Plan en cours d'exécution, avec preuves"],
+  { axe: 1, q: "Si vos systèmes tombent demain, savez-vous en combien de temps vous repartez ?",
+    opts: ["Aucune idée", "Plan écrit, jamais testé", "Testé il y a plus d'un an", "Testé cette année", "Testé, avec un délai garanti"],
+    reco: "Formaliser et tester le plan de reprise, en priorité sur les activités critiques." },
+  { axe: 1, q: "Connaissez-vous vos obligations cyber et RGPD (NIS2, DORA) ?",
+    opts: ["Pas du tout", "Vaguement", "Analyse en cours", "Oui, plan défini", "Oui, plan en cours avec preuves"],
     reco: "Qualifier votre exposition réglementaire et bâtir un plan de mise en conformité priorisé." },
-  { axe: 1, q: "Les accès et les sauvegardes sont-ils maîtrisés ?",
-    opts: ["Non", "Partiellement", "Double authentification sur les comptes clés", "Double authentification généralisée, revue des accès", "Revue régulière, sauvegardes isolées et testées"],
+  { axe: 1, q: "Une cyberattaque toucherait-elle durement votre activité ?",
+    opts: ["Oui, sans doute", "Probablement", "Partiellement", "Peu, protections en place", "Non, protections testées"],
     reco: "Généraliser la double authentification, revoir les accès et isoler les sauvegardes." },
-  { axe: 2, q: "Les usages de l'IA dans l'entreprise sont-ils recensés et encadrés ?",
-    opts: ["Inconnus", "Quelques usages connus", "Charte d'usage diffusée", "Registre des usages et comité IA", "Gouvernance IA alignée sur l'AI Act"],
+  { axe: 2, q: "L'usage de l'IA par vos équipes est-il encadré ?",
+    opts: ["On ne sait pas", "Quelques usages connus", "Une charte existe", "Usages recensés, comité IA", "Gouvernance IA conforme à l'AI Act"],
     reco: "Recenser les usages de l'IA, maîtriser le shadow AI et créer un comité IA." },
-  { axe: 2, q: "Avez-vous des cas d'usage IA en production, avec des gains mesurés ?",
-    opts: ["Aucun", "Des tests individuels", "Des POC sans suite", "1 à 2 cas en production", "Plusieurs cas en production, gains mesurés"],
-    reco: "Prioriser 2 ou 3 cas d'usage par la valeur et les passer du POC à la production." },
-  { axe: 2, q: "La qualité et la gouvernance de vos données sont-elles maîtrisées ?",
-    opts: ["Non", "Données dispersées", "Quelques référentiels", "Data platform et référentiels clés", "Gouvernance data en place, propriétaires désignés"],
-    reco: "Fiabiliser les données clés et désigner des propriétaires de données." },
-  { axe: 3, q: "Votre ERP et vos applications cœur de métier sont-ils maîtrisés ?",
-    opts: ["Obsolètes et critiques", "Lourde dette technique", "Fonctionnels, sans trajectoire", "Trajectoire définie", "Modernisés ou en cours, avec un plan suivi"],
+  { axe: 2, q: "L'IA vous fait-elle déjà gagner du temps ou de l'argent, de façon mesurée ?",
+    opts: ["Non", "Des essais individuels", "Des tests sans suite", "1 ou 2 usages en production", "Plusieurs usages, gains mesurés"],
+    reco: "Prioriser 2 ou 3 cas d'usage par la valeur et les passer du test à la production." },
+  { axe: 2, q: "Vos équipes adoptent-elles les nouveaux outils ?",
+    opts: ["Rarement", "Avec beaucoup de résistance", "Inégalement", "Plutôt bien, avec formation", "Oui, accompagnement structuré"],
+    reco: "Structurer la conduite du changement : sponsors, formation, mesure de l'adoption." },
+  { axe: 3, q: "Votre ERP et vos logiciels métiers tiendront-ils vos ambitions à 3 ans ?",
+    opts: ["Non, ils freinent", "Difficilement", "Sans visibilité", "Oui, trajectoire définie", "Oui, modernisation en cours"],
     reco: "Définir la trajectoire ERP et applicative, avec des scénarios chiffrés." },
-  { axe: 3, q: "Vos projets IT sont-ils livrés dans les délais et le budget ?",
-    opts: ["Rarement", "Parfois", "Souvent, avec des dérives", "Généralement", "Toujours, avec un pilotage outillé"],
+  { axe: 3, q: "Vos projets informatiques tiennent-ils délais et budget ?",
+    opts: ["Rarement", "Parfois", "Souvent, avec des dérives", "Généralement", "Toujours"],
     reco: "Renforcer la direction de programme : jalons, risques et comités de pilotage." },
-  { axe: 3, q: "Dépendez-vous d'une ou deux personnes clés pour faire tourner le SI ?",
-    opts: ["Totalement", "Fortement", "Pour certains sujets", "Peu, la documentation existe", "Non, organisation et prestataires maîtrisés"],
+  { axe: 3, q: "Votre informatique dépend-elle d'une ou deux personnes clés ?",
+    opts: ["Totalement", "Fortement", "Sur certains sujets", "Peu", "Non"],
     reco: "Réduire la dépendance aux personnes clés : documentation, binômes, contrats." },
 ];
 
@@ -120,7 +120,7 @@ export default function Diagnostic() {
         {i === -1 && (
           <section>
             <h1 style={{ fontSize: "2.2rem", fontWeight: 900, lineHeight: 1.1, margin: "0 0 1rem" }}>Quelle est la maturité de votre SI ?</h1>
-            <p style={{ color: C.txt, lineHeight: 1.8 }}>12 questions, 5 minutes, sur 4 axes : gouvernance, sécurité et conformité, IA et data, socle et projets. Votre résultat s&apos;affiche immédiatement, avec vos 3 priorités. Aucune donnée n&apos;est demandée ni enregistrée.</p>
+            <p style={{ color: C.txt, lineHeight: 1.8 }}>12 questions, 5 minutes, sur 4 axes : pilotage, sécurité et conformité, IA et changement, projets et continuité. Votre résultat s&apos;affiche immédiatement, avec vos 3 priorités. Aucune donnée n&apos;est demandée ni enregistrée.</p>
             <button onClick={() => setI(0)} style={{ marginTop: "1.5rem", background: C.vert, color: "#02121a", border: "none", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", cursor: "pointer" }}>Commencer le diagnostic →</button>
           </section>
         )}

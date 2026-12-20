@@ -137,6 +137,8 @@ export default function OctopusLineConseil() {
         /* MODES */
         .modes-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:2rem; }
         .mode-card { border-radius:10px; padding:1.5rem; }
+        .situations-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+        .specialiste-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
         .engagements-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
 
         footer { padding:2vw 4vw; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:flex-start; align-items:center; color:rgba(255,255,255,0.4); font-size:0.8rem; gap:2rem; flex-wrap:wrap; }
@@ -151,6 +153,7 @@ export default function OctopusLineConseil() {
           .missions-grid { grid-template-columns:1fr 1fr; }
           .modes-grid { grid-template-columns:1fr; }
           .engagements-grid { grid-template-columns:1fr 1fr; }
+          .situations-grid { grid-template-columns:1fr 1fr; }
           .strategie-grid { grid-template-columns:1fr !important; }
           .diagnostic-grid { grid-template-columns:1fr !important; }
           .role-grid { grid-template-columns:1fr 1fr; }
@@ -173,6 +176,7 @@ export default function OctopusLineConseil() {
           .missions-grid { grid-template-columns:1fr; }
           .modes-grid { grid-template-columns:1fr; }
           .engagements-grid { grid-template-columns:1fr; }
+          .situations-grid, .specialiste-grid { grid-template-columns:1fr; }
           .methode-grid { grid-template-columns:1fr !important; gap:2rem !important; }
           .strategie-grid { grid-template-columns:1fr !important; }
           .diagnostic-grid { grid-template-columns:1fr !important; }
@@ -315,6 +319,55 @@ export default function OctopusLineConseil() {
       </section>
 
                   {/* COMMENT NOUS INTERVENONS */}
+      {/* VOTRE SITUATION */}
+      <section id="situations" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
+          <div className="section-label">{lang==="fr"?"VOTRE SITUATION":"YOUR SITUATION"}</div>
+          <h2 className="section-title">{lang==="fr"?"Vous êtes dans l'une de ces situations ?":"Does one of these sound familiar?"}</h2>
+          <div className="situations-grid">
+            {(lang==="fr"?[
+              {i:"relais",t:"Votre DSI part ou ne peut plus tenir le poste",d:"Reprise en main immédiate, continuité des opérations, réorganisation et préparation de la succession.",u:"Durée type : 3 à 9 mois",l:"Livrable : DSI stabilisée, successeur préparé"},
+              {i:"jalons",t:"Un programme ou un ERP dérape",d:"Diagnostic flash, recadrage avec l'intégrateur, nouveau plan réaliste et pilotage jusqu'à la mise en service.",u:"Durée type : 30 jours de diagnostic, puis pilotage",l:"Livrable : plan recadré, coûts et délais tenus"},
+              {i:"bouclier",t:"Une crise cyber ou une mise en conformité NIS2",d:"Gestion de crise, remédiation, puis plan de conformité NIS2, DORA, RGPD et AI Act, avec preuves.",u:"Durée type : 6 à 18 mois",l:"Livrable : plan priorisé, preuves pour l'assureur"},
+              {i:"ia",t:"Votre IA reste bloquée au stade du test",d:"Choix de 2 ou 3 cas d'usage par la valeur, gouvernance IA, passage en production et adoption par les équipes.",u:"Durée type : 3 à 6 mois",l:"Livrable : cas en production, gains mesurés"}
+            ]:[
+              {i:"relais",t:"Your CIO is leaving or can no longer hold the role",d:"Immediate takeover, business continuity, reorganisation and succession planning.",u:"Typical duration: 3 to 9 months",l:"Deliverable: stable IT function, successor ready"},
+              {i:"jalons",t:"A programme or ERP is going off track",d:"Flash assessment, reset with the integrator, a realistic new plan and steering through go-live.",u:"Typical duration: 30-day assessment, then steering",l:"Deliverable: reset plan, cost and schedule on track"},
+              {i:"bouclier",t:"A cyber crisis or NIS2 compliance",d:"Crisis management, remediation, then a NIS2, DORA, GDPR and AI Act compliance plan, with evidence.",u:"Typical duration: 6 to 18 months",l:"Deliverable: prioritised plan, evidence for insurers"},
+              {i:"ia",t:"Your AI is stuck at the pilot stage",d:"Pick 2 or 3 use cases by value, AI governance, move to production and team adoption.",u:"Typical duration: 3 to 6 months",l:"Deliverable: use cases live, measured gains"}
+            ]).map((c)=>(
+              <a key={c.i} href="#contact" onClick={(e)=>{e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}} style={{textDecoration:"none",color:"inherit",background:"#071120",border:"1px solid rgba(111,211,189,0.15)",borderRadius:"14px",padding:"1.4rem",display:"flex",flexDirection:"column",gap:"0.6rem"}}>
+                <Icon name={c.i} size={24}/>
+                <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",lineHeight:1.3}}>{c.t}</div>
+                <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.6)",lineHeight:1.6,flex:1}}>{c.d}</div>
+                <div style={{fontSize:"0.75rem",color:"#6fd3bd",fontWeight:700}}>{c.u}</div>
+                <div style={{fontSize:"0.75rem",color:"rgba(255,255,255,0.5)"}}>{c.l}</div>
+                <div style={{fontSize:"0.8rem",color:"#6fd3bd",fontWeight:800,marginTop:"0.3rem"}}>{lang==="fr"?"En parler →":"Let's talk →"}</div>
+              </a>
+            ))}
+          </div>
+          <div style={{marginTop:"2.5rem",background:"rgba(111,211,189,0.05)",border:"1px solid rgba(111,211,189,0.15)",borderRadius:"14px",padding:"1.6rem"}}>
+            <div style={{fontSize:"1.15rem",fontWeight:900,color:"#fff",marginBottom:"1rem"}}>{lang==="fr"?"Pourquoi un spécialiste plutôt qu'un cabinet généraliste ?":"Why a specialist rather than a generalist firm?"}</div>
+            <div className="specialiste-grid">
+              {(lang==="fr"?[
+                ["DSI de métier","20 ans de direction SI en CODIR : pas un profil trouvé dans un vivier, un dirigeant qui a déjà tenu le poste."],
+                ["IA et cyber en production","Des gains d'IA mesurés et des mises en conformité menées, pas seulement des recommandations."],
+                ["Présent sur place","Basé sur la Côte d'Azur : Sophia Antipolis, Nice, Monaco, Aix-Marseille. Sur site dès la première semaine."]
+              ]:[
+                ["A CIO by trade","20 years leading IT at executive-committee level: not a profile from a pool, an executive who has held the role."],
+                ["AI and cyber in production","Measured AI gains and completed compliance programmes, not just recommendations."],
+                ["On site","Based on the French Riviera: Sophia Antipolis, Nice, Monaco, Aix-Marseille. On site from week one."]
+              ]).map(([h,p])=>(
+                <div key={h}>
+                  <div style={{fontSize:"0.9rem",fontWeight:800,color:"#6fd3bd",marginBottom:"0.35rem"}}>{h}</div>
+                  <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.6)",lineHeight:1.6}}>{p}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="modes" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
