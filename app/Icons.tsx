@@ -12,6 +12,11 @@ const PATHS: Record<string, React.ReactNode> = {
   cadenas: (<><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></>),
   balance: (<><path d="M12 3.5v17M7.5 20.5h9"/><path d="M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></>),
   equipe: (<><circle cx="8" cy="8.5" r="2.6"/><circle cx="16" cy="8.5" r="2.6"/><path d="M3 19c.5-3 2.6-4.8 5-4.8s4.5 1.8 5 4.8"/><path d="M11 19c.5-3 2.6-4.8 5-4.8s4.5 1.8 5 4.8"/></>),
+  cible: (<><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></>),
+  poignee: (<><path d="M3 11l4-4 4 2 3-2 3 1 4 3"/><path d="M7 7l-4 4 6 6c.8.8 2 .8 2.8 0l5.7-5.7"/><path d="M10 14l2 2M12.5 11.5l2.5 2.5"/></>),
+  lien: (<><path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6.3"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7l1.5-1.5"/></>),
+  graph: (<><path d="M4 20h16"/><rect x="6" y="11" width="3" height="7" rx=".6"/><rect x="11" y="7" width="3" height="11" rx=".6"/><rect x="16" y="4" width="3" height="14" rx=".6"/></>),
+  loupe: (<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></>),
   dsi: (<><circle cx="12" cy="8" r="3.5"/><path d="M5 20.5c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/><path d="M12 14.5v3"/></>),
 };
 
