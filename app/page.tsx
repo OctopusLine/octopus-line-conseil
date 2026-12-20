@@ -339,7 +339,7 @@ export default function OctopusLineConseil() {
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie IA et socle data, comité IA, maîtrise du shadow AI, passage du POC à l'industrialisation. +15 à 20 % de productivité documentés.":"AI strategy and data foundations, AI committee, shadow AI control, from POC to production. +15 to 20% documented productivity."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(0,240,192,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="cloud" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#00f0c0"}}>CTO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#00f0c0",textTransform:"uppercase"}}>{lang==="fr"?"CLOUD & ARCHITECTURE":"CLOUD & ARCHITECTURE"}</div></div></div>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="cloud" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#00f0c0"}}>CTO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#00f0c0",textTransform:"uppercase"}}>{lang==="fr"?"ARCHITECTURE & CLOUD":"ARCHITECTURE & CLOUD"}</div></div></div>
               <div style={{height:"2px",background:"rgba(0,240,192,0.5)",marginBottom:"12px"}}></div>
               <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Architecture, urbanisation & orchestration · Cloud, API & agents IA":"Architecture, enterprise design & orchestration · Cloud, APIs & AI agents"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Architecture et urbanisation du SI, cloud hybride (Azure), intégration et orchestration des API et des agents, excellence opérationnelle.":"Enterprise architecture, hybrid cloud (Azure), integration and orchestration of APIs and agents, operational excellence."}</div>
@@ -455,7 +455,7 @@ export default function OctopusLineConseil() {
             {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"carte",d:"Diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
             {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"ia",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, passage du POC à l'industrialisation."},
             {n:"04",t:"Cybersécurité & RSSI de transition",c:"#ff4d4d",i:"bouclier",d:"Conformité et diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
-            {n:"05",t:"Cloud & CTO de transition",c:"#289cff",i:"cloud",d:"Architecture et urbanisation du SI, cloud hybride, intégration et orchestration des API et des agents."},
+            {n:"05",t:"Architecture & CTO de transition",c:"#289cff",i:"cloud",d:"Architecture et urbanisation du SI, cloud hybride, intégration et orchestration des API et des agents."},
             {n:"06",t:"Direction de Programme",c:"#ff9800",i:"jalons",d:"Programmes complexes, appels d'offres et intégrateurs, maîtrise des coûts, des délais et de la qualité."},
             {n:"07",t:"Gestion de Crise",c:"#ff6b6b",i:"phare",d:"Crise IT ou managériale, départ soudain du DSI, remédiation et stabilisation rapide."},
             {n:"08",t:"Green IT & Optimisation des coûts",c:"#35ff9c",i:"feuille",d:"Virtualisation, rationalisation du parc et des applications, réemploi du matériel, démarche RSE."}
@@ -464,7 +464,7 @@ export default function OctopusLineConseil() {
             {n:"02",t:"IT Master Plan & Transformation",c:"#b86cff",i:"carte",d:"Assessment, IT master plan, roadmap, ERP strategy and IT modernisation."},
             {n:"03",t:"AI & Interim CAIO",c:"#00ffd5",i:"ia",d:"AI strategy, generative and agentic AI, AI governance and AI Act, from POC to production."},
             {n:"04",t:"Cybersecurity & Interim CISO",c:"#ff4d4d",i:"bouclier",d:"Compliance and cyber assessment, NIS2, DORA, GDPR, ISO 27001, BCP/DRP and evidence for insurers and auditors."},
-            {n:"05",t:"Cloud & Interim CTO",c:"#289cff",i:"cloud",d:"Enterprise architecture, hybrid cloud, integration and orchestration of APIs and agents."},
+            {n:"05",t:"Architecture & Interim CTO",c:"#289cff",i:"cloud",d:"Enterprise architecture, hybrid cloud, integration and orchestration of APIs and agents."},
             {n:"06",t:"Programme Direction",c:"#ff9800",i:"jalons",d:"Complex programmes, tenders and integrators, cost, schedule and quality control."},
             {n:"07",t:"Crisis Management",c:"#ff6b6b",i:"phare",d:"IT or leadership crisis, sudden CIO departure, remediation and rapid stabilisation."},
             {n:"08",t:"Green IT & Cost Optimisation",c:"#35ff9c",i:"feuille",d:"Virtualisation, rationalisation of hardware and applications, hardware reuse, CSR programme."}
