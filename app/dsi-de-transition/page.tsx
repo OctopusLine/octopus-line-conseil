@@ -11,7 +11,7 @@ const fr: Offer = {
   label: "DSI de transition",
   title: "Votre DSI part ?",
   accent: "La continuité dès le premier jour.",
-  intro: "Départ soudain, arrêt maladie, DSI en difficulté ou organisation à reconstruire : je prends la direction des systèmes d'information le temps qu'il faut, je stabilise, je réorganise et je prépare la suite. Sur place, à Sophia Antipolis, Nice, Monaco ou Aix-Marseille.",
+  intro: "Départ soudain, arrêt maladie, DSI en difficulté ou organisation à reconstruire : nous prenons la direction des systèmes d'information le temps qu'il faut, nous stabilisons, nous réorganisons et nous préparons la suite. Sur place, à Sophia Antipolis, Nice, Monaco ou Aix-Marseille.",
   signals: [
     "Votre DSI vient de partir, ou part dans les prochaines semaines.",
     "Les équipes IT sont démobilisées et les projets s'enlisent.",
@@ -21,7 +21,7 @@ const fr: Offer = {
   steps: [
     { w: "Semaine 1", t: "Reprise en main", d: "Immersion sur site, rencontre des équipes et des métiers, cartographie des risques et des urgences." },
     { w: "Semaines 2 à 4", t: "Stabilisation", d: "Remobilisation des équipes, premiers gains visibles, gouvernance et reporting à la direction." },
-    { w: "Mois 2 et suivants", t: "Réorganisation et succession", d: "Organisation cible, feuille de route, recrutement du successeur et passation préparée." },
+    { w: "Mois 2 et suivants", t: "Réorganisation et succession", d: "Organisation cible, feuille de route, recrutement du successeur en parallèle de la mission, et passation préparée." },
   ],
   deliverables: [
     "Une DSI stabilisée et des équipes remobilisées",
@@ -42,7 +42,7 @@ const en: Offer = {
   label: "Interim CIO",
   title: "Your CIO is leaving?",
   accent: "Continuity from day one.",
-  intro: "Sudden departure, sick leave, a struggling CIO or an organisation to rebuild: I take over the IT function for as long as needed, stabilise it, reorganise it and prepare what comes next. On site in Sophia Antipolis, Nice, Monaco or Aix-Marseille.",
+  intro: "Sudden departure, sick leave, a struggling CIO or an organisation to rebuild: we take over the IT function for as long as needed, stabilise it, reorganise it and prepare what comes next. On site in Sophia Antipolis, Nice, Monaco or Aix-Marseille.",
   signals: [
     "Your CIO has just left, or is leaving in the coming weeks.",
     "IT teams are disengaged and projects are stalling.",
@@ -52,7 +52,7 @@ const en: Offer = {
   steps: [
     { w: "Week 1", t: "Takeover", d: "On-site immersion, meetings with IT and business teams, mapping of risks and emergencies." },
     { w: "Weeks 2 to 4", t: "Stabilisation", d: "Re-engaging teams, first visible gains, governance and reporting to management." },
-    { w: "Month 2 onwards", t: "Reorganisation and succession", d: "Target organisation, roadmap, hiring the successor and a planned handover." },
+    { w: "Month 2 onwards", t: "Reorganisation and succession", d: "Target organisation, roadmap, hiring the successor in parallel, and a planned handover." },
   ],
   deliverables: [
     "A stable IT function and re-engaged teams",

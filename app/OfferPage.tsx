@@ -63,7 +63,7 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
       </section>
 
       <section style={sec}>
-        <h2 style={h2}>{L("Comment j'interviens", "How I work")}</h2>
+        <h2 style={h2}>{L("Comment nous intervenons", "How we work")}</h2>
         <div className="offer-grid-3">
           {o.steps.map((s) => (
             <div key={s.t} style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: 12, padding: "1.3rem" }}>

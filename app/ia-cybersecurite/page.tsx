@@ -11,7 +11,7 @@ const fr: Offer = {
   label: "IA & cybersécurité",
   title: "L'IA qui produit des gains,",
   accent: "dans un cadre sécurisé.",
-  intro: "Vos équipes utilisent déjà l'IA, souvent sans cadre. Les tests ne passent pas en production, et NIS2 ou l'AI Act arrivent. J'encadre les usages, je mets 2 ou 3 cas d'usage en production avec des gains mesurés, et je sécurise l'ensemble.",
+  intro: "Vos équipes utilisent déjà l'IA, souvent sans cadre. Les tests ne passent pas en production, et NIS2 ou l'AI Act arrivent. Nous encadrons les usages, nous mettons 2 ou 3 cas d'usage en production avec des gains mesurés, et nous sécurisons l'ensemble.",
   signals: [
     "Vos équipes utilisent ChatGPT ou Copilot sans règle commune.",
     "Vos projets IA restent au stade du test.",
@@ -42,7 +42,7 @@ const en: Offer = {
   label: "AI & cybersecurity",
   title: "AI that delivers gains,",
   accent: "within a secure framework.",
-  intro: "Your teams already use AI, often without rules. Pilots never reach production, and NIS2 or the AI Act are coming. I frame the usage, move 2 or 3 use cases into production with measured gains, and secure the whole.",
+  intro: "Your teams already use AI, often without rules. Pilots never reach production, and NIS2 or the AI Act are coming. We frame the usage, move 2 or 3 use cases into production with measured gains, and secure the whole.",
   signals: [
     "Your teams use ChatGPT or Copilot with no common rules.",
     "Your AI projects stay at the pilot stage.",
