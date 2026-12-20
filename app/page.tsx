@@ -301,7 +301,7 @@ export default function OctopusLineConseil() {
           </div>
           <div style={{background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:12,padding:"18px"}}>
             <p style={{fontSize:"0.78rem",color:"rgba(255,255,255,0.5)",lineHeight:1.7,marginBottom:"8px"}}>{lang==="fr"?"Missions directes ou via cabinets partenaires. Management de transition, transformation SI, gouvernance IT, cybersécurité, IA & Innovation.":"Direct assignments or partner firms. Interim management, IT transformation, IT governance, cybersecurity, AI & Innovation."}</p>
-            <div style={{fontSize:"0.72rem",fontWeight:800,color:"#6fd3bd"}}>🌍 {lang==="fr"?"Sophia Antipolis · Monaco · Nice · Marseille · Suisse · Paris · International":"Sophia Antipolis · Monaco · French Riviera · Marseille · Switzerland · Paris · International"}</div>
+            <div style={{fontSize:"0.72rem",fontWeight:800,color:"#6fd3bd"}}>🌍 {lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
           </div>
         </div>
       </section>
@@ -801,14 +801,14 @@ export default function OctopusLineConseil() {
               ["🤝 Business Partners","Techniques avec les équipes, stratégiques avec la DG et le COMEX."],
               ["🔒 Sans langue de bois","Nous disons ce que nous voyons, avec diplomatie mais en toute franchise."],
               ["🏛️ Niveau CODIR/COMEX/DG","Interlocuteurs directs du CODIR, du COMEX et de la Direction générale."],
-              ["🌍 Territoire","Sophia Antipolis · Monaco · Nice · Marseille · Suisse · Paris · International"]
+              ["🌍 Territoire","Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International"]
             ]:[
               ["🎯 Pragmatic","Always focused on business impact. No technology for technology's sake."],
               ["⚡ Fast start","On site within 48h depending on context. No learning curve."],
               ["🤝 Business Partners","Technical with teams, strategic with the Board and COMEX."],
               ["🔒 Transparent","We say what we see, with diplomacy but full honesty."],
               ["🏛️ Board Level","Direct counterparts of the executive committee and the CEO."],
-              ["🌍 Territory","Sophia Antipolis · Monaco · Nice · Marseille · Switzerland · Paris · International"]
+              ["🌍 Territory","Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"]
             ]).map(([h,p],i)=>(
               <div key={i} style={{padding:"1rem",background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:"8px"}}>
                 <div style={{fontSize:"0.82rem",fontWeight:700,color:"#fff",marginBottom:"0.3rem"}}>{h}</div>
@@ -878,7 +878,7 @@ export default function OctopusLineConseil() {
           <ContactForm lang={lang==="fr"?"fr":"en"} />
           <div style={{display:"flex",alignItems:"center",gap:"1rem",flexWrap:"wrap",marginTop:"18px"}}>
             <a href="tel:+33623733484" style={{fontSize:"0.88rem",fontWeight:700,color:"#6fd3bd",textDecoration:"none"}}>📞 +33 (0)6 23 73 34 84</a>
-            <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.4)"}}>Sophia Antipolis · Monaco · Paris · International</div>
+            <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.4)"}}>{lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
           </div>
         </div>
       </section>
@@ -889,7 +889,7 @@ export default function OctopusLineConseil() {
           <strong>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
         <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a></div>
-        <div style={{color:"rgba(255,255,255,0.3)"}}>DSI · CTO · CAIO · RSSI · CISO · {lang==="fr"?"Sophia Antipolis · Monaco · Paris · International":"Sophia Antipolis · Monaco · Paris · International"}</div>
+        <div style={{color:"rgba(255,255,255,0.3)"}}>DSI · CTO · CAIO · RSSI · CISO · {lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
       </footer>
     </>
   );
