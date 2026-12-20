@@ -57,6 +57,36 @@ const NIVEAUX = [
 
 const C = { bg: "#020b18", card: "#071120", vert: "#6fd3bd", txt: "rgba(255,255,255,0.75)", bord: "rgba(111,211,189,0.2)" };
 
+
+function Radar({ values, labels }: { values: number[]; labels: string[] }) {
+  const size = 360, c = size / 2, r = 120, n = values.length;
+  const pt = (i: number, v: number) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+    return [c + Math.cos(a) * r * (v / 5), c + Math.sin(a) * r * (v / 5)];
+  };
+  const poly = (v: number[]) => v.map((x, i) => pt(i, x).join(",")).join(" ");
+  return (
+    <svg viewBox={`-130 -10 ${size + 260} ${size + 20}`} style={{ width: "100%", maxWidth: "620px", display: "block", margin: "0 auto" }} role="img" aria-label="Radar de maturité">
+      {[1, 2, 3, 4, 5].map((k) => (
+        <polygon key={k} points={poly(Array(n).fill(k))} fill="none" stroke="rgba(255,255,255,0.12)" />
+      ))}
+      {values.map((_, i) => { const [x, y] = pt(i, 5); return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="rgba(255,255,255,0.12)" />; })}
+      <polygon points={poly(values)} fill="rgba(111,211,189,0.28)" stroke="#6fd3bd" strokeWidth={2.5} />
+      {values.map((v, i) => { const [x, y] = pt(i, v); return <circle key={i} cx={x} cy={y} r={4} fill="#6fd3bd" />; })}
+      {labels.map((l, i) => {
+        const [x, y] = pt(i, 6.1);
+        const anchor = Math.abs(x - c) < 5 ? "middle" : x > c ? "start" : "end";
+        return (
+          <text key={l} x={x} y={y} fill="#fff" fontSize="13" fontWeight={700} textAnchor={anchor}>
+            <tspan x={x} dy="-0.3em">{l}</tspan>
+            <tspan x={x} dy="1.3em" fill="#6fd3bd" fontWeight={900}>{values[i].toFixed(1)} / 5</tspan>
+          </text>
+        );
+      })}
+    </svg>
+  );
+}
+
 export default function Diagnostic() {
   const [i, setI] = useState(-1);
   const [rep, setRep] = useState<number[]>([]);
@@ -119,16 +149,7 @@ export default function Diagnostic() {
           <section>
             <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "0 0 0.4rem" }}>Votre niveau : <span style={{ color: C.vert }}>{res.niveau.nom}</span></h1>
             <p style={{ color: C.txt, lineHeight: 1.7 }}>Score global : <strong>{res.global.toFixed(1)} / 5</strong>. {res.niveau.msg}</p>
-            <div style={{ display: "grid", gap: "0.8rem", margin: "1.5rem 0" }}>
-              {AXES.map((a, k) => (
-                <div key={a}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.9rem", marginBottom: "4px" }}><span>{a}</span><strong>{res.parAxe[k].toFixed(1)} / 5</strong></div>
-                  <div style={{ height: "10px", background: "rgba(255,255,255,0.08)", borderRadius: "5px", overflow: "hidden" }}>
-                    <div style={{ width: `${(res.parAxe[k] / 5) * 100}%`, height: "100%", background: C.vert }} />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <div style={{ margin: "1.5rem 0" }}><Radar values={res.parAxe} labels={AXES} /></div>
             <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: "1.5rem 0 0.8rem" }}>Vos 3 priorités</h2>
             <ol style={{ color: C.txt, lineHeight: 1.8, paddingLeft: "1.2rem" }}>
               {res.prios.map((p, k) => <li key={p} style={{ listStyle: "none" }}><strong style={{ color: C.vert }}>{k + 1}.</strong> {p}</li>)}
