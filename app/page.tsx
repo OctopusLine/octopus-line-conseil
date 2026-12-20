@@ -308,8 +308,11 @@ export default function OctopusLineConseil() {
       <section id="modes" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
-            {lang==="fr"?"COMMENT NOUS INTERVENONS":"HOW WE WORK"}
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
+            <div>
+              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
+              <div>{lang==="fr"?"COMMENT NOUS INTERVENONS":"HOW WE WORK"}</div>
+            </div>
           </div>
           <h2 className="section-title">{lang==="fr"?"Trois façons d'intervenir,":"Three ways to engage,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"une seule exigence : l'impact.":"one single requirement: impact."}</span></h2>
         </div>
@@ -384,8 +387,11 @@ export default function OctopusLineConseil() {
       <section id="strategie" style={{background:"#030d1a",borderTop:"1px solid rgba(111,211,189,0.06)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
-            {lang==="fr"?"STRATÉGIE SI & GOUVERNANCE":"IT STRATEGY & GOVERNANCE"}
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
+            <div>
+              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
+              <div>{lang==="fr"?"STRATÉGIE SI & GOUVERNANCE":"IT STRATEGY & GOVERNANCE"}</div>
+            </div>
           </div>
           <h2 className="section-title">
             {lang==="fr"?"Diagnostic SI &":"IT Assessment &"}<br/>
@@ -485,8 +491,11 @@ export default function OctopusLineConseil() {
       <section id="ai" style={{background:"#020b18",borderTop:"1px solid rgba(111,211,189,0.06)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",color:"#00ffd5"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
-            {lang==="fr"?"IA & INNOVATION":"AI & INNOVATION"}
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
+            <div>
+              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
+              <div>{lang==="fr"?"IA & INNOVATION":"AI & INNOVATION"}</div>
+            </div>
           </div>
           <h2 className="section-title">
             {lang==="fr"?"L'IA générative devient":"Generative AI becomes"}<br/>
@@ -640,8 +649,11 @@ export default function OctopusLineConseil() {
       <section id="cyber" style={{background:"#020409",borderTop:"1px solid rgba(255,80,80,0.08)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",color:"#ff6b6b"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
-            {lang==="fr"?"CYBERSÉCURITÉ & GOUVERNANCE":"CYBERSECURITY & GOVERNANCE"}
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
+            <div>
+              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
+              <div>{lang==="fr"?"CYBERSÉCURITÉ & GOUVERNANCE":"CYBERSECURITY & GOVERNANCE"}</div>
+            </div>
           </div>
           <h2 className="section-title">{lang==="fr"?"Cybersécurité & conformité":"Cybersecurity & compliance"}<br/><span style={{color:"#ff6b6b"}}>{lang==="fr"?"ne sont plus des options.":"are no longer optional."}</span></h2>
           <p className="section-sub">{lang==="fr"?"NIS2, DORA, RGPD, ISO 27001, AI Act : chaque transformation SI, et chaque usage de l'IA, doit intégrer la résilience, la gouvernance et la preuve dès le premier jour.":"NIS2, DORA, GDPR, ISO 27001, AI Act: every IT transformation, and every use of AI, must build in resilience, governance and evidence from day one."}</p>
@@ -725,8 +737,11 @@ export default function OctopusLineConseil() {
       <section id="network" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 2rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
-            {lang==="fr"?"CABINETS PARTENAIRES & RÉSEAU EXECUTIVE":"PARTNER FIRMS & EXECUTIVE NETWORK"}
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
+            <div>
+              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
+              <div>{lang==="fr"?"CABINETS PARTENAIRES & RÉSEAU EXECUTIVE":"PARTNER FIRMS & EXECUTIVE NETWORK"}</div>
+            </div>
           </div>
           <h2 className="section-title">{lang==="fr"?"Missions directes,":"Direct assignments,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"cabinets partenaires &":"executive partner firms &"}</span><br/>{lang==="fr"?"réseau executive IT.":"executive IT network."}</h2>
           <p className="section-sub">{lang==="fr"?"Octopus Line Conseil développe un réseau de managers de transition, experts CIO/CISO/CTO et cabinets partenaires pour répondre rapidement aux contextes stratégiques, critiques ou de transformation.":"Octopus Line Conseil develops a network of interim executives, CIO/CISO/CTO experts and executive partner firms for strategic, transformation and critical environments."}</p>
@@ -782,8 +797,11 @@ export default function OctopusLineConseil() {
       <section id="methode" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
-            {lang==="fr"?"MÉTHODE & POSTURE":"METHOD & APPROACH"}
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
+            <div>
+              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
+              <div>{lang==="fr"?"MÉTHODE & POSTURE":"METHOD & APPROACH"}</div>
+            </div>
           </div>
           <h2 className="section-title">{lang==="fr"?"Notre méthode, votre impact.":"Our method, your impact."}</h2>
           <p className="section-sub">{lang==="fr"?"Une méthode éprouvée, dans des entreprises de 65M€ à 1,5Md€ de CA. Résultats tangibles dès les premières semaines.":"A proven method, across companies from €65M to €1.5B in revenue. Tangible results from the first weeks."}</p>
@@ -885,8 +903,11 @@ export default function OctopusLineConseil() {
       <section id="contact" style={{background:"#020817",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 2rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.5rem",borderRadius:"22%"}}/>
-            CONTACT
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
+            <div>
+              <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
+              <div>CONTACT</div>
+            </div>
           </div>
           <h2 className="section-title">{lang==="fr"?"Un besoin critique,":"A critical need,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"un projet stratégique ?":"a strategic project?"}</span></h2>
           <p className="section-sub">{lang==="fr"?"Direction générale, DSI, cabinets partenaires ou contexte critique : échangeons rapidement sur votre situation, vos enjeux de transformation ou vos besoins en management de transition.":"Executive management, CIO office, partner firms or critical environments: let's discuss your transformation, governance or interim leadership needs."}</p>
