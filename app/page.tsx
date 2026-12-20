@@ -334,28 +334,28 @@ export default function OctopusLineConseil() {
           </div>
           <h2 className="section-title">{lang==="fr"?"Une pieuvre, huit tentacules.":"One octopus, eight tentacles."}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"Un interlocuteur unique.":"A single strategic partner."}</span></h2>
           <p style={{fontSize:"1rem",lineHeight:1.8,color:"rgba(255,255,255,0.7)",maxWidth:"1100px",marginBottom:"3rem"}}>
-            {lang==="fr"?"DSI de transition, transformation IT, cybersécurité, gouvernance, ERP, IA & Innovation — une approche pragmatique centrée business.":"Interim CIO leadership, IT transformation, cybersecurity, governance, ERP, AI & Innovation — a pragmatic business-driven approach."}
+            {lang==="fr"?"DSI de transition, schéma directeur, IA, cybersécurité, cloud, programmes, crise et Green IT — une approche pragmatique centrée business.":"Interim CIO, IT master plan, AI, cybersecurity, cloud, programmes, crisis and Green IT — a pragmatic business-driven approach."}
           </p>
         </div>
         <div style={{maxWidth:"1280px",margin:"0 auto",width:"100%",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"24px"}} className="expertises-grid reveal">
           {(lang==="fr"?[
             {n:"01",t:"DSI de Transition",c:"#6fd3bd",i:"🏛️",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
-            {n:"02",t:"Transformation SI",c:"#b86cff",i:"🚀",d:"Stratégie & feuille de route, modernisation SI, architecture, cloud, automatisation et amélioration continue."},
-            {n:"03",t:"Cybersécurité",c:"#ff4d4d",i:"🔒",d:"Stratégie cybersécurité, conformité NIS2 & ISO 27001, gestion des risques et résilience."},
-            {n:"04",t:"IA, Digital & Innovation",c:"#00ffd5",i:"🤖",d:"Cas d'usage IA, copilots, gouvernance IA, automatisation métier et transformation digitale."},
-            {n:"05",t:"Pilotage Projet",c:"#ff9800",i:"📋",d:"Pilotage programmes complexes, maîtrise coûts, délais, qualité et création de valeur."},
-            {n:"06",t:"Gestion de Crise",c:"#00ffd5",i:"⚠️",d:"Gestion de crise IT, situations d'urgence, remédiation, stabilisation rapide."},
-            {n:"07",t:"Cabinets Partenaires",c:"#289cff",i:"🤝",d:"Réseau de cabinets partenaires, placement IT, missions stratégiques et management de transition."},
-            {n:"08",t:"Réseau Executive IT",c:"#35ff9c",i:"🌐",d:"Experts CIO, CTO, CISO, directeurs de programme et leadership IT pour contextes complexes."}
+            {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"🚀",d:"Diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
+            {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"🤖",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, passage du POC à l'industrialisation."},
+            {n:"04",t:"Cybersécurité & Conformité",c:"#ff4d4d",i:"🔒",d:"Diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
+            {n:"05",t:"Cloud & Architecture",c:"#289cff",i:"☁️",d:"Architecture et urbanisation du SI, cloud hybride, intégration et orchestration des API et des agents."},
+            {n:"06",t:"Direction de Programme",c:"#ff9800",i:"📋",d:"Programmes complexes, appels d'offres et intégrateurs, maîtrise des coûts, des délais et de la qualité."},
+            {n:"07",t:"Gestion de Crise",c:"#ff6b6b",i:"⚠️",d:"Crise IT ou managériale, départ soudain du DSI, remédiation et stabilisation rapide."},
+            {n:"08",t:"Green IT & Optimisation des coûts",c:"#35ff9c",i:"🌱",d:"Virtualisation, rationalisation du parc et des applications, réemploi du matériel, démarche RSE."}
           ]:[
-            {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"🏛️",d:"Interim leadership, IT governance, restructuring and business alignment."},
-            {n:"02",t:"IT Transformation",c:"#b86cff",i:"🚀",d:"Roadmap, modernization, cloud, automation and continuous improvement."},
-            {n:"03",t:"Cybersecurity",c:"#ff4d4d",i:"🔒",d:"Cybersecurity strategy, NIS2 compliance, risk management and resilience."},
-            {n:"04",t:"AI, Digital & Innovation",c:"#00ffd5",i:"🤖",d:"AI use cases, copilots, AI governance, business automation and digital transformation."},
-            {n:"05",t:"Program Management",c:"#ff9800",i:"📋",d:"Complex program delivery, cost control, deadlines and value creation."},
-            {n:"06",t:"Crisis Management",c:"#00ffd5",i:"⚠️",d:"IT crisis management, rapid stabilization, remediation and executive support."},
-            {n:"07",t:"Partner Firms",c:"#289cff",i:"🤝",d:"Executive partner firms, IT placement, strategic assignments and interim leadership."},
-            {n:"08",t:"Executive IT Network",c:"#35ff9c",i:"🌐",d:"CIO, CTO, CISO and program leadership network for complex environments."}
+            {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"🏛️",d:"Interim leadership, restructuring, IT governance, performance management and business alignment."},
+            {n:"02",t:"IT Master Plan & Transformation",c:"#b86cff",i:"🚀",d:"Assessment, IT master plan, roadmap, ERP strategy and IT modernisation."},
+            {n:"03",t:"AI & Interim CAIO",c:"#00ffd5",i:"🤖",d:"AI strategy, generative and agentic AI, AI governance and AI Act, from POC to production."},
+            {n:"04",t:"Cybersecurity & Compliance",c:"#ff4d4d",i:"🔒",d:"Cyber assessment, NIS2, DORA, GDPR, ISO 27001, BCP/DRP and evidence for insurers and auditors."},
+            {n:"05",t:"Cloud & Architecture",c:"#289cff",i:"☁️",d:"Enterprise architecture, hybrid cloud, integration and orchestration of APIs and agents."},
+            {n:"06",t:"Programme Direction",c:"#ff9800",i:"📋",d:"Complex programmes, tenders and integrators, cost, schedule and quality control."},
+            {n:"07",t:"Crisis Management",c:"#ff6b6b",i:"⚠️",d:"IT or leadership crisis, sudden CIO departure, remediation and rapid stabilisation."},
+            {n:"08",t:"Green IT & Cost Optimisation",c:"#35ff9c",i:"🌱",d:"Virtualisation, rationalisation of hardware and applications, hardware reuse, CSR programme."}
           ]).map(card=>(
             <div key={card.n} style={{background:"linear-gradient(180deg,#071120,#04101d)",border:`1px solid ${card.c}55`,borderRadius:"16px",padding:"clamp(16px,3vw,32px)",minHeight:"auto",display:"flex",flexDirection:"column",boxShadow:`0 0 20px ${card.c}18`,wordBreak:"break-word",overflow:"hidden"}}>
               <div style={{display:"flex",justifyContent:"flex-start",marginBottom:"14px",gap:"10px"}}>
