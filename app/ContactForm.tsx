@@ -10,7 +10,7 @@ import { ROLES, LIMITS, isValidEmail, normalizePhone, firstName } from "../supab
 type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error" | "info"; text: string; mailto?: string } | null;
 
-const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "";
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 
 const ROLE_EN: Record<string, string> = { "Direction générale": "Executive management", DSI: "CIO", RSSI: "CISO", DPO: "DPO", DAF: "CFO", Autre: "Other" };
 
