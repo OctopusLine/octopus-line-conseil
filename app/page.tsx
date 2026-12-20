@@ -115,7 +115,7 @@ export default function OctopusLineConseil() {
         .critical-card h3 { font-weight:900; margin-bottom:12px; }
         .critical-card p { color:rgba(255,255,255,0.6); line-height:1.7; font-size:0.88rem; }
 
-        .cyber-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,0.06); }
+        .cyber-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,0.06); }
         .cyber-card { background:#071120; padding:26px; }
         .cyber-card h4 { font-size:1rem; font-weight:900; margin-bottom:10px; }
         .cyber-card p { color:rgba(255,255,255,0.58); line-height:1.7; font-size:0.88rem; }
@@ -691,19 +691,23 @@ export default function OctopusLineConseil() {
             {lang==="fr"?"CYBERSÉCURITÉ & GOUVERNANCE":"CYBERSECURITY & GOVERNANCE"}
           </div>
           <h2 className="section-title">{lang==="fr"?"Cybersécurité & conformité":"Cybersecurity & compliance"}<br/><span style={{color:"#ff6b6b"}}>{lang==="fr"?"ne sont plus des options.":"are no longer optional."}</span></h2>
-          <p className="section-sub">{lang==="fr"?"NIS2, RGPD, ISO 27001, PCA/PRA : chaque transformation SI doit intégrer la résilience et la gouvernance dès le premier jour.":"NIS2, GDPR, ISO 27001, BCP/DRP: every IT transformation must integrate resilience and governance from day one."}</p>
+          <p className="section-sub">{lang==="fr"?"NIS2, DORA, RGPD, ISO 27001, AI Act : chaque transformation SI, et chaque usage de l'IA, doit intégrer la résilience, la gouvernance et la preuve dès le premier jour.":"NIS2, DORA, GDPR, ISO 27001, AI Act: every IT transformation, and every use of AI, must build in resilience, governance and evidence from day one."}</p>
         </div>
         <div className="cyber-grid reveal" style={{maxWidth:"1280px",margin:"0 auto"}}>
           {(lang==="fr"?[
-            {t:"Audit & PSSI",d:"Audit de sécurité complet, politique de sécurité SI, cartographie des risques."},
-            {t:"Conformité NIS2 & RGPD",d:"Mise en conformité réglementaire, DPO, cartographie données, registre des traitements."},
+            {t:"Audit & PSSI",d:"Audit de sécurité, politique de sécurité SI, cartographie des risques et plan de remédiation priorisé : accès, sauvegardes, PRA."},
+            {t:"Conformité NIS2, DORA & RGPD",d:"Exposition réglementaire, mesures de l'ANSSI suivies une à une, registre des traitements, analyses d'impact, accompagnement du DPO."},
+            {t:"Sécurité de l'IA & des agents",d:"Cartographie des usages de l'IA et du shadow AI, droits des agents, données sensibles dans les prompts, cadrage AI Act et ISO/IEC 42001."},
             {t:"Résilience PCA/PRA",d:"Plan de Continuité et Reprise d'Activité. Tests, documentation, exercices de crise."},
-            {t:"Gestion de crise cyber",d:"Intervention sur incident, coordination équipes, retour à la normale."}
+            {t:"Gestion de crise cyber",d:"Intervention sur incident, coordination des équipes, notifications NIS2 sous 24 h et 72 h, retour à la normale."},
+            {t:"Preuves pour l'assureur & l'auditeur",d:"Contrôles documentés et preuves datées, prêts pour un questionnaire d'assureur, un audit ou un client. Nous accompagnons la mise en conformité, nous ne certifions pas."}
           ]:[
-            {t:"Audit & Security Policy",d:"Full security audit, information security policy, risk mapping."},
-            {t:"NIS2 & GDPR Compliance",d:"Regulatory compliance, DPO, data mapping, processing register."},
+            {t:"Audit & Security Policy",d:"Security audit, information security policy, risk mapping and prioritised remediation plan: access, backups, disaster recovery."},
+            {t:"NIS2, DORA & GDPR Compliance",d:"Regulatory exposure, ANSSI measures tracked one by one, processing register, impact assessments, DPO support."},
+            {t:"AI & Agent Security",d:"Mapping of AI usage and shadow AI, agent permissions, sensitive data in prompts, AI Act and ISO/IEC 42001 framing."},
             {t:"BCP/DRP Resilience",d:"Business Continuity and Disaster Recovery Plan. Tests, documentation, crisis exercises."},
-            {t:"Cyber Crisis Management",d:"Incident response, team coordination, return to normal operations."}
+            {t:"Cyber Crisis Management",d:"Incident response, team coordination, NIS2 notifications within 24h and 72h, return to normal operations."},
+            {t:"Evidence for insurers & auditors",d:"Documented controls and dated evidence, ready for an insurer questionnaire, an audit or a client. We support compliance; we do not certify."}
           ]).map((c,i)=>(
             <div key={i} className="cyber-card">
               <div style={{fontSize:"1.5rem",marginBottom:"12px"}}>🔒</div>
