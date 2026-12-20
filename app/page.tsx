@@ -59,13 +59,13 @@ export default function OctopusLineConseil() {
   const modes = {
     fr: [
       { icon: "cible", color: "#6fd3bd", title: "Mission directe", desc: "Un expert senior de notre réseau intervient directement chez vous — DSI, CTO, CAIO ou RSSI/CISO de transition. Démarrage rapide, interlocuteur direct du CODIR et de la DG." },
-      { icon: "poignee", color: "#00ffd5", title: "Placement & Recrutement IT", desc: "Mise en relation entre entreprises et profils IT senior — DSI, CTO, CAIO, RSSI/CISO, architectes, chefs de projet. Réseau qualifié, approche directe et ciblée." },
-      { icon: "lien", color: "#ff9800", title: "Partenariat & Apporteur d'affaires", desc: "Collaboration avec des cabinets de management de transition reconnus — co-traitance, chargé de mission, apport d'affaires." },
+      { icon: "poignee", color: "#00ffd5", title: "Recrutement de dirigeants IT", desc: "DSI, RSSI, CAIO, en relais de nos missions de transition. Critères validés par votre direction générale, décision finale chez vous." },
+      { icon: "lien", color: "#ff9800", title: "Partenariats", desc: "Co-traitance et apport d'affaires avec des cabinets de management de transition reconnus." },
     ],
     en: [
       { icon: "cible", color: "#6fd3bd", title: "Direct assignment", desc: "A senior expert from our network intervenes directly — interim CIO, CTO, CAIO or CISO. Fast start, direct counterpart of the executive team." },
-      { icon: "poignee", color: "#00ffd5", title: "IT Placement & Recruitment", desc: "Connecting companies with senior IT profiles — CIO, CTO, CAIO, CISO, architects, project managers. Qualified network, direct approach." },
-      { icon: "lien", color: "#ff9800", title: "Partnership & Business Introduction", desc: "Collaboration with recognised interim management firms — co-delivery, sub-contracting, business referrals." },
+      { icon: "poignee", color: "#00ffd5", title: "IT executive search", desc: "CIO, CISO, CAIO, as a follow-on to our interim assignments. Criteria approved by your executive team, final decision yours." },
+      { icon: "lien", color: "#ff9800", title: "Partnerships", desc: "Co-delivery and business referrals with recognised interim management firms." },
     ]
   };
 
