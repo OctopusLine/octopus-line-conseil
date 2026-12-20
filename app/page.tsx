@@ -387,8 +387,8 @@ export default function OctopusLineConseil() {
             {lang==="fr"?"STRATÉGIE SI & GOUVERNANCE":"IT STRATEGY & GOVERNANCE"}
           </div>
           <h2 className="section-title">
-            {lang==="fr"?"Schéma Directeur SI &":"IT Master Plan &"}<br/>
-            <span style={{color:"#6fd3bd"}}>{lang==="fr"?"Audit SI.":"IT Audit."}</span>
+            {lang==="fr"?"Diagnostic SI &":"IT Assessment &"}<br/>
+            <span style={{color:"#6fd3bd"}}>{lang==="fr"?"Schéma Directeur.":"IT Master Plan."}</span>
           </h2>
           <p className="section-sub">
             {lang==="fr"
@@ -429,22 +429,22 @@ export default function OctopusLineConseil() {
             </div>
           </div>
 
-          {/* Optimisation & Audit SI */}
+          {/* Optimisation & Diagnostic SI */}
           <div style={{background:"rgba(8,18,38,0.8)",border:"1px solid rgba(168,85,247,0.2)",borderRadius:"16px",padding:"2rem",borderTop:"3px solid #a855f7"}}>
             <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1.5rem"}}>
               <span style={{fontSize:"2rem"}}>🔍</span>
               <div>
-                <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Optimisation des processus & Audit SI":"Process Optimization & IT Audit"}</div>
+                <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Optimisation des processus & Diagnostic SI":"Process Optimization & IT Assessment"}</div>
                 <div style={{fontSize:"0.65rem",fontWeight:700,color:"#a855f7",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Identifier les gains & structurer votre organisation":"Identify gains & structure your organization"}</div>
               </div>
             </div>
             <div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
               {(lang==="fr"?[
-                {t:"Audit SI & diagnostic complet",d:"Évaluation complète du SI : maturité, risques, dette technique, conformité et recommandations d'amélioration priorisées."},
+                {t:"Diagnostic SI complet",d:"Évaluation complète du SI : maturité, risques, dette technique, conformité et recommandations d'amélioration priorisées."},
                 {t:"Organisation cible & processus",d:"Définir l'organisation cible et les processus de gestion à partir des orientations DG & métiers, en se focalisant sur les enjeux majeurs."},
                 {t:"Trajectoire & plan d'actions",d:"Préconiser une trajectoire validée par la DG et les métiers pour aboutir à l'amélioration recherchée, avec un plan d'actions concret."},
               ]:[
-                {t:"IT Audit & full diagnostic",d:"Comprehensive IT assessment: maturity, risks, technical debt, compliance and prioritized improvement recommendations."},
+                {t:"Full IT assessment",d:"Comprehensive IT assessment: maturity, risks, technical debt, compliance and prioritized improvement recommendations."},
                 {t:"Target organization & processes",d:"Define the target organization and management processes based on executive and business direction, focusing on major challenges."},
                 {t:"Trajectory & action plan",d:"Recommend a trajectory validated by management and business teams to achieve the desired improvement, with a concrete action plan."},
               ]).map((item,i)=>(
