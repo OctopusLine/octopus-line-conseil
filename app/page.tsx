@@ -58,12 +58,12 @@ export default function OctopusLineConseil() {
 
   const modes = {
     fr: [
-      { icon: "cible", color: "#6fd3bd", title: "Mission directe", desc: "Un expert senior de notre réseau intervient directement chez vous — DSI, CTO, CAIO ou RSSI/CISO de transition. Démarrage rapide, interlocuteur direct du CODIR et de la DG." },
+      { icon: "cible", color: "#6fd3bd", title: "Mission directe", desc: "Management de transition (DSI, CTO, CAIO, RSSI), audit et diagnostic SI, IA ou cyber, direction de programme. Un expert senior intervient directement chez vous, interlocuteur du CODIR et de la DG." },
       { icon: "poignee", color: "#00ffd5", title: "Recrutement de dirigeants IT", desc: "DSI, RSSI, CAIO, en relais de nos missions : recrutement du successeur pendant la mission, recrutement des profils identifiés par un diagnostic, ou pré-embauche d'un expert de notre réseau. Critères validés par votre direction, décision finale chez vous." },
       { icon: "lien", color: "#ff9800", title: "Partenariats", desc: "Co-traitance et apport d'affaires avec des cabinets de management de transition reconnus." },
     ],
     en: [
-      { icon: "cible", color: "#6fd3bd", title: "Direct assignment", desc: "A senior expert from our network intervenes directly — interim CIO, CTO, CAIO or CISO. Fast start, direct counterpart of the executive team." },
+      { icon: "cible", color: "#6fd3bd", title: "Direct assignment", desc: "Interim management (CIO, CTO, CAIO, CISO), IT, AI or cyber audits and assessments, programme direction. A senior expert works directly with you, as a counterpart of the executive team." },
       { icon: "poignee", color: "#00ffd5", title: "IT executive search", desc: "CIO, CISO, CAIO, alongside our assignments: hiring the successor during the interim, hiring the profiles identified by an assessment, or a try-before-you-hire with an expert from our network. Criteria approved by your executive team, final decision yours." },
       { icon: "lien", color: "#ff9800", title: "Partnerships", desc: "Co-delivery and business referrals with recognised interim management firms." },
     ]
