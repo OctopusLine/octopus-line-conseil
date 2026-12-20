@@ -244,8 +244,8 @@ export default function OctopusLineConseil() {
               {lang==="fr"?"DSI · CTO · CAIO · RSSI / CISO":"CIO · CTO · CAIO · CISO"}
             </span>
           </div>
-          <h1>{lang==="fr"?"Transformation SI, gestion de crise & management de transition.":"IT transformation, crisis management & interim leadership."}<br/><em>{lang==="fr"?"Opérationnel dès le premier jour.":"Operational from day one."}</em></h1>
-          <p>{lang==="fr"?"Pilotage DSI de transition, transformation IT, gestion de crise, carve-out & intégration SI. Alignement technologique et objectifs métiers dans les contextes sensibles.":"Interim CIO leadership, IT transformation, crisis management, carve-out & system integration. Technology aligned with business objectives in sensitive environments."}</p>
+          <h1>{lang==="fr"?"Management de transition : SI, IA & cybersécurité.":"Interim leadership: IT, AI & cybersecurity."}<br/><em>{lang==="fr"?"Opérationnel dès le premier jour.":"Operational from day one."}</em></h1>
+          <p>{lang==="fr"?"Pilotage DSI de transition, direction de programme, transformation SI, gestion de crise, carve-out et intégration post-acquisition. Alignement technologique et objectifs métiers dans les contextes sensibles.":"Interim CIO leadership, programme direction, IT transformation, crisis management, carve-out and post-acquisition integration. Technology aligned with business objectives in sensitive environments."}</p>
           <div className="buttons">
             <button className="btn-primary" onClick={()=>document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}>{lang==="fr"?"Échangez avec un expert →":"Talk with an expert →"}</button>
             <button className="btn-secondary" style={{border:"1px solid rgba(255,255,255,0.2)",color:"white",padding:"14px 24px",borderRadius:"4px",cursor:"pointer",background:"transparent"}} onClick={()=>document.getElementById('expertises')?.scrollIntoView({behavior:'smooth'})}>{lang==="fr"?"Découvrir les expertises":"Discover expertise"}</button>
