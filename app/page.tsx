@@ -372,12 +372,12 @@ export default function OctopusLineConseil() {
           <div className="situations-grid">
             {(lang==="fr"?[
               {i:"relais",h:"/dsi-de-transition",t:"Votre DSI part ou ne peut plus tenir le poste",d:"Reprise en main immédiate, continuité des opérations, réorganisation et préparation de la succession.",u:"Durée type : 3 à 9 mois",l:"Livrable : DSI stabilisée, successeur préparé"},
-              {i:"jalons",h:"#contact",t:"Un programme ou un ERP dérape",d:"Diagnostic flash, recadrage avec l'intégrateur, nouveau plan réaliste et pilotage jusqu'à la mise en service.",u:"Durée type : 30 jours de diagnostic, puis pilotage",l:"Livrable : plan recadré, coûts et délais tenus"},
+              {i:"jalons",h:"#contact",t:"Un programme ou un ERP dérape",d:"Diagnostic flash, recadrage avec l'intégrateur, nouveau plan réaliste et pilotage jusqu'à la mise en service.",u:"Durée type : 1 à 3 mois de diagnostic, puis pilotage",l:"Livrable : plan recadré, coûts et délais tenus"},
               {i:"bouclier",h:"/ia-cybersecurite",t:"Une crise cyber ou une mise en conformité NIS2",d:"Gestion de crise, remédiation, puis plan de conformité NIS2, DORA, RGPD et AI Act, avec preuves.",u:"Durée type : 6 à 18 mois",l:"Livrable : plan priorisé, preuves pour l'assureur"},
               {i:"ia",h:"/ia-cybersecurite",t:"Votre IA reste bloquée au stade du test",d:"Choix de 2 ou 3 cas d'usage par la valeur, gouvernance IA, passage en production et adoption par les équipes.",u:"Durée type : 3 à 6 mois",l:"Livrable : cas en production, gains mesurés"}
             ]:[
               {i:"relais",h:"/dsi-de-transition",t:"Your CIO is leaving or can no longer hold the role",d:"Immediate takeover, business continuity, reorganisation and succession planning.",u:"Typical duration: 3 to 9 months",l:"Deliverable: stable IT function, successor ready"},
-              {i:"jalons",h:"#contact",t:"A programme or ERP is going off track",d:"Flash assessment, reset with the integrator, a realistic new plan and steering through go-live.",u:"Typical duration: 30-day assessment, then steering",l:"Deliverable: reset plan, cost and schedule on track"},
+              {i:"jalons",h:"#contact",t:"A programme or ERP is going off track",d:"Flash assessment, reset with the integrator, a realistic new plan and steering through go-live.",u:"Typical duration: 1 to 3-month assessment, then steering",l:"Deliverable: reset plan, cost and schedule on track"},
               {i:"bouclier",h:"/ia-cybersecurite",t:"A cyber crisis or NIS2 compliance",d:"Crisis management, remediation, then a NIS2, DORA, GDPR and AI Act compliance plan, with evidence.",u:"Typical duration: 6 to 18 months",l:"Deliverable: prioritised plan, evidence for insurers"},
               {i:"ia",h:"/ia-cybersecurite",t:"Your AI is stuck at the pilot stage",d:"Pick 2 or 3 use cases by value, AI governance, move to production and team adoption.",u:"Typical duration: 3 to 6 months",l:"Deliverable: use cases live, measured gains"}
             ]).map((c)=>(
@@ -579,11 +579,11 @@ export default function OctopusLineConseil() {
         {/* KPIs */}
         <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0",display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:0,background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:"12px",overflow:"hidden"}}>
           {(lang==="fr"?[
-            {v:"30j",l:"Diagnostic flash"},
+            {v:"1-3 mois",l:"Diagnostic & audit"},
             {v:"3 ans",l:"Trajectoire SI"},
             {v:"CODIR/DG",l:"Niveau pilotage"},
           ]:[
-            {v:"30d",l:"Flash assessment"},
+            {v:"1-3 months",l:"Assessment & audit"},
             {v:"3 yrs",l:"IT trajectory"},
             {v:"Board",l:"Gov. level"},
           ]).map((s,i,arr)=>(
@@ -734,12 +734,12 @@ export default function OctopusLineConseil() {
         {/* KPIs IA */}
         <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"1.5rem auto 0",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:0,background:"rgba(0,255,213,0.04)",border:"1px solid rgba(0,255,213,0.1)",borderRadius:"12px",overflow:"hidden"}}>
           {(lang==="fr"?[
-            {v:"30j",l:"Diagnostic flash"},
+            {v:"1-3 mois",l:"Diagnostic & audit"},
             {v:"12 mois",l:"Feuille de route"},
             {v:"CODIR/DG",l:"Niveau pilotage"},
             {v:"+15-20%",l:"Productivité documentée"},
           ]:[
-            {v:"30d",l:"Flash diagnostic"},
+            {v:"1-3 months",l:"Assessment & audit"},
             {v:"12 months",l:"AI roadmap"},
             {v:"Board",l:"Gov. level"},
             {v:"+15-20%",l:"Documented productivity"},
@@ -832,7 +832,7 @@ export default function OctopusLineConseil() {
           </div>
         </div>
         <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"1.5rem auto 0",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:0,background:"rgba(255,107,107,0.04)",border:"1px solid rgba(255,107,107,0.12)",borderRadius:"12px",overflow:"hidden"}}>
-          {(lang==="fr"?[{v:"30j",l:"Diagnostic flash"},{v:"NIS2 · DORA",l:"RGPD · AI Act"},{v:"6-18m",l:"Plan de conformité"},{v:"CODIR/DG",l:"Restitution"}]:[{v:"30d",l:"Flash assessment"},{v:"NIS2 · DORA",l:"GDPR · AI Act"},{v:"6-18m",l:"Compliance roadmap"},{v:"Board",l:"Debrief"}]).map((s,i,arr)=>(
+          {(lang==="fr"?[{v:"1-3 mois",l:"Diagnostic & audit"},{v:"NIS2 · DORA",l:"RGPD · AI Act"},{v:"6-18m",l:"Plan de conformité"},{v:"CODIR/DG",l:"Restitution"}]:[{v:"1-3 months",l:"Assessment & audit"},{v:"NIS2 · DORA",l:"GDPR · AI Act"},{v:"6-18m",l:"Compliance roadmap"},{v:"Board",l:"Debrief"}]).map((s,i,arr)=>(
             <div key={i} style={{padding:"1rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(255,107,107,0.12)":"none"}}>
               <div style={{fontSize:"clamp(1rem,2.5vw,1.6rem)",fontWeight:900,color:"#ff6b6b",lineHeight:1}}>{s.v}</div>
               <div style={{fontSize:"clamp(0.5rem,1.2vw,0.62rem)",color:"rgba(255,255,255,0.3)",textTransform:"uppercase",letterSpacing:"0.04em",marginTop:"0.3rem"}}>{s.l}</div>
@@ -998,11 +998,11 @@ export default function OctopusLineConseil() {
           <div className="offres-grid">
             {(lang==="fr"?[
               {k:"a",n:"Auto-diagnostic",p:"Gratuit",b:["Le quiz de maturité SI en 5 minutes","Votre score sur 4 axes et vos 3 priorités","Un premier échange de 30 min offert","Sans engagement"],c:"Évaluer mon SI",h:"/diagnostic",f:false},
-              {k:"b",n:"Diagnostic flash",p:"Sur devis",b:["30 jours sur site : SI, IA, cyber, organisation","Risques et priorités, chiffrés","Feuille de route présentée à la direction"],c:"Demander un diagnostic",h:"#contact",f:true},
+              {k:"b",n:"Diagnostic ou audit",p:"Sur devis",b:["Diagnostic flash en 30 jours, audit complet en 2 à 3 mois","Sur site : SI, IA, cyber, organisation","Risques et priorités, chiffrés","Feuille de route présentée à la direction"],c:"Demander un diagnostic",h:"#contact",f:true},
               {k:"c",n:"Mission de transition",p:"Sur devis",b:["DSI, CAIO, RSSI de transition ou direction de programme","Sur place dès la première semaine","Un associé à vos côtés jusqu'à la passation"],c:"Échanger avec un expert",h:"#contact",f:false}
             ]:[
               {k:"a",n:"Self-assessment",p:"Free",b:["The 5-minute IT maturity quiz","Your score on 4 axes and your 3 priorities","A first 30-min call, free","No commitment"],c:"Assess my IT",h:"/diagnostic",f:false},
-              {k:"b",n:"Flash assessment",p:"On quotation",b:["30 days on site: IT, AI, cyber, organisation","Risks and priorities, costed","Roadmap presented to management"],c:"Request an assessment",h:"#contact",f:true},
+              {k:"b",n:"Assessment or audit",p:"On quotation",b:["Flash assessment in 30 days, full audit in 2 to 3 months","On site: IT, AI, cyber, organisation","Risks and priorities, costed","Roadmap presented to management"],c:"Request an assessment",h:"#contact",f:true},
               {k:"c",n:"Interim assignment",p:"On quotation",b:["Interim CIO, CAIO, CISO or programme director","On site from week one","A partner at your side until handover"],c:"Talk with an expert",h:"#contact",f:false}
             ]).map((o)=>(
               <div key={o.k} style={{background:o.f?"rgba(111,211,189,0.07)":"#071120",border:o.f?"1px solid #6fd3bd":"1px solid rgba(111,211,189,0.15)",borderRadius:"14px",padding:"1.6rem",display:"flex",flexDirection:"column",boxShadow:o.f?"0 10px 40px rgba(111,211,189,0.12)":"none"}}>

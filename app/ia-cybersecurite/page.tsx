@@ -19,7 +19,7 @@ const fr: Offer = {
     "Votre assureur ou un client vous demande des preuves de sécurité.",
   ],
   steps: [
-    { w: "30 jours", t: "Diagnostic", d: "Usages de l'IA et shadow AI, exposition réglementaire, maturité cyber et données, cinq risques prioritaires." },
+    { w: "1 à 3 mois", t: "Diagnostic", d: "Usages de l'IA et shadow AI, exposition réglementaire, maturité cyber et données, cinq risques prioritaires." },
     { w: "Mois 2 à 4", t: "Mise en production", d: "Choix de 2 ou 3 cas d'usage par la valeur, gouvernance IA, comité IA, adoption par les équipes." },
     { w: "6 à 18 mois", t: "Conformité et preuves", d: "Plan NIS2, DORA, RGPD et AI Act, quick wins à 90 jours, preuves datées pour l'assureur et l'auditeur." },
   ],
@@ -50,7 +50,7 @@ const en: Offer = {
     "Your insurer or a client asks for security evidence.",
   ],
   steps: [
-    { w: "30 days", t: "Assessment", d: "AI usage and shadow AI, regulatory exposure, cyber and data maturity, five priority risks." },
+    { w: "1 to 3 months", t: "Assessment", d: "AI usage and shadow AI, regulatory exposure, cyber and data maturity, five priority risks." },
     { w: "Months 2 to 4", t: "Into production", d: "Pick 2 or 3 use cases by value, AI governance, AI committee, team adoption." },
     { w: "6 to 18 months", t: "Compliance and evidence", d: "NIS2, DORA, GDPR and AI Act plan, 90-day quick wins, dated evidence for insurers and auditors." },
   ],

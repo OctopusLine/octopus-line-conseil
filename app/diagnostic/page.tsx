@@ -156,7 +156,7 @@ export default function Diagnostic() {
             </ol>
             <div style={{ marginTop: "2rem", padding: "1.5rem", border: `1px solid ${C.bord}`, borderRadius: "12px", background: C.card }}>
               <div style={{ fontWeight: 800, marginBottom: "0.4rem" }}>Aller plus loin</div>
-              <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1rem" }}>Ce résultat est une première photographie. Un diagnostic flash de 30 jours permet de le confirmer et de chiffrer votre feuille de route.</p>
+              <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1rem" }}>Ce résultat est une première photographie. Un diagnostic sur site, de 30 jours à 3 mois selon le périmètre, permet de le confirmer et de chiffrer votre feuille de route.</p>
               <a href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#02121a", padding: "12px 22px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>Échanger 30 minutes avec un expert →</a>
             </div>
             <button onClick={() => { setRep([]); setI(-1); }} style={{ marginTop: "1rem", background: "transparent", color: C.txt, border: "none", cursor: "pointer" }}>Refaire le diagnostic</button>
