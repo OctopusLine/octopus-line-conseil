@@ -975,7 +975,7 @@ export default function OctopusLineConseil() {
                 if (v) data[el.name] = v.slice(0, 3000);
               });
               try {
-                const res = await fetch("/api/contact", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+                const res = await fetch("https://formspree.io/f/xgoqkywk", {method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
                 btn.disabled = false;
                 if(res.ok){
                   w.__olcLastSend = Date.now();
