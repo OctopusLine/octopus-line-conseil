@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ContactForm from "./ContactForm";
 
 export default function OctopusLineConseil() {
   const [lang, setLang] = useState<"fr" | "en">("fr");
@@ -914,81 +915,10 @@ export default function OctopusLineConseil() {
         </div>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.15)",borderRadius:"18px",padding:"32px"}}>
           <h3 style={{fontSize:"1.4rem",fontWeight:900,marginBottom:"20px"}}>{lang==="fr"?"Échangez avec un expert":"Talk with an expert"}</h3>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:"14px"}}>
-            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{display:"none"}}/>
-            <input name="nom" required maxLength={100} autoComplete="name" placeholder={lang==="fr"?"Nom & prénom":"Full name"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
-            <input name="email" type="email" required maxLength={150} autoComplete="email" placeholder="Email" style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
-            <input name="telephone" type="tel" maxLength={30} autoComplete="tel" placeholder={lang==="fr"?"Téléphone":"Phone"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
-            <input name="entreprise" maxLength={120} autoComplete="organization" placeholder={lang==="fr"?"Entreprise":"Company"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"14px",marginTop:"14px"}}>
-            <select name="sujet" style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}>
-              <option value="">{lang==="fr"?"— Votre situation —":"— Your situation —"}</option>
-              <option>{lang==="fr"?"DSI de Transition / Vacance managériale":"Interim CIO / Leadership vacancy"}</option>
-              <option>{lang==="fr"?"Gestion de crise SI":"IT Crisis Management"}</option>
-              <option>{lang==="fr"?"Cybersécurité & Conformité":"Cybersecurity & Compliance"}</option>
-              <option>{lang==="fr"?"Migration ERP / Projet bloqué":"ERP Migration / Blocked project"}</option>
-              <option>{lang==="fr"?"IA & Transformation Digitale":"AI & Digital Transformation"}</option>
-              <option>{lang==="fr"?"Post-fusion / M&A":"Post-merger / M&A"}</option>
-            </select>
-            <select name="delai" style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}>
-              <option value="">{lang==="fr"?"— Délai souhaité —":"— Expected timeline —"}</option>
-              <option>{lang==="fr"?"🔴 Urgence — sous 48h":"🔴 Urgent — within 48h"}</option>
-              <option>{lang==="fr"?"🟡 Rapide — cette semaine":"🟡 Fast — this week"}</option>
-              <option>{lang==="fr"?"🟢 Dans le mois":"🟢 Within the month"}</option>
-              <option>{lang==="fr"?"⚪ À définir ensemble":"⚪ To be defined"}</option>
-            </select>
-          </div>
-          <textarea name="message" required maxLength={3000} placeholder={lang==="fr"?"Décrivez votre contexte, projet, urgence ou besoin de management de transition... Plus vous êtes précis, plus nous pourrons vous proposer une intervention adaptée.":"Describe your context, project, urgency or interim management needs... The more precise you are, the better we can propose an adapted intervention."} style={{width:"100%",minHeight:"160px",marginTop:"14px",padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white",resize:"vertical"}}/>
-          <label style={{display:"flex",gap:"10px",alignItems:"flex-start",marginTop:"14px",fontSize:"0.78rem",color:"rgba(255,255,255,0.55)",lineHeight:1.6,cursor:"pointer"}}>
-            <input type="checkbox" name="consentement" value="oui" style={{marginTop:"4px"}}/>
-            <span>{lang==="fr"?"J'accepte que mes données soient utilisées uniquement pour répondre à ma demande. Elles ne sont ni revendues ni utilisées à d'autres fins.":"I agree that my data will be used only to respond to my request. It is never sold or used for any other purpose."}</span>
-          </label>
-          <div style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"16px",flexWrap:"wrap",marginTop:"20px"}}>
-            <div style={{display:"flex",alignItems:"center",gap:"1rem",flexWrap:"wrap"}}>
-              <a href="tel:+33623733484" style={{fontSize:"0.88rem",fontWeight:700,color:"#6fd3bd",textDecoration:"none"}}>📞 +33 (0)6 23 73 34 84</a>
-              <a href="mailto:contact@octopus-line-conseil.com" style={{fontSize:"0.88rem",fontWeight:700,color:"#6fd3bd",textDecoration:"none"}}>✉️ contact@octopus-line-conseil.com</a>
-              <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.4)"}}>{lang==="fr"?"Sophia Antipolis · Monaco · Paris · International":"Sophia Antipolis · Monaco · Paris · International"}</div>
-            </div>
-            <button className="btn-primary" type="button" onClick={async (e)=>{
-              const btn = e.currentTarget;
-              if (btn.disabled) return;
-              const fr = lang==="fr";
-              const labelDefault = fr?"Envoyer ma demande →":"Send request →";
-              const fail = (msg:string) => { btn.textContent = msg; btn.style.opacity="1"; setTimeout(()=>{btn.textContent=labelDefault;},4000); };
-              const section = btn.closest('section');
-              const get = (n:string) => ((section?.querySelector(`[name="${n}"]`) as HTMLInputElement|null)?.value ?? "").trim();
-              const consent = (section?.querySelector('[name="consentement"]') as HTMLInputElement|null)?.checked;
-              if (get("nom").length < 2) return fail(fr?"Indiquez votre nom":"Please enter your name");
-              if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(get("email"))) return fail(fr?"Adresse e-mail invalide":"Invalid email address");
-              if (get("message").length < 10) return fail(fr?"Précisez votre demande":"Please describe your request");
-              if (!consent) return fail(fr?"Merci de cocher le consentement":"Please tick the consent box");
-              const w = window as any;
-              if (w.__olcLastSend && Date.now() - w.__olcLastSend < 30000) return fail(fr?"Demande déjà envoyée":"Request already sent");
-              btn.disabled = true;
-              btn.textContent = fr?"Envoi en cours...":"Sending...";
-              btn.style.opacity="0.7";
-              const data: Record<string,string> = {};
-              section?.querySelectorAll('input[name],select[name],textarea[name]').forEach((el:any) => {
-                if (el.type === "checkbox") { if (el.checked) data[el.name] = el.value; return; }
-                const v = String(el.value ?? "").trim();
-                if (v) data[el.name] = v.slice(0, 3000);
-              });
-              try {
-                const res = await fetch("https://formspree.io/f/xgoqkywk", {method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
-                btn.disabled = false;
-                if(res.ok){
-                  w.__olcLastSend = Date.now();
-                  btn.textContent = lang==="fr"?"✓ Message envoyé !":"✓ Message sent!";
-                  btn.style.background="#00f0c0";
-                  btn.style.color="#000";
-                  btn.style.opacity="1";
-                  setTimeout(()=>{btn.textContent=lang==="fr"?"Envoyer ma demande →":"Send request →";btn.style.background="";btn.style.color="";},4000);
-                } else {
-                  fail(fr?"Erreur — réessayez":"Error — please retry");
-                }
-              } catch { btn.disabled = false; fail(fr?"Erreur — réessayez":"Error — please retry"); }
-            }}>{lang==="fr"?"Envoyer ma demande →":"Send request →"}</button>
+          <ContactForm lang={lang==="fr"?"fr":"en"} />
+          <div style={{display:"flex",alignItems:"center",gap:"1rem",flexWrap:"wrap",marginTop:"18px"}}>
+            <a href="tel:+33623733484" style={{fontSize:"0.88rem",fontWeight:700,color:"#6fd3bd",textDecoration:"none"}}>📞 +33 (0)6 23 73 34 84</a>
+            <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.4)"}}>Sophia Antipolis · Monaco · Paris · International</div>
           </div>
         </div>
       </section>

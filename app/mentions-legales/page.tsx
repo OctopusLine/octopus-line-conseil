@@ -29,10 +29,10 @@ export default function MentionsLegales() {
 
         <h2 style={h2}>Données personnelles</h2>
         <p style={p}><strong>Responsable du traitement :</strong> Octopus Line Conseil, représentée par son Président.</p>
-        <p style={p}><strong>Données collectées :</strong> les informations saisies dans le formulaire de contact (nom, e-mail, téléphone, entreprise, objet et contenu de la demande).</p>
-        <p style={p}><strong>Finalité et base légale :</strong> répondre à votre demande, sur la base de votre consentement. Vos données ne sont ni revendues ni utilisées à d&apos;autres fins.</p>
-        <p style={p}><strong>Destinataires :</strong> Octopus Line Conseil uniquement. Les messages transitent par le service Formspree (Formspree Inc., États-Unis), qui agit en qualité de sous-traitant.</p>
-        <p style={p}><strong>Durée de conservation :</strong> trois ans à compter du dernier échange.</p>
+        <p style={p}><strong>Données collectées :</strong> les informations saisies dans le formulaire de contact (nom, fonction, entreprise, e-mail professionnel, téléphone, message). Votre adresse IP n&apos;est jamais conservée : seule une empreinte chiffrée sert à limiter les abus.</p>
+        <p style={p}><strong>Finalité et base légale :</strong> vous recontacter suite à votre demande, sur la base de votre consentement. Vos données ne sont ni revendues ni utilisées à d&apos;autres fins.</p>
+        <p style={p}><strong>Destinataires :</strong> Octopus Line Conseil uniquement. Les demandes sont enregistrées chez Supabase, hébergeur de base de données, et une notification peut être envoyée par Resend ; ces prestataires agissent en qualité de sous-traitants.</p>
+        <p style={p}><strong>Durée de conservation :</strong> trois ans au plus, puis suppression automatique.</p>
         <p style={p}><strong>Vos droits :</strong> vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, d&apos;opposition, de limitation et de portabilité de vos données, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer, écrivez à <a href="mailto:contact@octopus-line-conseil.com" style={{ color: "#00bfff" }}>contact@octopus-line-conseil.com</a>. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).</p>
 
         <h2 style={h2}>Cookies</h2>
