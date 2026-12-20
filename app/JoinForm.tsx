@@ -12,6 +12,8 @@ type Status = { kind: "ok" | "error"; text: string; mailto?: string } | null;
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 const STATUS_EN: Record<string, string> = { "Indépendant (société)": "Self-employed (company)", "Portage salarial": "Umbrella company", "Salarié en poste": "Currently employed", "En recherche / fin de contrat": "Looking / end of contract", Autre: "Other" };
+const TJM = [...Array.from({ length: 9 }, (_, i) => `${600 + i * 100} à ${700 + i * 100} €`), "Plus de 1 500 €", "À discuter"];
+const TJM_EN: Record<string, string> = { "Plus de 1 500 €": "Over €1,500", "À discuter": "To be discussed" };
 const AVAIL_EN: Record<string, string> = { "Immédiate": "Immediate", "Sous 1 mois": "Within 1 month", "Sous 3 mois": "Within 3 months", "À préciser": "To be confirmed" };
 const PROFILE_EN: Record<string, string> = { "DSI / CIO": "CIO", CTO: "CTO", CAIO: "CAIO", "RSSI / CISO": "CISO", "Directeur de programme": "Programme director", "Chef de projet": "Project manager", Architecte: "Architect", Autre: "Other" };
 const field = { padding: "12px", borderRadius: "8px", border: "1px solid rgba(111,211,189,0.2)", background: "#071120", color: "white", width: "100%" } as const;
@@ -93,7 +95,12 @@ export default function JoinForm({ lang }: { lang: Lang }) {
           </select>
         </label>
         {profile === "Autre" && <label>{label(fr ? "Précisez" : "Specify")}<input name="profile_other" maxLength={CANDIDATE_LIMITS.profile} style={field} /></label>}
-        <label>{label(fr ? "TJM souhaité" : "Expected daily rate")}<input name="daily_rate" maxLength={CANDIDATE_LIMITS.rate} style={field} /></label>
+        <label>{label(fr ? "TJM souhaité" : "Expected daily rate")}
+          <select name="daily_rate" defaultValue="" style={field}>
+            <option value="">{fr ? "— Choisir —" : "— Select —"}</option>
+            {TJM.map((t) => <option key={t} value={t}>{fr ? t : (TJM_EN[t] ?? t)}</option>)}
+          </select>
+        </label>
         <label>{label(fr ? "Situation" : "Status")}
           <select name="status" defaultValue="" style={field}>
             <option value="">{fr ? "— Choisir —" : "— Select —"}</option>
