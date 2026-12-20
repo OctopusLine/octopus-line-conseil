@@ -5,12 +5,14 @@
 // Pas de dépôt de CV : un lien (LinkedIn, Drive, Dropbox) suffit, ce qui limite les données stockées.
 
 import { useRef, useState } from "react";
-import { PROFILES, CANDIDATE_LIMITS, CV_MAX_BYTES, CV_TYPES, isValidEmail, isValidProfileUrl, normalizePhone, firstName } from "../supabase/functions/_shared/validate";
+import { AVAILABILITY, STATUSES, PROFILES, CANDIDATE_LIMITS, CV_MAX_BYTES, CV_TYPES, isValidEmail, isValidProfileUrl, normalizePhone, firstName } from "../supabase/functions/_shared/validate";
 
 type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error"; text: string; mailto?: string } | null;
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
+const STATUS_EN: Record<string, string> = { "Indépendant (société)": "Self-employed (company)", "Portage salarial": "Umbrella company", "Salarié en poste": "Currently employed", "En recherche / fin de contrat": "Looking / end of contract", Autre: "Other" };
+const AVAIL_EN: Record<string, string> = { "Immédiate": "Immediate", "Sous 1 mois": "Within 1 month", "Sous 3 mois": "Within 3 months", "À préciser": "To be confirmed" };
 const PROFILE_EN: Record<string, string> = { "DSI / CIO": "CIO", CTO: "CTO", CAIO: "CAIO", "RSSI / CISO": "CISO", "Directeur de programme": "Programme director", "Chef de projet": "Project manager", Architecte: "Architect", Autre: "Other" };
 const field = { padding: "12px", borderRadius: "8px", border: "1px solid rgba(111,211,189,0.2)", background: "#071120", color: "white", width: "100%" } as const;
 const fallbackAddress = () => ["contact", ["octopus-line-conseil", "com"].join(".")].join("@");
@@ -52,7 +54,7 @@ export default function JoinForm({ lang }: { lang: Lang }) {
     if (missing.length) return show({ kind: "error", text: (fr ? "Merci de compléter : " : "Please complete: ") + missing.join(", ") + "." });
 
     const payload = { type: "candidature", name, email, phone: rawPhone, profile: get("profile"), profile_other: get("profile_other"),
-      daily_rate: get("daily_rate"), summary: get("summary"), profile_url: url, consent: true, website: get("website"),
+      daily_rate: get("daily_rate"), availability: get("availability"), status: get("status"), summary: get("summary"), profile_url: url, consent: true, website: get("website"),
       cv: undefined as undefined | { type: string; data: string } };
     setSending(true);
     try {
@@ -67,7 +69,7 @@ export default function JoinForm({ lang }: { lang: Lang }) {
         show({ kind: "error", text: fr ? "Certains champs ne sont pas valides. Merci de les vérifier." : "Some fields are not valid. Please check them." });
       } else { throw new Error("server"); }
     } catch {
-      const body = [`Nom : ${name}`, `Profil : ${get("profile")} ${get("profile_other")}`.trim(), `TJM : ${get("daily_rate")}`, `Lien : ${url}`, "", get("summary")].join("\n");
+      const body = [`Nom : ${name}`, `Profil : ${get("profile")} ${get("profile_other")}`.trim(), `TJM : ${get("daily_rate")}`, `Disponibilité : ${get("availability")}`, `Situation : ${get("status")}`, `Lien : ${url}`, "", get("summary")].join("\n");
       show({ kind: "error", text: fr ? "L'envoi n'a pas abouti. Vous pouvez nous écrire directement :" : "Sending failed. You can email us directly:",
         mailto: `mailto:${fallbackAddress()}?subject=${encodeURIComponent("Candidature réseau : " + name)}&body=${encodeURIComponent(body)}` });
     } finally { setSending(false); }
@@ -92,6 +94,18 @@ export default function JoinForm({ lang }: { lang: Lang }) {
         </label>
         {profile === "Autre" && <label>{label(fr ? "Précisez" : "Specify")}<input name="profile_other" maxLength={CANDIDATE_LIMITS.profile} style={field} /></label>}
         <label>{label(fr ? "TJM souhaité" : "Expected daily rate")}<input name="daily_rate" maxLength={CANDIDATE_LIMITS.rate} style={field} /></label>
+        <label>{label(fr ? "Situation" : "Status")}
+          <select name="status" defaultValue="" style={field}>
+            <option value="">{fr ? "— Choisir —" : "— Select —"}</option>
+            {STATUSES.map((a) => <option key={a} value={a}>{fr ? a : STATUS_EN[a]}</option>)}
+          </select>
+        </label>
+        <label>{label(fr ? "Disponibilité" : "Availability")}
+          <select name="availability" defaultValue="" style={field}>
+            <option value="">{fr ? "— Choisir —" : "— Select —"}</option>
+            {AVAILABILITY.map((a) => <option key={a} value={a}>{fr ? a : AVAIL_EN[a]}</option>)}
+          </select>
+        </label>
       </div>
       <div style={{ marginTop: "12px", padding: "14px", border: "1px dashed rgba(111,211,189,0.35)", borderRadius: "10px", background: "rgba(111,211,189,0.04)" }}>
         <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#6fd3bd", marginBottom: "4px" }}>{fr ? "Votre CV * : joignez le fichier ou donnez un lien" : "Your CV *: attach the file or share a link"}</div>

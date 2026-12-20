@@ -2,6 +2,10 @@
 
 alter table public.candidate_applications add column if not exists cv_path text
   check (cv_path is null or char_length(cv_path) <= 200);
+alter table public.candidate_applications add column if not exists availability text
+  check (availability is null or availability in ('Immédiate', 'Sous 1 mois', 'Sous 3 mois', 'À préciser'));
+alter table public.candidate_applications add column if not exists status text
+  check (status is null or status in ('Indépendant (société)', 'Portage salarial', 'Salarié en poste', 'En recherche / fin de contrat', 'Autre'));
 alter table public.candidate_applications alter column profile_url drop not null;
 alter table public.candidate_applications drop constraint if exists candidate_applications_profile_url_check;
 alter table public.candidate_applications add constraint candidate_applications_profile_url_check

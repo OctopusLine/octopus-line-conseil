@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
     if (upErr) { console.error("contact: dépôt du CV", upErr.name); return json({ ok: false, error: "server" }, 500, origin); }
   }
   const row = isCandidate
-    ? { name: d.name, email: d.email, phone: d.phone, profile: d.profile, daily_rate: d.daily_rate || null,
+    ? { name: d.name, email: d.email, phone: d.phone, profile: d.profile, daily_rate: d.daily_rate || null, availability: d.availability, status: d.status,
         summary: d.summary || null, profile_url: d.profile_url, cv_path: cvPath, consent: true, ip_hash: ipHash }
     : { name: d.name, email: d.email, phone: d.phone, company: d.company, role: d.role || null,
         message: d.message || null, consent: true, ip_hash: ipHash };
@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
     const subject = isCandidate ? `Candidature réseau : ${d.name}` : `Demande de contact : ${d.company}`;
     const lines = isCandidate
       ? [`Nom : ${d.name}`, `Profil : ${d.profile}`, `E-mail : ${d.email}`, `Téléphone : ${d.phone || "—"}`,
-         `TJM souhaité : ${d.daily_rate || "—"}`, `Lien : ${d.profile_url || "—"}`,
+         `TJM souhaité : ${d.daily_rate || "—"}`, `Disponibilité : ${d.availability || "—"}`, `Situation : ${d.status || "—"}`, `Lien : ${d.profile_url || "—"}`,
          `CV : ${cvLink ? cvLink + " (lien valable 7 jours)" : "non joint"}`, "", d.summary || "(pas de résumé)"]
       : [`Nom : ${d.name}`, `Fonction : ${d.role || "—"}`, `Entreprise : ${d.company}`,
          `E-mail : ${d.email}`, `Téléphone : ${d.phone}`, "", d.message || "(pas de message)"];
@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
   // Webhook Teams ou Slack (facultatif) : sans le message.
   const hook = Deno.env.get("CONTACT_WEBHOOK");
   if (hook) {
-    const textMsg = isCandidate ? `Nouvelle candidature : ${d.name}, ${d.profile}` : `Nouvelle demande : ${d.name}, ${d.role || "fonction non précisée"}, ${d.company}`;
+    const textMsg = isCandidate ? `Nouvelle candidature : ${d.name}, ${d.profile}, disponibilité ${d.availability || "non précisée"}` : `Nouvelle demande : ${d.name}, ${d.role || "fonction non précisée"}, ${d.company}`;
     try {
       const r = await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: textMsg }) });
       console.log("contact: webhook", r.status);

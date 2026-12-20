@@ -81,12 +81,16 @@ export function firstName(name: string): string {
 
 // ---------- Candidatures « Nous rejoindre » ----------
 
+export const AVAILABILITY = ["Immédiate", "Sous 1 mois", "Sous 3 mois", "À préciser"] as const;
+
+export const STATUSES = ["Indépendant (société)", "Portage salarial", "Salarié en poste", "En recherche / fin de contrat", "Autre"] as const;
+
 export const PROFILES = ["DSI / CIO", "CTO", "CAIO", "RSSI / CISO", "Directeur de programme", "Chef de projet", "Architecte", "Autre"] as const;
 
 export const CANDIDATE_LIMITS = { name: 120, email: 200, profile: 120, rate: 40, summary: 1500, link: 300 } as const;
 
 export type CandidateClean = {
-  name: string; email: string; phone: string | null; profile: string; daily_rate: string; summary: string; profile_url: string | null; consent: true;
+  name: string; email: string; phone: string | null; profile: string; daily_rate: string; availability: string | null; status: string | null; summary: string; profile_url: string | null; consent: true;
 };
 
 export type CandidateResult =
@@ -111,6 +115,8 @@ export function validateCandidate(input: Record<string, unknown>, hasCv = false)
   const rawProfile = text(input.profile, CANDIDATE_LIMITS.profile);
   const profileOther = text(input.profile_other, CANDIDATE_LIMITS.profile);
   const daily_rate = text(input.daily_rate, CANDIDATE_LIMITS.rate);
+  const availability = text(input.availability, 40);
+  const status = text(input.status, 60);
   const summary = text(input.summary, CANDIDATE_LIMITS.summary, true);
   const profile_url = text(input.profile_url, CANDIDATE_LIMITS.link);
   const rawPhone = text(input.phone, 40);
@@ -121,11 +127,13 @@ export function validateCandidate(input: Record<string, unknown>, hasCv = false)
   if (!rawProfile || !(PROFILES as readonly string[]).includes(rawProfile)) errors.push("profile");
   if (rawPhone && !phone) errors.push("phone");
   if (profile_url ? !isValidProfileUrl(profile_url) : !hasCv) errors.push("profile_url");
+  if (status && !(STATUSES as readonly string[]).includes(status)) errors.push("status");
+  if (availability && !(AVAILABILITY as readonly string[]).includes(availability)) errors.push("availability");
   if (input.consent !== true) errors.push("consent");
   const profile = rawProfile === "Autre" && profileOther ? `Autre : ${profileOther}`.slice(0, CANDIDATE_LIMITS.profile) : rawProfile;
 
   if (errors.length) return { ok: false, errors };
-  return { ok: true, bot: false, data: { name, email, phone, profile, daily_rate, summary, profile_url: profile_url || null, consent: true } };
+  return { ok: true, bot: false, data: { name, email, phone, profile, daily_rate, availability: availability || null, status: status || null, summary, profile_url: profile_url || null, consent: true } };
 }
 
 // ---------- CV joint ----------
