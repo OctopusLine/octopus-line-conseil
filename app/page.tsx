@@ -454,8 +454,8 @@ export default function OctopusLineConseil() {
             {n:"01",t:"DSI de Transition",c:"#6fd3bd",i:"relais",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
             {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"carte",d:"Diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
             {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"ia",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, passage du POC à l'industrialisation."},
-            {n:"04",t:"Cybersécurité & Conformité",c:"#ff4d4d",i:"bouclier",d:"Diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
-            {n:"05",t:"Cloud & Architecture",c:"#289cff",i:"cloud",d:"Architecture et urbanisation du SI, cloud hybride, intégration et orchestration des API et des agents."},
+            {n:"04",t:"Cybersécurité & RSSI de transition",c:"#ff4d4d",i:"bouclier",d:"Conformité et diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
+            {n:"05",t:"Cloud & CTO de transition",c:"#289cff",i:"cloud",d:"Architecture et urbanisation du SI, cloud hybride, intégration et orchestration des API et des agents."},
             {n:"06",t:"Direction de Programme",c:"#ff9800",i:"jalons",d:"Programmes complexes, appels d'offres et intégrateurs, maîtrise des coûts, des délais et de la qualité."},
             {n:"07",t:"Gestion de Crise",c:"#ff6b6b",i:"phare",d:"Crise IT ou managériale, départ soudain du DSI, remédiation et stabilisation rapide."},
             {n:"08",t:"Green IT & Optimisation des coûts",c:"#35ff9c",i:"feuille",d:"Virtualisation, rationalisation du parc et des applications, réemploi du matériel, démarche RSE."}
@@ -463,8 +463,8 @@ export default function OctopusLineConseil() {
             {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"relais",d:"Interim leadership, restructuring, IT governance, performance management and business alignment."},
             {n:"02",t:"IT Master Plan & Transformation",c:"#b86cff",i:"carte",d:"Assessment, IT master plan, roadmap, ERP strategy and IT modernisation."},
             {n:"03",t:"AI & Interim CAIO",c:"#00ffd5",i:"ia",d:"AI strategy, generative and agentic AI, AI governance and AI Act, from POC to production."},
-            {n:"04",t:"Cybersecurity & Compliance",c:"#ff4d4d",i:"bouclier",d:"Cyber assessment, NIS2, DORA, GDPR, ISO 27001, BCP/DRP and evidence for insurers and auditors."},
-            {n:"05",t:"Cloud & Architecture",c:"#289cff",i:"cloud",d:"Enterprise architecture, hybrid cloud, integration and orchestration of APIs and agents."},
+            {n:"04",t:"Cybersecurity & Interim CISO",c:"#ff4d4d",i:"bouclier",d:"Compliance and cyber assessment, NIS2, DORA, GDPR, ISO 27001, BCP/DRP and evidence for insurers and auditors."},
+            {n:"05",t:"Cloud & Interim CTO",c:"#289cff",i:"cloud",d:"Enterprise architecture, hybrid cloud, integration and orchestration of APIs and agents."},
             {n:"06",t:"Programme Direction",c:"#ff9800",i:"jalons",d:"Complex programmes, tenders and integrators, cost, schedule and quality control."},
             {n:"07",t:"Crisis Management",c:"#ff6b6b",i:"phare",d:"IT or leadership crisis, sudden CIO departure, remediation and rapid stabilisation."},
             {n:"08",t:"Green IT & Cost Optimisation",c:"#35ff9c",i:"feuille",d:"Virtualisation, rationalisation of hardware and applications, hardware reuse, CSR programme."}
