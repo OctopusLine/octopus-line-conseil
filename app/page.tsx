@@ -153,6 +153,7 @@ export default function OctopusLineConseil() {
         /* MODES */
         .modes-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:2rem; }
         .mode-card { border-radius:10px; padding:1.5rem; }
+        .offres-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
         .situations-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
         .specialiste-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
         .engagements-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
@@ -170,6 +171,7 @@ export default function OctopusLineConseil() {
           .modes-grid { grid-template-columns:1fr; }
           .engagements-grid { grid-template-columns:1fr 1fr; }
           .situations-grid { grid-template-columns:1fr 1fr; }
+          .offres-grid { grid-template-columns:1fr; max-width:520px; }
           .strategie-grid { grid-template-columns:1fr !important; }
           .diagnostic-grid { grid-template-columns:1fr !important; }
           .role-grid { grid-template-columns:1fr 1fr; }
@@ -193,7 +195,7 @@ export default function OctopusLineConseil() {
           .missions-grid { grid-template-columns:1fr; }
           .modes-grid { grid-template-columns:1fr; }
           .engagements-grid { grid-template-columns:1fr; }
-          .situations-grid, .specialiste-grid { grid-template-columns:1fr; }
+          .situations-grid, .specialiste-grid, .offres-grid { grid-template-columns:1fr; }
           .methode-grid { grid-template-columns:1fr !important; gap:2rem !important; }
           .strategie-grid { grid-template-columns:1fr !important; }
           .diagnostic-grid { grid-template-columns:1fr !important; }
@@ -982,6 +984,34 @@ export default function OctopusLineConseil() {
                 <div style={{height:"1px",background:`${m.color}44`,margin:"0.5rem 0"}}></div>
                 <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.4)",lineHeight:1.6,marginBottom:"0.4rem"}}>{m.desc}</div>
                 <div style={{fontSize:"0.72rem",fontWeight:700,color:"#00f0c0"}}>{m.result}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* COMMENCER */}
+      <section id="commencer" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
+          <div className="section-label">{lang==="fr"?"PAR OÙ COMMENCER":"WHERE TO START"}</div>
+          <h2 className="section-title">{lang==="fr"?"Trois façons de commencer.":"Three ways to get started."}</h2>
+          <div className="offres-grid">
+            {(lang==="fr"?[
+              {k:"a",n:"Auto-diagnostic",p:"Gratuit",b:["Le quiz de maturité SI en 5 minutes","Votre score sur 4 axes et vos 3 priorités","Un premier échange de 30 min offert","Sans engagement"],c:"Évaluer mon SI",h:"/diagnostic",f:false},
+              {k:"b",n:"Diagnostic flash",p:"Sur devis",b:["30 jours sur site : SI, IA, cyber, organisation","Risques et priorités, chiffrés","Feuille de route présentée à la direction"],c:"Demander un diagnostic",h:"#contact",f:true},
+              {k:"c",n:"Mission de transition",p:"Sur devis",b:["DSI, CAIO, RSSI de transition ou direction de programme","Sur place dès la première semaine","Un associé à vos côtés jusqu'à la passation"],c:"Échanger avec un expert",h:"#contact",f:false}
+            ]:[
+              {k:"a",n:"Self-assessment",p:"Free",b:["The 5-minute IT maturity quiz","Your score on 4 axes and your 3 priorities","A first 30-min call, free","No commitment"],c:"Assess my IT",h:"/diagnostic",f:false},
+              {k:"b",n:"Flash assessment",p:"On quotation",b:["30 days on site: IT, AI, cyber, organisation","Risks and priorities, costed","Roadmap presented to management"],c:"Request an assessment",h:"#contact",f:true},
+              {k:"c",n:"Interim assignment",p:"On quotation",b:["Interim CIO, CAIO, CISO or programme director","On site from week one","A partner at your side until handover"],c:"Talk with an expert",h:"#contact",f:false}
+            ]).map((o)=>(
+              <div key={o.k} style={{background:o.f?"rgba(111,211,189,0.07)":"#071120",border:o.f?"1px solid #6fd3bd":"1px solid rgba(111,211,189,0.15)",borderRadius:"14px",padding:"1.6rem",display:"flex",flexDirection:"column",boxShadow:o.f?"0 10px 40px rgba(111,211,189,0.12)":"none"}}>
+                <div style={{fontSize:"0.85rem",fontWeight:800,color:"rgba(255,255,255,0.8)"}}>{o.n}</div>
+                <div style={{fontSize:"1.6rem",fontWeight:900,color:o.f?"#6fd3bd":"#fff",margin:"0.4rem 0 1rem",letterSpacing:"-0.02em"}}>{o.p}</div>
+                <ul style={{listStyle:"none",padding:0,margin:"0 0 1.4rem",flex:1}}>
+                  {o.b.map((x)=><li key={x} style={{fontSize:"0.85rem",color:"rgba(255,255,255,0.65)",lineHeight:1.6,marginBottom:"0.45rem",paddingLeft:"1.1rem",position:"relative"}}><span style={{position:"absolute",left:0,color:"#6fd3bd"}}>✓</span>{x}</li>)}
+                </ul>
+                <a href={o.h} onClick={(e)=>{if(o.h==="#contact"){e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}} style={{textAlign:"center",padding:"12px",borderRadius:"6px",fontWeight:800,fontSize:"0.88rem",textDecoration:"none",background:o.f?"#6fd3bd":"transparent",color:o.f?"#000":"#6fd3bd",border:"1px solid #6fd3bd"}}>{o.c}</a>
               </div>
             ))}
           </div>
