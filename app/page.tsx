@@ -994,7 +994,7 @@ export default function OctopusLineConseil() {
           </svg>
           <strong>Octopus <span style={{color:"#00bfff"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
-        <div>© 2025 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"}</div>
+        <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a></div>
         <div style={{color:"rgba(255,255,255,0.3)"}}>DSI · CTO · CDAO · RSSI · CISO · {lang==="fr"?"Sophia Antipolis · Monaco · Paris · International":"Sophia Antipolis · Monaco · Paris · International"}</div>
       </footer>
     </>
