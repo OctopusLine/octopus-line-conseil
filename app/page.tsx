@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import ContactForm from "./ContactForm";
 import JoinForm from "./JoinForm";
+import Icon from "./Icons";
 
 export default function OctopusLineConseil() {
   const [lang, setLang] = useState<"fr" | "en">("fr");
@@ -267,25 +268,25 @@ export default function OctopusLineConseil() {
           </div>
           <div className="role-grid">
             <div className="role-box" style={{border:"1px solid rgba(111,211,189,0.25)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>👤</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#6fd3bd"}}>{lang==="fr"?"DSI / CIO":"CIO"}</div></div></div>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="dsi" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#6fd3bd"}}>{lang==="fr"?"DSI / CIO":"CIO"}</div></div></div>
               <div style={{height:"2px",background:"rgba(111,211,189,0.5)",marginBottom:"12px"}}></div>
               <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Transformation SI & gouvernance · Alignement métier & performance":"IT Transformation & Governance · Business & Performance Alignment"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Alignement stratégie IT, gouvernance DSI, pilotage de la performance et gestion du portefeuille IT.":"IT strategy alignment, IT governance, performance management and IT portfolio."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(255,80,80,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>🛡️</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#ff6060"}}>{lang==="fr"?"RSSI / CISO":"CISO"}</div></div></div>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="rssi" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#ff6060"}}>{lang==="fr"?"RSSI / CISO":"CISO"}</div></div></div>
               <div style={{height:"2px",background:"rgba(255,80,80,0.5)",marginBottom:"12px"}}></div>
               <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Cybersécurité, résilience & gestion des risques":"Cybersecurity, Resilience & Risk Management"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie cybersécurité, NIS2, ISO 27001, gestion des risques et réponse aux incidents.":"Cybersecurity strategy, NIS2, ISO 27001, risk management and incident response."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(190,100,255,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>🤖</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#c084fc"}}>CAIO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#a78bfa",textTransform:"uppercase"}}>{lang==="fr"?"INTELLIGENCE ARTIFICIELLE":"ARTIFICIAL INTELLIGENCE"}</div></div></div>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="ia" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#c084fc"}}>CAIO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#a78bfa",textTransform:"uppercase"}}>{lang==="fr"?"INTELLIGENCE ARTIFICIELLE":"ARTIFICIAL INTELLIGENCE"}</div></div></div>
               <div style={{height:"2px",background:"rgba(190,100,255,0.5)",marginBottom:"12px"}}></div>
               <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"IA générative & agentique · Gouvernance IA & AI Act · Data intégrée":"Generative & agentic AI · AI governance & AI Act · Data built in"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie IA et socle data, comité IA, maîtrise du shadow AI, passage du POC à l'industrialisation. +15 à 20 % de productivité documentés.":"AI strategy and data foundations, AI committee, shadow AI control, from POC to production. +15 to 20% documented productivity."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(0,240,192,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><span style={{fontSize:"1.8rem"}}>☁️</span><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#00f0c0"}}>CTO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#00f0c0",textTransform:"uppercase"}}>{lang==="fr"?"CLOUD & ARCHITECTURE":"CLOUD & ARCHITECTURE"}</div></div></div>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="cloud" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#00f0c0"}}>CTO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#00f0c0",textTransform:"uppercase"}}>{lang==="fr"?"CLOUD & ARCHITECTURE":"CLOUD & ARCHITECTURE"}</div></div></div>
               <div style={{height:"2px",background:"rgba(0,240,192,0.5)",marginBottom:"12px"}}></div>
               <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Architecture, urbanisation & orchestration · Cloud, API & agents IA":"Architecture, enterprise design & orchestration · Cloud, APIs & AI agents"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Architecture et urbanisation du SI, cloud hybride (Azure), intégration et orchestration des API et des agents, excellence opérationnelle.":"Enterprise architecture, hybrid cloud (Azure), integration and orchestration of APIs and agents, operational excellence."}</div>
@@ -348,27 +349,27 @@ export default function OctopusLineConseil() {
         </div>
         <div style={{maxWidth:"1280px",margin:"0 auto",width:"100%",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"24px"}} className="expertises-grid reveal">
           {(lang==="fr"?[
-            {n:"01",t:"DSI de Transition",c:"#6fd3bd",i:"🏛️",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
-            {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"🚀",d:"Diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
-            {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"🤖",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, passage du POC à l'industrialisation."},
-            {n:"04",t:"Cybersécurité & Conformité",c:"#ff4d4d",i:"🔒",d:"Diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
-            {n:"05",t:"Cloud & Architecture",c:"#289cff",i:"☁️",d:"Architecture et urbanisation du SI, cloud hybride, intégration et orchestration des API et des agents."},
-            {n:"06",t:"Direction de Programme",c:"#ff9800",i:"📋",d:"Programmes complexes, appels d'offres et intégrateurs, maîtrise des coûts, des délais et de la qualité."},
-            {n:"07",t:"Gestion de Crise",c:"#ff6b6b",i:"⚠️",d:"Crise IT ou managériale, départ soudain du DSI, remédiation et stabilisation rapide."},
-            {n:"08",t:"Green IT & Optimisation des coûts",c:"#35ff9c",i:"🌱",d:"Virtualisation, rationalisation du parc et des applications, réemploi du matériel, démarche RSE."}
+            {n:"01",t:"DSI de Transition",c:"#6fd3bd",i:"relais",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
+            {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"carte",d:"Diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
+            {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"ia",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, passage du POC à l'industrialisation."},
+            {n:"04",t:"Cybersécurité & Conformité",c:"#ff4d4d",i:"bouclier",d:"Diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
+            {n:"05",t:"Cloud & Architecture",c:"#289cff",i:"cloud",d:"Architecture et urbanisation du SI, cloud hybride, intégration et orchestration des API et des agents."},
+            {n:"06",t:"Direction de Programme",c:"#ff9800",i:"jalons",d:"Programmes complexes, appels d'offres et intégrateurs, maîtrise des coûts, des délais et de la qualité."},
+            {n:"07",t:"Gestion de Crise",c:"#ff6b6b",i:"phare",d:"Crise IT ou managériale, départ soudain du DSI, remédiation et stabilisation rapide."},
+            {n:"08",t:"Green IT & Optimisation des coûts",c:"#35ff9c",i:"feuille",d:"Virtualisation, rationalisation du parc et des applications, réemploi du matériel, démarche RSE."}
           ]:[
-            {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"🏛️",d:"Interim leadership, restructuring, IT governance, performance management and business alignment."},
-            {n:"02",t:"IT Master Plan & Transformation",c:"#b86cff",i:"🚀",d:"Assessment, IT master plan, roadmap, ERP strategy and IT modernisation."},
-            {n:"03",t:"AI & Interim CAIO",c:"#00ffd5",i:"🤖",d:"AI strategy, generative and agentic AI, AI governance and AI Act, from POC to production."},
-            {n:"04",t:"Cybersecurity & Compliance",c:"#ff4d4d",i:"🔒",d:"Cyber assessment, NIS2, DORA, GDPR, ISO 27001, BCP/DRP and evidence for insurers and auditors."},
-            {n:"05",t:"Cloud & Architecture",c:"#289cff",i:"☁️",d:"Enterprise architecture, hybrid cloud, integration and orchestration of APIs and agents."},
-            {n:"06",t:"Programme Direction",c:"#ff9800",i:"📋",d:"Complex programmes, tenders and integrators, cost, schedule and quality control."},
-            {n:"07",t:"Crisis Management",c:"#ff6b6b",i:"⚠️",d:"IT or leadership crisis, sudden CIO departure, remediation and rapid stabilisation."},
-            {n:"08",t:"Green IT & Cost Optimisation",c:"#35ff9c",i:"🌱",d:"Virtualisation, rationalisation of hardware and applications, hardware reuse, CSR programme."}
+            {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"relais",d:"Interim leadership, restructuring, IT governance, performance management and business alignment."},
+            {n:"02",t:"IT Master Plan & Transformation",c:"#b86cff",i:"carte",d:"Assessment, IT master plan, roadmap, ERP strategy and IT modernisation."},
+            {n:"03",t:"AI & Interim CAIO",c:"#00ffd5",i:"ia",d:"AI strategy, generative and agentic AI, AI governance and AI Act, from POC to production."},
+            {n:"04",t:"Cybersecurity & Compliance",c:"#ff4d4d",i:"bouclier",d:"Cyber assessment, NIS2, DORA, GDPR, ISO 27001, BCP/DRP and evidence for insurers and auditors."},
+            {n:"05",t:"Cloud & Architecture",c:"#289cff",i:"cloud",d:"Enterprise architecture, hybrid cloud, integration and orchestration of APIs and agents."},
+            {n:"06",t:"Programme Direction",c:"#ff9800",i:"jalons",d:"Complex programmes, tenders and integrators, cost, schedule and quality control."},
+            {n:"07",t:"Crisis Management",c:"#ff6b6b",i:"phare",d:"IT or leadership crisis, sudden CIO departure, remediation and rapid stabilisation."},
+            {n:"08",t:"Green IT & Cost Optimisation",c:"#35ff9c",i:"feuille",d:"Virtualisation, rationalisation of hardware and applications, hardware reuse, CSR programme."}
           ]).map(card=>(
             <div key={card.n} style={{background:"linear-gradient(180deg,#071120,#04101d)",border:`1px solid ${card.c}55`,borderRadius:"16px",padding:"clamp(16px,3vw,32px)",minHeight:"auto",display:"flex",flexDirection:"column",boxShadow:`0 0 20px ${card.c}18`,wordBreak:"break-word",overflow:"hidden"}}>
-              <div style={{display:"flex",justifyContent:"flex-start",marginBottom:"14px",gap:"10px"}}>
-                <div style={{fontSize:"2rem"}}>{card.i}</div>
+              <div style={{display:"flex",justifyContent:"flex-start",alignItems:"center",marginBottom:"14px",gap:"12px"}}>
+                <Icon name={card.i} size={30}/>
                 <div style={{fontSize:"1.5rem",fontWeight:900,color:card.c}}>{card.n}</div>
               </div>
               <h3 style={{fontSize:"clamp(0.95rem,2vw,1.2rem)",fontWeight:900,color:"white",marginBottom:"12px",lineHeight:1.2}}>{card.t}</h3>
