@@ -879,6 +879,7 @@ export default function OctopusLineConseil() {
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(0,191,255,0.04)",border:"1px solid rgba(0,191,255,0.15)",borderRadius:"18px",padding:"32px"}}>
           <h3 style={{fontSize:"1.4rem",fontWeight:900,marginBottom:"20px"}}>{lang==="fr"?"Échangez avec un expert":"Talk with an expert"}</h3>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:"14px"}}>
+            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{display:"none"}}/>
             <input name="nom" placeholder={lang==="fr"?"Nom & prénom":"Full name"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
             <input name="email" placeholder="Email" style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
             <input name="telephone" placeholder={lang==="fr"?"Téléphone":"Phone"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
