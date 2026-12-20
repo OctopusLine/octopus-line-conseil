@@ -20,25 +20,21 @@ export default function OctopusLineConseil() {
 
   const missions = {
     fr: [
-      { color: "#00bfff", label: "DSI de Transition", company: "Pharma multi-pays · 400M€", result: "+20% productivité IA documentés", desc: "Migration SAP, déploiement IA & automatisation. Opérationnel J+1." },
       { color: "#ff4d4d", label: "RSSI / CISO", company: "ETI Assurance · 150M€", result: "DPO désigné en 3 mois", desc: "Mise en conformité NIS2, ISO 27001, RGPD. Audit complet + PSSI." },
       { color: "#b86cff", label: "CDO · Post-Fusion M&A", company: "Immobilier · 300M€", result: "-30% délais de traitement", desc: "Harmonisation Data Hub 4 ERP, Cloud Azure, carve-out SI." },
       { color: "#ff9800", label: "Gestion de Crise", company: "Énergie · 65M€", result: "100M€ levés · Continuité garantie", desc: "Crise COVID, PRA déployé sous 48h, levée de capital réussie." },
-      { color: "#00ffd5", label: "🤖 IA & Automatisation", company: "Pharma multi-pays · 400M€ · 600 collaborateurs", result: "+20% productivité documentés en 6 mois", desc: "Déploiement ChatGPT & Claude — cas d'usage métier (support, opérations, commercial). Automatisation 12 processus critiques via Make.com & n8n · API. LLM & copilots IA sur fonctions clés." },
+      { color: "#00ffd5", label: "🤖 DSI · IA & Automatisation", company: "Pharma multi-pays · 400M€ · 600 collaborateurs", result: "+15 à 20% productivité documentés en 6 mois", desc: "Migration SAP. Déploiement ChatGPT & Claude — cas d'usage métier (support, opérations, commercial). Automatisation 12 processus critiques via Make.com & n8n · API. LLM & copilots IA sur fonctions clés." },
       { color: "#00ffd5", label: "🤖 IA & Automatisation", company: "Promotion immobilière · 300M€", result: "+25% gain de temps documentés", desc: "Déploiement ChatGPT & Copilot sur fonctions support, opérations et commercial. Automatisation processus répétitifs via Make.com, Zapier & n8n · API. Conduite du changement incluse." },
-      { color: "#ff9800", label: "⚙️ Migration ERP", company: "Assurance · 789M€", result: "DSI opérationnel J+1", desc: "Remplacement DSI en urgence. Gestion de crise managériale, reprise SI, restructuration organisation DSI. Stabilisation équipes en 30 jours." },
-      { color: "#ff4d4d", label: "🚨 Gestion de Crise", company: "Assurance · 789M€", result: "Organisation restructurée · ITIL", desc: "Burn-out DSI sortant. Prise en main immédiate, catalogue de services, gouvernance SI. DSI repositionnée comme levier business." },
+      { color: "#ff9800", label: "DSI de Transition", company: "Assurance · 789M€", result: "DSI opérationnel J+1 · ITIL", desc: "Départ soudain du DSI. Remplacement en urgence, reprise SI, restructuration de l'organisation DSI, catalogue de services et gouvernance SI. Stabilisation équipes en 30 jours." },
       { color: "#00bfff", label: "🎯 Pilotage Projet", company: "Assurance · 174M€", result: "Livraison dans les délais", desc: "Migration plateforme e-commerce & Extranet courtiers. Pilotage bout en bout, COPIL, reporting direction. Budget & délais respectés." },
     ],
     en: [
-      { color: "#00bfff", label: "Interim CIO", company: "Pharma multi-country · €400M", result: "+20% AI productivity gains", desc: "SAP migration, AI & automation deployment. Operational day 1." },
       { color: "#ff4d4d", label: "CISO", company: "Insurance ETI · €150M", result: "DPO appointed in 3 months", desc: "NIS2, ISO 27001, GDPR compliance. Full audit + security policy." },
       { color: "#b86cff", label: "CDO · Post M&A", company: "Real Estate · €300M", result: "-30% processing delays", desc: "Data Hub harmonization across 4 ERPs, Azure Cloud, SI carve-out." },
       { color: "#ff9800", label: "Crisis Management", company: "Energy · €65M", result: "€100M raised · Continuity guaranteed", desc: "COVID crisis, DRP deployed within 48h, successful capital raise." },
-      { color: "#00ffd5", label: "🤖 AI & Automation", company: "Pharma multi-country · €400M · 600 users", result: "+20% productivity documented in 6 months", desc: "ChatGPT & Claude deployment — business use cases (support, ops, commercial). 12 critical processes automated via Make.com & n8n · API. LLM & AI copilots on key functions." },
+      { color: "#00ffd5", label: "🤖 CIO · AI & Automation", company: "Pharma multi-country · €400M · 600 users", result: "+15 to 20% productivity documented in 6 months", desc: "SAP migration. ChatGPT & Claude deployment — business use cases (support, ops, commercial). 12 critical processes automated via Make.com & n8n · API. LLM & AI copilots on key functions." },
       { color: "#00ffd5", label: "🤖 AI & Automation", company: "Real Estate · €300M", result: "+25% time savings documented", desc: "ChatGPT & Copilot deployment on support, operations and commercial teams. Repetitive process automation via Make.com, Zapier & n8n · API. Change management included." },
-      { color: "#ff9800", label: "⚙️ ERP Migration", company: "Insurance · €789M", result: "CIO operational day 1", desc: "Emergency CIO replacement. Management crisis, IT takeover, IT organization restructuring. Teams stabilized within 30 days." },
-      { color: "#ff4d4d", label: "🚨 Crisis Management", company: "Insurance · €789M", result: "Restructured org · ITIL", desc: "Outgoing CIO burnout. Immediate takeover, service catalogue, IT governance. IT repositioned as business driver." },
+      { color: "#ff9800", label: "Interim CIO", company: "Insurance · €789M", result: "CIO operational day 1 · ITIL", desc: "Sudden departure of the CIO. Emergency replacement, IT takeover, IT organization restructuring, service catalogue and IT governance. Teams stabilized within 30 days." },
       { color: "#00bfff", label: "🎯 Project Management", company: "Insurance · €174M", result: "On-time delivery", desc: "E-commerce & broker Extranet platform migration. End-to-end management, steering committee, exec reporting. Budget & deadlines met." },
     ]
   };
@@ -493,17 +489,15 @@ export default function OctopusLineConseil() {
         </div>
 
         {/* KPIs */}
-        <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:0,background:"rgba(0,191,255,0.04)",border:"1px solid rgba(0,191,255,0.1)",borderRadius:"12px",overflow:"hidden"}}>
+        <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0",display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:0,background:"rgba(0,191,255,0.04)",border:"1px solid rgba(0,191,255,0.1)",borderRadius:"12px",overflow:"hidden"}}>
           {(lang==="fr"?[
             {v:"30j",l:"Audit flash & diagnostic"},
             {v:"2-3 ans",l:"Vision PDI"},
             {v:"CODIR/DG",l:"Niveau pilotage"},
-            {v:"100%",l:"Alignement IT/Métiers"},
           ]:[
             {v:"30d",l:"Flash audit & diagnostic"},
             {v:"2-3 yrs",l:"Master Plan vision"},
             {v:"CODIR/DG",l:"Gov. level"},
-            {v:"100%",l:"IT / Business alignment"},
           ]).map((s,i,arr)=>(
             <div key={i} style={{flex:1,padding:"1.5rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(0,191,255,0.1)":"none"}}>
               <div style={{fontSize:"1.8rem",fontWeight:900,color:"#00bfff",lineHeight:1}}>{s.v}</div>
@@ -658,12 +652,12 @@ export default function OctopusLineConseil() {
             {v:"30j",l:"Diagnostic flash"},
             {v:"12-36m",l:"Feuille de route"},
             {v:"CODIR/DG",l:"Niveau pilotage"},
-            {v:"+20%",l:"Productivité documentée"},
+            {v:"+15-20%",l:"Productivité documentée"},
           ]:[
             {v:"30d",l:"Flash diagnostic"},
             {v:"12-36m",l:"AI roadmap"},
             {v:"CODIR/DG",l:"Gov. level"},
-            {v:"+20%",l:"Documented productivity"},
+            {v:"+15-20%",l:"Documented productivity"},
           ]).map((s,i,arr)=>(
             <div key={i} style={{padding:"1rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(0,255,213,0.1)":"none"}}>
               <div style={{fontSize:"clamp(1rem,2.5vw,1.6rem)",fontWeight:900,color:"#00ffd5",lineHeight:1}}>{s.v}</div>
@@ -845,7 +839,7 @@ export default function OctopusLineConseil() {
 
                         {/* EXEMPLES DE MISSIONS */}
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
-          <div className="section-label" style={{marginBottom:"1.5rem"}}>{lang==="fr"?"EXEMPLES DE MISSIONS":"MISSION EXAMPLES"}</div>
+          <div className="section-label" style={{marginBottom:"1.5rem"}}>{lang==="fr"?"RÉFÉRENCES DE L'ASSOCIÉ":"FOUNDER'S TRACK RECORD"}</div>
           <div className="missions-grid">
             {missions[lang].map((m,i)=>(
               <div key={i} className="mission-card">
