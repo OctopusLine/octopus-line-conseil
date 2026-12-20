@@ -1,0 +1,109 @@
+"use client";
+
+// Formulaire « Nous rejoindre » : candidatures au réseau de managers de transition.
+// Même fonction serveur que le formulaire de contact, avec type = "candidature".
+// Pas de dépôt de CV : un lien (LinkedIn, Drive, Dropbox) suffit, ce qui limite les données stockées.
+
+import { useRef, useState } from "react";
+import { PROFILES, CANDIDATE_LIMITS, isValidEmail, isValidProfileUrl, normalizePhone, firstName } from "../supabase/functions/_shared/validate";
+
+type Lang = "fr" | "en";
+type Status = { kind: "ok" | "error"; text: string; mailto?: string } | null;
+
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
+const PROFILE_EN: Record<string, string> = { "DSI / CIO": "CIO", CTO: "CTO", CAIO: "CAIO", "RSSI / CISO": "CISO", "Directeur de programme": "Programme director", "Chef de projet": "Project manager", Architecte: "Architect", Autre: "Other" };
+const field = { padding: "12px", borderRadius: "8px", border: "1px solid rgba(111,211,189,0.2)", background: "#071120", color: "white", width: "100%" } as const;
+const fallbackAddress = () => ["contact", ["octopus-line-conseil", "com"].join(".")].join("@");
+
+export default function JoinForm({ lang }: { lang: Lang }) {
+  const fr = lang === "fr";
+  const statusRef = useRef<HTMLDivElement>(null);
+  const [profile, setProfile] = useState("");
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<Status>(null);
+
+  const show = (s: Status) => { setStatus(s); requestAnimationFrame(() => statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })); };
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (sending) return;
+    const f = new FormData(e.currentTarget);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    const name = get("name"), email = get("email"), url = get("profile_url"), rawPhone = get("phone");
+    const phone = rawPhone ? normalizePhone(rawPhone) : "";
+    const missing: string[] = [];
+    if (name.length < 2) missing.push(fr ? "nom" : "name");
+    if (!isValidEmail(email)) missing.push(fr ? "e-mail valide" : "valid email");
+    if (!get("profile")) missing.push(fr ? "profil" : "profile");
+    if (rawPhone && !phone) missing.push(fr ? "téléphone valide" : "valid phone");
+    if (!isValidProfileUrl(url)) missing.push(fr ? "lien de profil en https (LinkedIn, Drive…)" : "https profile link (LinkedIn, Drive…)");
+    if (f.get("consent") !== "on") missing.push(fr ? "consentement" : "consent");
+    if (missing.length) return show({ kind: "error", text: (fr ? "Merci de compléter : " : "Please complete: ") + missing.join(", ") + "." });
+
+    const payload = { type: "candidature", name, email, phone: rawPhone, profile: get("profile"), profile_other: get("profile_other"),
+      daily_rate: get("daily_rate"), summary: get("summary"), profile_url: url, consent: true, website: get("website") };
+    setSending(true);
+    try {
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      if (res.ok) {
+        (e.target as HTMLFormElement).reset(); setProfile("");
+        show({ kind: "ok", text: fr ? `Merci ${firstName(name)}, votre profil a bien été reçu. Nous revenons vers vous si une mission correspond.` : `Thank you ${firstName(name)}, your profile has been received. We will be in touch if an assignment matches.` });
+      } else if (res.status === 429) {
+        show({ kind: "error", text: fr ? "Trop de demandes depuis votre connexion. Merci de réessayer dans une heure." : "Too many requests. Please try again in an hour." });
+      } else if (res.status === 422) {
+        show({ kind: "error", text: fr ? "Certains champs ne sont pas valides. Merci de les vérifier." : "Some fields are not valid. Please check them." });
+      } else { throw new Error("server"); }
+    } catch {
+      const body = [`Nom : ${name}`, `Profil : ${get("profile")} ${get("profile_other")}`.trim(), `TJM : ${get("daily_rate")}`, `Lien : ${url}`, "", get("summary")].join("\n");
+      show({ kind: "error", text: fr ? "L'envoi n'a pas abouti. Vous pouvez nous écrire directement :" : "Sending failed. You can email us directly:",
+        mailto: `mailto:${fallbackAddress()}?subject=${encodeURIComponent("Candidature réseau : " + name)}&body=${encodeURIComponent(body)}` });
+    } finally { setSending(false); }
+  }
+
+  const label = (t: string) => <span style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.55)", marginBottom: "5px", display: "block" }}>{t}</span>;
+
+  return (
+    <form onSubmit={onSubmit} noValidate>
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}>
+        <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: "12px" }}>
+        <label>{label(fr ? "Nom et prénom *" : "Full name *")}<input name="name" maxLength={CANDIDATE_LIMITS.name} autoComplete="name" style={field} /></label>
+        <label>{label(fr ? "E-mail *" : "Email *")}<input name="email" type="email" maxLength={CANDIDATE_LIMITS.email} autoComplete="email" style={field} /></label>
+        <label>{label(fr ? "Téléphone" : "Phone")}<input name="phone" type="tel" maxLength={25} autoComplete="tel" style={field} /></label>
+        <label>{label(fr ? "Profil *" : "Profile *")}
+          <select name="profile" value={profile} onChange={(e) => setProfile(e.target.value)} style={field}>
+            <option value="">{fr ? "— Choisir —" : "— Select —"}</option>
+            {PROFILES.map((p) => <option key={p} value={p}>{fr ? p : PROFILE_EN[p]}</option>)}
+          </select>
+        </label>
+        {profile === "Autre" && <label>{label(fr ? "Précisez" : "Specify")}<input name="profile_other" maxLength={CANDIDATE_LIMITS.profile} style={field} /></label>}
+        <label>{label(fr ? "TJM souhaité" : "Expected daily rate")}<input name="daily_rate" maxLength={CANDIDATE_LIMITS.rate} style={field} /></label>
+      </div>
+      <label style={{ display: "block", marginTop: "12px" }}>{label(fr ? "Lien vers votre profil ou CV * (LinkedIn, Google Drive, Dropbox)" : "Link to your profile or CV * (LinkedIn, Google Drive, Dropbox)")}
+        <input name="profile_url" type="url" maxLength={CANDIDATE_LIMITS.link} placeholder="https://www.linkedin.com/in/…" style={field} />
+      </label>
+      <label style={{ display: "block", marginTop: "12px" }}>{label(fr ? "Résumé de profil (facultatif)" : "Profile summary (optional)")}
+        <textarea name="summary" maxLength={CANDIDATE_LIMITS.summary} placeholder={fr ? "Missions, secteurs, ERP, cybersécurité, IA, management de transition…" : "Assignments, sectors, ERP, cybersecurity, AI, interim leadership…"} style={{ ...field, minHeight: "110px", resize: "vertical" }} />
+      </label>
+      <label style={{ display: "flex", gap: "10px", alignItems: "flex-start", marginTop: "12px", fontSize: "0.78rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.6, cursor: "pointer" }}>
+        <input type="checkbox" name="consent" style={{ marginTop: "4px" }} />
+        <span>{fr ? "J'accepte que mes informations soient conservées 2 ans pour me proposer des missions. " : "I agree that my information will be kept for 2 years to offer me assignments. "}
+          <a href="/mentions-legales" style={{ color: "#6fd3bd" }}>{fr ? "Mentions légales" : "Legal notice"}</a> *</span>
+      </label>
+      <button className="btn-primary" type="submit" disabled={sending} style={{ marginTop: "16px", opacity: sending ? 0.7 : 1 }}>
+        {sending ? (fr ? "Envoi en cours…" : "Sending…") : (fr ? "Envoyer mon profil →" : "Submit my profile →")}
+      </button>
+      <div ref={statusRef} role="status" aria-live="polite" style={{ marginTop: "12px", minHeight: "1.5em" }}>
+        {status && (
+          <div style={{ padding: "12px 14px", borderRadius: "10px", fontSize: "0.9rem", lineHeight: 1.6,
+            background: status.kind === "ok" ? "rgba(111,211,189,0.12)" : "rgba(255,107,107,0.12)",
+            border: `1px solid ${status.kind === "ok" ? "rgba(111,211,189,0.5)" : "rgba(255,107,107,0.5)"}` }}>
+            {status.text}{" "}
+            {status.mailto && <a href={status.mailto} style={{ color: "#6fd3bd", fontWeight: 700 }}>{fr ? "Ouvrir un e-mail pré-rempli" : "Open a pre-filled email"}</a>}
+          </div>
+        )}
+      </div>
+    </form>
+  );
+}

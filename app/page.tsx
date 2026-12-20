@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ContactForm from "./ContactForm";
+import JoinForm from "./JoinForm";
 
 export default function OctopusLineConseil() {
   const [lang, setLang] = useState<"fr" | "en">("fr");
@@ -749,48 +750,7 @@ export default function OctopusLineConseil() {
         </div>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(111,211,189,0.05)",border:"1px solid rgba(111,211,189,0.18)",borderRadius:"20px",padding:"32px"}}>
           <h3 style={{fontSize:"1.4rem",fontWeight:900,marginBottom:"20px"}}>{lang==="fr"?"Nous rejoindre":"Join our network"}</h3>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:"14px"}}>
-            <input name="nom" placeholder={lang==="fr"?"Nom & prénom":"Full name"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
-            <input name="email" placeholder="Email" style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
-            <input placeholder={lang==="fr"?"Fonction / expertise":"Role / expertise"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
-            <input placeholder={lang==="fr"?"TJM souhaité":"Expected daily rate"} style={{padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white"}}/>
-          </div>
-          <textarea placeholder={lang==="fr"?"Résumé de profil, missions, secteurs, ERP, cybersécurité, transformation, management de transition...":"Profile summary, missions, ERP, cybersecurity, transformation, interim leadership..."} style={{width:"100%",minHeight:"120px",marginTop:"14px",padding:"14px",borderRadius:"10px",border:"1px solid rgba(255,255,255,0.1)",background:"#071120",color:"white",resize:"vertical"}}/>
-          <div style={{marginTop:"14px",padding:"14px",border:"1px dashed rgba(111,211,189,0.35)",borderRadius:"12px",background:"rgba(111,211,189,0.04)"}}>
-            <div style={{fontWeight:700,color:"#6fd3bd",fontSize:"0.88rem",marginBottom:"6px"}}>📎 {lang==="fr"?"Lien vers votre CV":"Link to your CV"}</div>
-            <div style={{fontSize:"0.75rem",color:"rgba(255,255,255,0.4)",marginBottom:"8px"}}>{lang==="fr"?"Partagez via LinkedIn, Google Drive ou Dropbox":"Share via LinkedIn, Google Drive or Dropbox"}</div>
-            <input type="url" placeholder={lang==="fr"?"https://linkedin.com/in/votre-profil ou Google Drive...":"https://linkedin.com/in/your-profile or Google Drive..."} style={{width:"100%",padding:"10px 12px",borderRadius:"8px",border:"1px solid rgba(111,211,189,0.2)",background:"#071120",color:"white",fontSize:"0.82rem"}}/>
-            <div style={{display:"flex",gap:"6px",marginTop:"8px",flexWrap:"wrap"}}>
-              {["💼 LinkedIn","📁 Google Drive","📦 Dropbox","🔗 Autre lien"].map(t=>(
-                <span key={t} style={{fontSize:"0.68rem",padding:"3px 8px",borderRadius:"12px",border:"0.5px solid rgba(111,211,189,0.2)",color:"#6fd3bd"}}>{t}</span>
-              ))}
-            </div>
-          </div>
-          <div style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"16px",flexWrap:"wrap",marginTop:"16px"}}>
-            <div style={{color:"rgba(255,255,255,0.5)",fontSize:"0.85rem"}}>{lang==="fr"?"Managers de transition · DSI / CIO · CTO · CAIO · RSSI / CISO":"Interim Managers · CIO · CTO · CAIO · CISO"}</div>
-            <button className="btn-primary" type="button" onClick={(e)=>{
-              const section = (e.currentTarget as HTMLElement).closest('section');
-              const get = (placeholder:string) => (section?.querySelector(`input[placeholder*="${placeholder}"], input[placeholder*="${placeholder.toLowerCase()}"]`) as HTMLInputElement)?.value || '';
-              const nom = get('nom') || get('name') || get('Full');
-              const email = get('mail') || get('Email') || '';
-              const fonction = get('onction') || get('xpertise') || get('ole') || '';
-              const tjm = get('TJM') || get('daily') || get('rate') || '';
-              const textarea = section?.querySelector('textarea') as HTMLTextAreaElement;
-              const profil = textarea?.value || '';
-              const cvInput = section?.querySelector('input[type="url"]') as HTMLInputElement;
-              const cv = cvInput?.value || '';
-              const subject = encodeURIComponent(lang==="fr"?"Candidature réseau Octopus Line Conseil":"Network application Octopus Line Conseil");
-              const nl = "%0A";
-              const body = encodeURIComponent((lang==="fr"?"Nom: ":"Name: ") + nom) + nl +
-                encodeURIComponent("Email: " + email) + nl +
-                encodeURIComponent((lang==="fr"?"Fonction: ":"Role: ") + fonction) + nl +
-                encodeURIComponent("TJM: " + tjm) + nl + nl +
-                encodeURIComponent((lang==="fr"?"Profil: ":"Profile: ") + profil) + nl + nl +
-                encodeURIComponent((lang==="fr"?"Lien CV: ":"CV link: ") + cv) + nl + nl +
-                encodeURIComponent(lang==="fr"?"--- Merci de joindre votre CV en piece jointe ---":"--- Please attach your CV to this email ---");
-              window.location.href = "mailto:contact@octopus-line-conseil.com?subject=" + subject + "&body=" + body;
-            }}>{lang==="fr"?"Envoyer mon profil →":"Submit my profile →"}</button>
-          </div>
+          <JoinForm lang={lang==="fr"?"fr":"en"} />
         </div>
       </section>
 

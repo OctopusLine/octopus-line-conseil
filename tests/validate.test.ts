@@ -73,3 +73,26 @@ test("caractères de contrôle retirés", () => {
   assert.equal(stripControl("a\u0000b\u001Fc"), "abc");
   assert.equal(stripControl("ligne1\r\nligne2", true), "ligne1\nligne2");
 });
+
+import { validateCandidate, isValidProfileUrl } from "../supabase/functions/_shared/validate.ts";
+
+const cand = { type: "candidature", name: "Paul Exemple", email: "paul@exemple-test.fr", phone: "", profile: "CAIO",
+  daily_rate: "1 200 €", summary: "Test", profile_url: "https://www.linkedin.com/in/paul-exemple", consent: true, website: "" };
+
+test("candidature : valide, téléphone facultatif", () => {
+  const r = validateCandidate(cand);
+  assert.ok(r.ok && !r.bot && r.data.phone === null);
+});
+
+test("candidature : lien https obligatoire", () => {
+  assert.ok(isValidProfileUrl("https://drive.google.com/x"));
+  assert.ok(!isValidProfileUrl("http://www.linkedin.com/in/x"));
+  assert.ok(!isValidProfileUrl("javascript:alert(1)"));
+  assert.equal(validateCandidate({ ...cand, profile_url: "" }).ok, false);
+});
+
+test("candidature : profil hors liste refusé, piège à robots", () => {
+  assert.equal(validateCandidate({ ...cand, profile: "Pirate" }).ok, false);
+  assert.deepEqual(validateCandidate({ ...cand, website: "x" }), { ok: true, bot: true });
+  assert.equal(validateCandidate({ ...cand, consent: false }).ok, false);
+});

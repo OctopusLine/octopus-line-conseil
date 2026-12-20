@@ -78,3 +78,52 @@ export function validateContact(input: ContactInput): ValidationResult {
 export function firstName(name: string): string {
   return name.trim().split(/\s+/)[0] ?? "";
 }
+
+// ---------- Candidatures « Nous rejoindre » ----------
+
+export const PROFILES = ["DSI / CIO", "CTO", "CAIO", "RSSI / CISO", "Directeur de programme", "Chef de projet", "Architecte", "Autre"] as const;
+
+export const CANDIDATE_LIMITS = { name: 120, email: 200, profile: 120, rate: 40, summary: 1500, link: 300 } as const;
+
+export type CandidateClean = {
+  name: string; email: string; phone: string | null; profile: string; daily_rate: string; summary: string; profile_url: string; consent: true;
+};
+
+export type CandidateResult =
+  | { ok: true; bot: false; data: CandidateClean }
+  | { ok: true; bot: true }
+  | { ok: false; errors: string[] };
+
+/** Lien de profil : https uniquement (LinkedIn, Drive, Dropbox ou autre). */
+export function isValidProfileUrl(url: string): boolean {
+  if (url.length > CANDIDATE_LIMITS.link) return false;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && u.hostname.includes(".");
+  } catch { return false; }
+}
+
+export function validateCandidate(input: Record<string, unknown>): CandidateResult {
+  if (typeof input.website === "string" && input.website.trim() !== "") return { ok: true, bot: true };
+  const errors: string[] = [];
+  const name = text(input.name, CANDIDATE_LIMITS.name);
+  const email = text(input.email, CANDIDATE_LIMITS.email).toLowerCase();
+  const rawProfile = text(input.profile, CANDIDATE_LIMITS.profile);
+  const profileOther = text(input.profile_other, CANDIDATE_LIMITS.profile);
+  const daily_rate = text(input.daily_rate, CANDIDATE_LIMITS.rate);
+  const summary = text(input.summary, CANDIDATE_LIMITS.summary, true);
+  const profile_url = text(input.profile_url, CANDIDATE_LIMITS.link);
+  const rawPhone = text(input.phone, 40);
+  const phone = rawPhone ? normalizePhone(rawPhone) : null;
+
+  if (name.length < 2) errors.push("name");
+  if (!isValidEmail(email)) errors.push("email");
+  if (!rawProfile || !(PROFILES as readonly string[]).includes(rawProfile)) errors.push("profile");
+  if (rawPhone && !phone) errors.push("phone");
+  if (!isValidProfileUrl(profile_url)) errors.push("profile_url");
+  if (input.consent !== true) errors.push("consent");
+  const profile = rawProfile === "Autre" && profileOther ? `Autre : ${profileOther}`.slice(0, CANDIDATE_LIMITS.profile) : rawProfile;
+
+  if (errors.length) return { ok: false, errors };
+  return { ok: true, bot: false, data: { name, email, phone, profile, daily_rate, summary, profile_url, consent: true } };
+}
