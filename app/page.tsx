@@ -38,27 +38,27 @@ export default function OctopusLineConseil() {
 
   const missions = {
     fr: [
-      { color: "#ff4d4d", label: "RSSI / CISO", company: "ETI de l'assurance · 100 à 250 M€", result: "DPO désigné en 3 mois (accompagnement)", desc: "Mise en conformité NIS2, ISO 27001, RGPD. Audit complet + PSSI." },
+      { color: "#ff4d4d", label: "RSSI / CISO", company: "ETI de l'assurance · 100 à 250 M€", result: "Conformité NIS2 et ISO 27001 structurée, DPO désigné en 3 mois", desc: "Mise en conformité NIS2, ISO 27001, RGPD. Audit complet + PSSI." },
       { color: "#b86cff", label: "CDO · Post-fusion & IA", company: "Groupe immobilier · 250 à 500 M€", result: "-30 % de délais de traitement · +20 % de gain de temps par l'IA", desc: "Post-fusion : Data Hub sur 4 ERP, cloud Azure, carve-out SI. Puis IA générative et automatisation (Make, Zapier, n8n) sur les fonctions support, opérations et commerce, avec conduite du changement." },
       { color: "#ff9800", label: "Gestion de Crise", company: "Énergies renouvelables · 50 à 100 M€", result: "PRA sous 48 h · continuité garantie", desc: "Crise COVID : plan de reprise déployé en 48 heures, continuité de l'activité pendant une levée de fonds." },
       { color: "#00ffd5", label: "DSI · IA & Automatisation", company: "Pharma multi-pays · 250 à 500 M€", result: "+15 à 20 % de productivité, documentés en 6 mois", desc: "Migration SAP. Déploiement ChatGPT & Claude — cas d'usage métier (support, opérations, commercial). Automatisation 12 processus critiques via Make.com & n8n · API. LLM & copilots IA sur fonctions clés." },
       { color: "#ff9800", label: "DSI de Transition", company: "Assurance · 500 M€ à 1 Md€", result: "DSI opérationnel J+1 · ITIL", desc: "Départ soudain du DSI. Remplacement en urgence, reprise SI, restructuration de l'organisation DSI, catalogue de services et gouvernance SI. Stabilisation des équipes en 30 jours." },
-      { color: "#6fd3bd", label: "Pilotage Projet", company: "Assurance · 100 à 250 M€", result: "Livraison dans les délais", desc: "Migration plateforme e-commerce & Extranet courtiers. Pilotage bout en bout, COPIL, reporting direction. Budget & délais respectés." },
+      { color: "#6fd3bd", label: "Pilotage Projet", company: "Assurance · 100 à 250 M€", result: "Mise en service dans le budget et le calendrier, sans rupture pour les courtiers", desc: "Migration plateforme e-commerce & Extranet courtiers. Pilotage bout en bout, COPIL, reporting direction. Budget & délais respectés." },
     ],
     en: [
-      { color: "#ff4d4d", label: "CISO", company: "Insurance mid-cap · €100–250M", result: "DPO appointed in 3 months (support)", desc: "NIS2, ISO 27001, GDPR compliance. Full audit + security policy." },
+      { color: "#ff4d4d", label: "CISO", company: "Insurance mid-cap · €100–250M", result: "NIS2 and ISO 27001 compliance structured, DPO appointed in 3 months", desc: "NIS2, ISO 27001, GDPR compliance. Full audit + security policy." },
       { color: "#b86cff", label: "CDO · Post-merger & AI", company: "Real estate group · €250–500M", result: "-30% processing delays · +20% time saved with AI", desc: "Post-merger: Data Hub across 4 ERPs, Azure cloud, IT carve-out. Then generative AI and automation (Make, Zapier, n8n) for support, operations and sales, with change management." },
       { color: "#ff9800", label: "Crisis Management", company: "Renewable energy · €50–100M", result: "DRP within 48h · continuity guaranteed", desc: "COVID crisis: recovery plan deployed in 48 hours, business continuity during a fundraising." },
       { color: "#00ffd5", label: "CIO · AI & Automation", company: "Multi-country pharma · €250–500M", result: "+15 to 20% productivity documented in 6 months", desc: "SAP migration. ChatGPT & Claude deployment — business use cases (support, ops, commercial). 12 critical processes automated via Make.com & n8n · API. LLM & AI copilots on key functions." },
       { color: "#ff9800", label: "Interim CIO", company: "Insurance · €500M–1B", result: "CIO operational day 1 · ITIL", desc: "Sudden departure of the CIO. Emergency replacement, IT takeover, IT organization restructuring, service catalogue and IT governance. Teams stabilized within 30 days." },
-      { color: "#6fd3bd", label: "Project Management", company: "Insurance · €100–250M", result: "On-time delivery", desc: "E-commerce & broker Extranet platform migration. End-to-end management, steering committee, exec reporting. Budget & deadlines met." },
+      { color: "#6fd3bd", label: "Project Management", company: "Insurance · €100–250M", result: "Go-live on budget and on schedule, with no disruption for brokers", desc: "E-commerce & broker Extranet platform migration. End-to-end management, steering committee, exec reporting. Budget & deadlines met." },
     ]
   };
 
   const modes = {
     fr: [
       { icon: "cible", color: "#6fd3bd", title: "Mission directe", desc: "Management de transition (DSI, CTO, CAIO, RSSI), audit et diagnostic SI, IA ou cyber, direction de programme. Un expert senior intervient directement chez vous, interlocuteur du CODIR et de la DG." },
-      { icon: "poignee", color: "#00ffd5", title: "Recrutement de dirigeants IT", desc: "DSI, RSSI, CAIO, en relais de nos missions : recrutement du successeur pendant la mission, recrutement des profils identifiés par un diagnostic, ou pré-embauche d'un expert de notre réseau. Critères validés par votre direction, décision finale chez vous." },
+      { icon: "poignee", color: "#00ffd5", title: "Recrutement de dirigeants IT", desc: "DSI, RSSI, CAIO, en relais de nos missions : recrutement du successeur pendant la mission, recrutement des profils identifiés par un diagnostic, ou pré-embauche d'un expert de notre réseau, en lien avec un cabinet partenaire. Critères validés par votre direction, décision finale chez vous." },
       { icon: "lien", color: "#ff9800", title: "Partenariats", desc: "Co-traitance et apport d'affaires avec des cabinets de management de transition reconnus." },
     ],
     en: [
@@ -260,7 +260,7 @@ export default function OctopusLineConseil() {
           </div>
           <div style={{display:"flex",alignItems:"center",gap:"14px"}}>
             <div className="nav-dispo" style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.65)",whiteSpace:"nowrap"}}>
-              <span style={{color:"#00ff9d"}}>●</span> {lang==="fr"?"Disponible sous 48h":"Available within 48h"}
+              <span style={{color:"#00ff9d"}}>●</span> {lang==="fr"?"Disponible · démarrage sous 1 à 2 semaines":"Available · start within 1 to 2 weeks"}
             </div>
             <a href="tel:+33623733484" className="nav-phone" style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"}}>+33 (0)6 23 73 34 84</a>
             <div style={{display:"flex",border:"1px solid rgba(255,255,255,0.08)",borderRadius:"4px",overflow:"hidden"}}>
@@ -337,7 +337,7 @@ export default function OctopusLineConseil() {
             <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:900,color:"#fff"}}>Octopus<span style={{color:"#6fd3bd"}}>Line</span> <strong>Conseil</strong></div>
-              <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Firm · Operational Expert Network"}</div>
+              <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet à taille humaine · réseau d'experts seniors":"Boutique firm · senior expert network"}</div>
             </div>
           </div>
           <div className="role-grid">
@@ -393,17 +393,17 @@ export default function OctopusLineConseil() {
           <div className="situations-grid">
             {(lang==="fr"?[
               {i:"relais",h:"/dsi-de-transition",t:"Votre DSI part ou ne peut plus tenir le poste",e:"Projets gelés, équipes qui décrochent, dépendance aux prestataires.",d:"Reprise en main immédiate, continuité des opérations, réorganisation et préparation de la succession.",u:"Durée type : 3 à 9 mois",l:"Résultat : DSI stabilisée, successeur en poste"},
-              {i:"jalons",h:"#contact",t:"Un programme ou un ERP dérape",e:"Chaque mois de retard coûte, le budget n'est plus maîtrisé.",d:"Diagnostic flash, recadrage avec l'intégrateur, nouveau plan réaliste et pilotage jusqu'à la mise en service.",u:"Durée type : 1 à 3 mois de diagnostic, puis pilotage",l:"Résultat : plan recadré, coûts et délais tenus"},
+              {i:"jalons",h:"#contact",t:"Un programme ou un ERP dérape, un redressement à mener",e:"Chaque mois de retard coûte, le budget n'est plus maîtrisé.",d:"Diagnostic flash, recadrage avec l'intégrateur, nouveau plan réaliste et pilotage jusqu'à la mise en service.",u:"Durée type : 1 à 3 mois de diagnostic, puis pilotage",l:"Résultat : plan recadré, coûts et délais tenus"},
               {i:"ia",h:"/ia-cybersecurite",t:"Vos équipes utilisent déjà l'IA, sans cadre ni gains mesurés",e:"Des dépenses sans retour, des données sensibles exposées.",d:"Recensement des usages, gouvernance IA, choix de 2 ou 3 cas d'usage par la valeur, passage en production et adoption par les équipes.",u:"Durée type : 3 à 6 mois",l:"Résultat : usages encadrés, gains mesurés"},
               {i:"bouclier",h:"/ia-cybersecurite",t:"Une cyberattaque ou une mise en conformité NIS2",e:"Arrêt de l'activité, responsabilité de la direction engagée.",d:"Gestion de crise et remédiation immédiates, puis plan de conformité NIS2, DORA, RGPD et AI Act, avec preuves.",u:"Durée type : crise immédiate, conformité 6 à 18 mois",l:"Résultat : activité rétablie, preuves pour l'assureur"},
-              {i:"lien",h:"#contact",t:"Une fusion, une acquisition ou une cession",e:"Deux SI à rapprocher ou à séparer, sans interrompre l'activité.",d:"Diagnostic d'intégration, carve-out, convergence des ERP et des données, accords de services transitoires.",u:"Durée type : 6 à 18 mois",l:"Résultat : SI intégré ou séparé, dans les délais de l'opération"},
+              {i:"lien",h:"#contact",t:"Une fusion, une acquisition, une cession ou les exigences d'un fonds",e:"Deux SI à rapprocher ou à séparer, sans interrompre l'activité.",d:"Diagnostic d'intégration, carve-out, convergence des ERP et des données, accords de services transitoires.",u:"Durée type : 6 à 18 mois",l:"Résultat : SI intégré ou séparé, dans les délais de l'opération"},
               {i:"graph",h:"#contact",t:"Vos coûts IT augmentent sans visibilité",e:"Un budget qui dérive, une valeur difficile à démontrer.",d:"Diagnostic des coûts, rationalisation des contrats et des applications, infogérance, Green IT.",u:"Durée type : 1 à 3 mois de diagnostic",l:"Résultat : économies chiffrées, coûts pilotés"}
             ]:[
               {i:"relais",h:"/dsi-de-transition",t:"Your CIO is leaving or can no longer hold the role",e:"Frozen projects, disengaged teams, dependence on suppliers.",d:"Immediate takeover, business continuity, reorganisation and succession planning.",u:"Typical duration: 3 to 9 months",l:"Outcome: stable IT function, successor in place"},
-              {i:"jalons",h:"#contact",t:"A programme or ERP is going off track",e:"Every month of delay costs money, the budget is out of control.",d:"Flash assessment, reset with the integrator, a realistic new plan and steering through go-live.",u:"Typical duration: 1 to 3-month assessment, then steering",l:"Outcome: reset plan, cost and schedule on track"},
+              {i:"jalons",h:"#contact",t:"A programme or ERP is going off track, a turnaround to lead",e:"Every month of delay costs money, the budget is out of control.",d:"Flash assessment, reset with the integrator, a realistic new plan and steering through go-live.",u:"Typical duration: 1 to 3-month assessment, then steering",l:"Outcome: reset plan, cost and schedule on track"},
               {i:"ia",h:"/ia-cybersecurite",t:"Your teams already use AI, with no framework or measured gains",e:"Spending with no return, sensitive data exposed.",d:"Usage mapping, AI governance, 2 or 3 use cases chosen by value, moved to production and adopted by teams.",u:"Typical duration: 3 to 6 months",l:"Outcome: governed usage, measured gains"},
               {i:"bouclier",h:"/ia-cybersecurite",t:"A cyberattack or NIS2 compliance",e:"Business stopped, management liability engaged.",d:"Immediate crisis management and remediation, then a NIS2, DORA, GDPR and AI Act compliance plan, with evidence.",u:"Typical duration: crisis now, compliance 6 to 18 months",l:"Outcome: business restored, evidence for insurers"},
-              {i:"lien",h:"#contact",t:"A merger, acquisition or divestment",e:"Two IT estates to merge or separate without disrupting business.",d:"Integration assessment, carve-out, ERP and data convergence, transitional service agreements.",u:"Typical duration: 6 to 18 months",l:"Outcome: IT merged or separated within the deal timeline"},
+              {i:"lien",h:"#contact",t:"A merger, acquisition, divestment or investor requirements",e:"Two IT estates to merge or separate without disrupting business.",d:"Integration assessment, carve-out, ERP and data convergence, transitional service agreements.",u:"Typical duration: 6 to 18 months",l:"Outcome: IT merged or separated within the deal timeline"},
               {i:"graph",h:"#contact",t:"Your IT costs are rising without visibility",e:"A drifting budget, value hard to demonstrate.",d:"Cost assessment, rationalisation of contracts and applications, managed services, Green IT.",u:"Typical duration: 1 to 3-month assessment",l:"Outcome: quantified savings, costs under control"}
             ]).map((c)=>(
               <a key={c.i} href={c.h} onClick={(e)=>{if(c.h==="#contact"){e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}} style={{textDecoration:"none",color:"inherit",background:"#071120",border:"1px solid rgba(111,211,189,0.15)",borderRadius:"14px",padding:"1.4rem",display:"flex",flexDirection:"column",gap:"0.6rem"}}>
@@ -423,11 +423,11 @@ export default function OctopusLineConseil() {
               {(lang==="fr"?[
                 ["DSI de métier","20 ans de direction SI en CODIR : pas un profil trouvé dans un vivier, un dirigeant qui a déjà tenu le poste."],
                 ["IA et cyber en production","Des gains d'IA mesurés et des mises en conformité menées, pas seulement des recommandations."],
-                ["Présent sur place","Basé sur la Côte d'Azur : Sophia Antipolis, Nice, Monaco, Aix-Marseille. Sur site dès la première semaine."]
+                ["Présent sur place","Basé sur la Côte d'Azur : Sophia Antipolis, Nice, Monaco, Aix-Marseille. Démarrage sous 1 à 2 semaines."]
               ]:[
                 ["A CIO by trade","20 years leading IT at executive-committee level: not a profile from a pool, an executive who has held the role."],
                 ["AI and cyber in production","Measured AI gains and completed compliance programmes, not just recommendations."],
-                ["On site","Based on the French Riviera: Sophia Antipolis, Nice, Monaco, Aix-Marseille. On site from week one."]
+                ["On site","Based on the French Riviera: Sophia Antipolis, Nice, Monaco, Aix-Marseille. Start within 1 to 2 weeks."]
               ]).map(([h,p])=>(
                 <div key={h}>
                   <div style={{fontSize:"0.9rem",fontWeight:800,color:"#6fd3bd",marginBottom:"0.35rem"}}>{h}</div>
@@ -467,7 +467,7 @@ export default function OctopusLineConseil() {
             <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></div>
-              <div style={{fontSize:"0.7rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet · Réseau d'Experts Opérationnels":"Firm · Expert Network"}</div>
+              <div style={{fontSize:"0.7rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet à taille humaine · réseau d'experts seniors":"Boutique firm · senior expert network"}</div>
             </div>
           </div>
           <h2 className="section-title">{lang==="fr"?"Une pieuvre, huit tentacules.":"One octopus, eight tentacles."}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"Un interlocuteur unique.":"A single strategic partner."}</span></h2>
@@ -986,14 +986,14 @@ export default function OctopusLineConseil() {
           <div className="principes-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>
             {(lang==="fr"?[
               ["Pragmatiques","Toujours centrés sur l'enjeu business. Pas de technologie pour la technologie."],
-              ["Démarrage rapide","Intervention sous 48h selon le contexte. Sans courbe d'apprentissage."],
+              ["Démarrage rapide","Premier rendez-vous sous 48 h, démarrage sous 1 à 2 semaines. Périmètre, objectifs et durée fixés dès la lettre de mission."],
               ["Business Partners","Techniques avec les équipes, stratégiques avec la DG et le COMEX."],
               ["Sans langue de bois","Nous disons ce que nous voyons, avec diplomatie mais en toute franchise."],
               ["Niveau CODIR/COMEX/DG","Interlocuteurs directs du CODIR, du COMEX et de la Direction générale."],
               ["Territoire","Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International"]
             ]:[
               ["Pragmatic","Always focused on business impact. No technology for technology's sake."],
-              ["Fast start","On site within 48h depending on context. No learning curve."],
+              ["Fast start","First meeting within 48h, start within 1 to 2 weeks. Scope, objectives and duration set in the engagement letter."],
               ["Business Partners","Technical with teams, strategic with the Board and COMEX."],
               ["Transparent","We say what we see, with diplomacy but full honesty."],
               ["Board Level","Direct counterparts of the executive committee and the CEO."],
@@ -1037,13 +1037,13 @@ export default function OctopusLineConseil() {
             {(lang==="fr"?[
               {i:"cadenas",t:"Confidentialité",d:"Accord de confidentialité signé dès le premier échange détaillé. Aucune référence citée sans l'accord du client."},
               {i:"balance",t:"Neutralité",d:"Indépendant des éditeurs : aucune commission sur les solutions recommandées."},
-              {i:"dsi",t:"Un associé à vos côtés",d:"Un interlocuteur unique, du premier échange à la passation."},
+              {i:"dsi",t:"Un associé dédié",d:"Un interlocuteur unique, du cadrage à la passation. Rappel sous 24 h ouvrées."},
               {i:"relais",t:"Passation préparée",d:"Dès le premier jour, pour que vos équipes restent autonomes après la mission."},
               {i:"equipe",t:"Conduite du changement",d:"Transformer, c'est d'abord remobiliser les équipes : adhésion, formation, adoption de l'IA."}
             ]:[
               {i:"cadenas",t:"Confidentiality",d:"NDA signed from the first detailed discussion. No reference cited without the client's consent."},
               {i:"balance",t:"Neutrality",d:"Independent from software vendors: no commission on recommended solutions."},
-              {i:"dsi",t:"A partner at your side",d:"A single point of contact, from first call to handover."},
+              {i:"dsi",t:"A dedicated partner",d:"A single point of contact, from scoping to handover. Call back within 24 business hours."},
               {i:"relais",t:"Planned handover",d:"From day one, so your teams stay autonomous after the assignment."},
               {i:"equipe",t:"Change management",d:"Transformation starts with re-engaging teams: buy-in, training, AI adoption."}
             ]).map((e)=>(
@@ -1107,11 +1107,11 @@ export default function OctopusLineConseil() {
             {(lang==="fr"?[
               {k:"a",n:"Auto-diagnostic",p:"Gratuit",b:["Le quiz de maturité SI en 5 minutes","Votre score sur 4 axes et vos 3 priorités","Un premier échange de 30 min offert","Sans engagement"],c:"Évaluer mon SI",h:"/diagnostic",f:false},
               {k:"b",n:"Diagnostic ou audit",p:"Sur devis",b:["Diagnostic flash en 30 jours, audit complet en 2 à 3 mois","Sur site : SI, IA, cyber, organisation","Risques et priorités, chiffrés","Feuille de route présentée à la direction"],c:"Demander un diagnostic",h:"#contact",f:true},
-              {k:"c",n:"Mission de transition",p:"Sur devis",b:["DSI, CAIO, RSSI de transition ou direction de programme","Sur place dès la première semaine","Un associé à vos côtés jusqu'à la passation","Recrutement du successeur en option"],c:"Échanger avec un expert",h:"#contact",f:false}
+              {k:"c",n:"Mission de transition",p:"Sur devis",b:["DSI, CAIO, RSSI de transition ou direction de programme","Démarrage sous 1 à 2 semaines","Un associé à vos côtés jusqu'à la passation","Recrutement du successeur en option"],c:"Échanger avec un expert",h:"#contact",f:false}
             ]:[
               {k:"a",n:"Self-assessment",p:"Free",b:["The 5-minute IT maturity quiz","Your score on 4 axes and your 3 priorities","A first 30-min call, free","No commitment"],c:"Assess my IT",h:"/diagnostic",f:false},
               {k:"b",n:"Assessment or audit",p:"On quotation",b:["Flash assessment in 30 days, full audit in 2 to 3 months","On site: IT, AI, cyber, organisation","Risks and priorities, costed","Roadmap presented to management"],c:"Request an assessment",h:"#contact",f:true},
-              {k:"c",n:"Interim assignment",p:"On quotation",b:["Interim CIO, CAIO, CISO or programme director","On site from week one","A partner at your side until handover","Successor recruitment as an option"],c:"Talk with an expert",h:"#contact",f:false}
+              {k:"c",n:"Interim assignment",p:"On quotation",b:["Interim CIO, CAIO, CISO or programme director","Start within 1 to 2 weeks","A partner at your side until handover","Successor recruitment as an option"],c:"Talk with an expert",h:"#contact",f:false}
             ]).map((o)=>(
               <div key={o.k} style={{background:o.f?"rgba(111,211,189,0.07)":"#071120",border:o.f?"1px solid #6fd3bd":"1px solid rgba(111,211,189,0.15)",borderRadius:"14px",padding:"1.6rem",display:"flex",flexDirection:"column",boxShadow:o.f?"0 10px 40px rgba(111,211,189,0.12)":"none"}}>
                 <div style={{fontSize:"0.85rem",fontWeight:800,color:"rgba(255,255,255,0.8)"}}>{o.n}</div>
@@ -1121,6 +1121,11 @@ export default function OctopusLineConseil() {
                 </ul>
                 <a href={o.h} onClick={(e)=>{if(o.h==="#contact"){e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}} style={{textAlign:"center",padding:"12px",borderRadius:"6px",fontWeight:800,fontSize:"0.88rem",textDecoration:"none",background:o.f?"#6fd3bd":"transparent",color:o.f?"#000":"#6fd3bd",border:"1px solid #6fd3bd"}}>{o.c}</a>
               </div>
+            ))}
+          </div>
+          <div className="reveal" style={{display:"flex",flexWrap:"wrap",gap:"0.6rem",alignItems:"center",justifyContent:"center",marginTop:"1.6rem",color:"rgba(255,255,255,0.7)",fontSize:"0.9rem"}}>
+            {(lang==="fr"?["1. Échange de 30 minutes","2. Proposition écrite sous 48 h","3. Lettre de mission : périmètre, objectifs, durée"]:["1. 30-minute call","2. Written proposal within 48h","3. Engagement letter: scope, objectives, duration"]).map((t,k,a)=>(
+              <span key={t} style={{display:"inline-flex",alignItems:"center",gap:"0.6rem"}}><span style={{border:"1px solid rgba(111,211,189,0.35)",borderRadius:"999px",padding:"6px 14px"}}>{t}</span>{k<a.length-1 && <span style={{color:"#6fd3bd"}}>→</span>}</span>
             ))}
           </div>
         </div>
