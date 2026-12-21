@@ -708,12 +708,12 @@ export default function OctopusLineConseil() {
               ["Protéger","Données sensibles, agents IA, accès.","Cybersécurité","Votre cadre est solide et sécurisé. La valeur, elle, reste à démontrer.","Produire","Mettre en production 2 ou 3 cas d'usage, mesurer les gains et faire adopter les outils."],
               ["Produire","Cas d'usage en production, gains mesurés, équipes qui adoptent.","Production & changement","Vous êtes parmi les entreprises les plus avancées. L'enjeu est de garder le rythme et la maîtrise.","Tenir dans la durée","Un regard extérieur régulier : gains mesurés, conformité, nouveaux usages."]
             ]:[
-              ["Ignore","“Nobody uses AI here, it's not a risk for us.”","","Your teams are very likely already using AI without your knowing, and your data may be leaving with no rules.","See","Map real usage, shadow AI included. Within a few weeks, you know where you stand."],
-              ["Hold back","Block ChatGPT, or wait for the AI Act.","","A common and understandable reflex. But AI then moves to personal phones, and the first AI Act obligations have applied since February 2025.","See","A quick assessment: usage, data, and the obligations that already apply to you."],
-              ["Drift","AI tools deployed everywhere, but nothing is steered: the value stays invisible.","","AI is deployed, but everyone goes their own way: tools and subscriptions pile up, risks nobody measures and gains nobody sees.","See","Map tools and usage, measure what they deliver and what they expose."],
-              ["The shift","AI is here, we steer it.","","You have decided to steer AI. The hardest part is turning intent into action.","See","Start from real usage to build a realistic roadmap."],
-              ["See","Map every use, shadow AI included.","AI assessment","You know your usage. Without rules, everyone still does it their own way.","Frame","An AI committee, a usage policy, your use cases classified under the AI Act."],
-              ["Frame","An AI committee that decides, rules compliant with the AI Act.","Governance, AI Act","Your rules exist. Now they must apply to data, tools and agents.","Protect","Secure sensitive data, AI agents and access."],
+              ["Ignore","“Nobody uses AI here, it's not a risk for us.”","","Your teams are very likely already using AI without your knowing, and your data may be leaving with no rules.","Assess","Map real usage, shadow AI included. Within a few weeks, you know where you stand."],
+              ["Hold back","Block ChatGPT, or wait for the AI Act.","","A common and understandable reflex. But AI then moves to personal phones, and the first AI Act obligations have applied since February 2025.","Assess","A quick assessment: usage, data, and the obligations that already apply to you."],
+              ["Drift","AI tools deployed everywhere, but nothing is steered: the value stays invisible.","","AI is deployed, but everyone goes their own way: tools and subscriptions pile up, risks nobody measures and gains nobody sees.","Assess","Map tools and usage, measure what they deliver and what they expose."],
+              ["The shift","AI is here, we steer it.","","You have decided to steer AI. The hardest part is turning intent into action.","Assess","Start from real usage to build a realistic roadmap."],
+              ["Assess","Map every use, shadow AI included.","AI assessment","You know your usage. Without rules, everyone still does it their own way.","Govern","An AI committee, a usage policy, your use cases classified under the AI Act."],
+              ["Govern","An AI committee that decides, rules compliant with the AI Act.","Governance, AI Act","Your rules exist. Now they must apply to data, tools and agents.","Protect","Secure sensitive data, AI agents and access."],
               ["Protect","Sensitive data, AI agents, access.","Cybersecurity","Your framework is solid and secure. The value still has to be proven.","Deliver","Put 2 or 3 use cases into production, measure gains and drive adoption."],
               ["Deliver","Use cases in production, measured gains, teams adopting.","Go-live & change","You are among the most advanced companies. The challenge is to keep the pace and stay in control.","Stay ahead","Regular outside perspective: measured gains, compliance, new uses."]
             ];
@@ -733,7 +733,7 @@ export default function OctopusLineConseil() {
           {r && (
             <div className="marche-res" aria-live="polite">
               <div>
-                <div style={{fontSize:"1.3rem",fontWeight:900,marginBottom:"0.6rem",color:"#fff"}}>{lang==="fr"?"Vous êtes sur la marche ":"You are on the step "}<span style={{color:`hsl(${H[marche!]},85%,68%)`}}>« {r[0]} »</span></div>
+                <div style={{fontSize:"1.3rem",fontWeight:900,marginBottom:"0.6rem",color:"#fff"}}>{lang==="fr"?"Vous êtes sur la marche ":"You are on the step "}<span style={{color:`hsl(${H[marche!]},85%,68%)`}}>{lang==="fr"?"« "+r[0]+" »":"“"+r[0]+"”"}</span></div>
                 <p style={{color:"rgba(255,255,255,0.72)",lineHeight:1.65,margin:0}}>{r[3]}</p>
                 <div style={{color:"#6fd3bd",fontWeight:800,fontSize:"0.8rem",letterSpacing:"0.1em",margin:"1rem 0 0.4rem",textTransform:"uppercase"}}>{lang==="fr"?"Votre prochaine marche : ":"Your next step: "}{r[4]}</div>
                 <p style={{color:"rgba(255,255,255,0.72)",lineHeight:1.65,margin:0}}>{r[5]}</p>
