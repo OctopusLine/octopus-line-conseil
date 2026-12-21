@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useMemo, useState } from "react";
 
@@ -114,7 +115,7 @@ export default function Diagnostic() {
   return (
     <main style={{ background: C.bg, color: "#fff", minHeight: "100vh", padding: "5vw 6%", fontFamily: "system-ui, sans-serif" }}>
       <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-        <a href="/" style={{ color: C.vert, textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</a>
+        <Link href="/" style={{ color: C.vert, textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</Link>
         <div style={{ display: "flex", alignItems: "center", gap: "14px", margin: "1.5rem 0 1rem" }}>
           <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{ borderRadius: "22%" }} />
           <div style={{ fontSize: "0.75rem", fontWeight: 700, color: C.vert, letterSpacing: "0.1em" }}>OCTOPUS LINE CONSEIL · DIAGNOSTIC</div>
@@ -160,7 +161,7 @@ export default function Diagnostic() {
             <div style={{ marginTop: "2rem", padding: "1.5rem", border: `1px solid ${C.bord}`, borderRadius: "12px", background: C.card }}>
               <div style={{ fontWeight: 800, marginBottom: "0.4rem" }}>Aller plus loin</div>
               <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1rem" }}>Ce résultat est une première photographie. Un diagnostic sur site, de 30 jours à 3 mois selon le périmètre, permet de le confirmer et de chiffrer votre feuille de route.</p>
-              <a href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#02121a", padding: "12px 22px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>Échanger 30 minutes avec un expert →</a>
+              <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#02121a", padding: "12px 22px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>Échanger 30 minutes avec un expert →</Link>
             </div>
             <button onClick={() => { setRep([]); setI(-1); }} style={{ marginTop: "1rem", background: "transparent", color: C.txt, border: "none", cursor: "pointer" }}>Refaire le diagnostic</button>
             <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", marginTop: "2rem" }}>Résultat indicatif, calculé sur vos seules réponses. Il ne constitue ni un audit ni une certification.</p>

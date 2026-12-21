@@ -31,9 +31,9 @@ const fr: Offer = {
   ],
   duration: "Durée type : 3 à 6 mois pour l'IA, 6 à 18 mois pour la conformité",
   proof: [
-    { ctx: "Pharma multi-pays · 400 M€", res: "+15 à 20 % de productivité, documentés en 6 mois" },
-    { ctx: "ETI assurance · 150 M€", res: "Conformité NIS2, ISO 27001, RGPD, DPO désigné en 3 mois" },
-    { ctx: "Groupe international d'arômes et parfums", res: "Audit cybersécurité et plan de remédiation priorisé" },
+    { ctx: "Pharma multi-pays · 250 à 500 M€", res: "+15 à 20 % de productivité, documentés en 6 mois" },
+    { ctx: "ETI de l'assurance · 100 à 250 M€", res: "Conformité NIS2, ISO 27001, RGPD, DPO désigné en 3 mois" },
+    { ctx: "Groupe industriel international", res: "Audit cybersécurité et plan de remédiation priorisé" },
   ],
 };
 
@@ -62,9 +62,9 @@ const en: Offer = {
   ],
   duration: "Typical duration: 3 to 6 months for AI, 6 to 18 months for compliance",
   proof: [
-    { ctx: "Multi-country pharma · €400M", res: "+15 to 20% productivity, documented in 6 months" },
-    { ctx: "Insurance mid-cap · €150M", res: "NIS2, ISO 27001, GDPR compliance, DPO appointed in 3 months" },
-    { ctx: "International flavours & fragrances group", res: "Cybersecurity audit and prioritised remediation plan" },
+    { ctx: "Multi-country pharma · €250–500M", res: "+15 to 20% productivity, documented in 6 months" },
+    { ctx: "Insurance mid-cap · €100–250M", res: "NIS2, ISO 27001, GDPR compliance, DPO appointed in 3 months" },
+    { ctx: "International industrial group", res: "Cybersecurity audit and prioritised remediation plan" },
   ],
 };
 

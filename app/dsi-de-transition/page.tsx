@@ -31,9 +31,9 @@ const fr: Offer = {
   ],
   duration: "Durée type : 3 à 9 mois",
   proof: [
-    { ctx: "Assurance · 789 M€ · départ soudain du DSI", res: "DSI opérationnel à J+1, équipes stabilisées en 30 jours" },
-    { ctx: "Énergie · 65 M€ · crise COVID", res: "PRA déployé sous 48 h, continuité garantie" },
-    { ctx: "Immobilier · 300 M€ · post-fusion", res: "4 ERP harmonisés, -30 % de délais de traitement" },
+    { ctx: "Assurance · 500 M€ à 1 Md€ · départ soudain du DSI", res: "DSI opérationnel à J+1, équipes stabilisées en 30 jours" },
+    { ctx: "Énergies renouvelables · 50 à 100 M€ · crise COVID", res: "PRA déployé sous 48 h, continuité garantie" },
+    { ctx: "Groupe immobilier · 250 à 500 M€ · post-fusion", res: "4 ERP harmonisés, -30 % de délais de traitement" },
   ],
 };
 
@@ -62,9 +62,9 @@ const en: Offer = {
   ],
   duration: "Typical duration: 3 to 9 months",
   proof: [
-    { ctx: "Insurance · €789M · sudden CIO departure", res: "CIO operational on day 1, teams stabilised in 30 days" },
-    { ctx: "Energy · €65M · COVID crisis", res: "DRP deployed within 48h, continuity guaranteed" },
-    { ctx: "Real estate · €300M · post-merger", res: "4 ERPs harmonised, -30% processing delays" },
+    { ctx: "Insurance · €500M–1B · sudden CIO departure", res: "CIO operational on day 1, teams stabilised in 30 days" },
+    { ctx: "Renewable energy · €50–100M · COVID crisis", res: "DRP deployed within 48h, continuity guaranteed" },
+    { ctx: "Real estate group · €250–500M · post-merger", res: "4 ERPs harmonised, -30% processing delays" },
   ],
 };
 

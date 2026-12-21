@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useState } from "react";
 import Icon from "./Icons";
@@ -28,10 +29,10 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
   return (
     <main style={{ background: C.bg, color: "#fff", minHeight: "100vh", fontFamily: "inherit" }}>
       <nav style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 5%", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-        <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#fff", fontWeight: 800 }}>
+        <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#fff", fontWeight: 800 }}>
           <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={44} height={44} style={{ borderRadius: "22%" }} />
           <span>Octopus <span style={{ color: C.vert }}>Line</span> Conseil</span>
-        </a>
+        </Link>
         <div style={{ display: "flex", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 4, overflow: "hidden" }}>
           {(["fr", "en"] as const).map((l) => (
             <button key={l} onClick={() => setLang(l)} style={{ background: lang === l ? C.vert : "transparent", color: lang === l ? "#000" : "#fff", border: "none", padding: "8px 10px", fontWeight: 800, cursor: "pointer" }}>{l.toUpperCase()}</button>
@@ -48,7 +49,7 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           {o.title}<br /><span style={{ color: C.vert }}>{o.accent}</span>
         </h1>
         <p style={{ color: C.txt, lineHeight: 1.8, maxWidth: 720, fontSize: "1.05rem" }}>{o.intro}</p>
-        <a href="/#contact" style={{ display: "inline-block", marginTop: "1.6rem", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Échangez avec un expert →", "Talk with an expert →")}</a>
+        <Link href="/#contact" style={{ display: "inline-block", marginTop: "1.6rem", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Échangez avec un expert →", "Talk with an expert →")}</Link>
       </section>
 
       <section style={sec}>
@@ -98,8 +99,8 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
       <section style={{ ...sec, textAlign: "center", paddingBottom: "5rem" }}>
         <h2 style={h2}>{L("Parlons de votre situation.", "Let's discuss your situation.")}</h2>
         <p style={{ color: C.txt, marginBottom: "1.5rem" }}>{L("Échange confidentiel · Sophia Antipolis, Nice, Monaco, Aix-Marseille", "Confidential discussion · Sophia Antipolis, Nice, Monaco, Aix-Marseille")}</p>
-        <a href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Échangez avec un expert →", "Talk with an expert →")}</a>
-        <div style={{ marginTop: "2rem" }}><a href="/" style={{ color: C.vert, textDecoration: "none" }}>{L("← Retour au site", "← Back to site")}</a></div>
+        <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Échangez avec un expert →", "Talk with an expert →")}</Link>
+        <div style={{ marginTop: "2rem" }}><Link href="/" style={{ color: C.vert, textDecoration: "none" }}>{L("← Retour au site", "← Back to site")}</Link></div>
       </section>
 
       <style>{`

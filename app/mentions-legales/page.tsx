@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function MentionsLegales() {
   return (
     <main style={{ background: "#020b18", color: "#fff", minHeight: "100vh", padding: "6vw 6%", fontFamily: "system-ui, sans-serif" }}>
       <div style={{ maxWidth: "820px", margin: "0 auto" }}>
-        <a href="/" style={{ color: "#00bfff", textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</a>
+        <Link href="/" style={{ color: "#00bfff", textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</Link>
         <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "1.5rem 0 0.5rem" }}>Mentions légales</h1>
 
         <h2 style={h2}>Éditeur du site</h2>
