@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 
-// Diagnostic de maturité SI & IA : 12 questions, 4 axes, score calculé dans le navigateur.
+// Diagnostic de maturité SI & IA : 13 questions, 4 axes, score calculé dans le navigateur.
 // Aucune donnée n'est envoyée : le résultat s'affiche immédiatement, sans e-mail.
 
 type Q = { axe: number; q: string; opts: string[]; reco: string };
 
-const AXES = ["Pilotage", "Sécurité & conformité", "IA & changement", "Projets & continuité"];
+const AXES = ["Gouvernance & organisation", "Sécurité & conformité", "IA & changement", "Projets & continuité"];
 
 const QUESTIONS: Q[] = [
   { axe: 0, q: "Avez-vous une feuille de route informatique validée par la direction ?",
@@ -19,6 +19,9 @@ const QUESTIONS: Q[] = [
   { axe: 0, q: "Savez-vous ce que l'informatique vous coûte et vous rapporte ?",
     opts: ["Non", "Le budget seulement", "En partie", "Oui, tableau de bord partagé", "Oui, suivi en comité de direction"],
     reco: "Installer un tableau de bord coûts, valeur et qualité de service lisible par la direction." },
+  { axe: 0, q: "Chacun sait-il qui décide quoi entre la DSI, les métiers et les prestataires ?",
+    opts: ["Non, c'est flou", "Ça dépend des sujets", "Oui, mais non écrit", "Oui, rôles écrits", "Oui, rôles écrits et appliqués"],
+    reco: "Clarifier l'organisation de la DSI : rôles et responsabilités (RACI), dimensionnement de l'équipe, place des prestataires." },
   { axe: 1, q: "Si vos systèmes tombent demain, savez-vous en combien de temps vous repartez ?",
     opts: ["Aucune idée", "Plan écrit, jamais testé", "Testé il y a plus d'un an", "Testé cette année", "Testé, avec un délai garanti"],
     reco: "Formaliser et tester le plan de reprise, en priorité sur les activités critiques." },
@@ -120,7 +123,7 @@ export default function Diagnostic() {
         {i === -1 && (
           <section>
             <h1 style={{ fontSize: "2.2rem", fontWeight: 900, lineHeight: 1.1, margin: "0 0 1rem" }}>Quelle est la maturité de votre SI ?</h1>
-            <p style={{ color: C.txt, lineHeight: 1.8 }}>12 questions, 5 minutes, sur 4 axes : pilotage, sécurité et conformité, IA et changement, projets et continuité. Votre résultat s&apos;affiche immédiatement, avec vos 3 priorités. Aucune donnée n&apos;est demandée ni enregistrée.</p>
+            <p style={{ color: C.txt, lineHeight: 1.8 }}>13 questions, 5 minutes, sur 4 axes : gouvernance et organisation, sécurité et conformité, IA et changement, projets et continuité. Votre résultat s&apos;affiche immédiatement, avec vos 3 priorités. Aucune donnée n&apos;est demandée ni enregistrée.</p>
             <button onClick={() => setI(0)} style={{ marginTop: "1.5rem", background: C.vert, color: "#02121a", border: "none", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", cursor: "pointer" }}>Commencer le diagnostic →</button>
           </section>
         )}
