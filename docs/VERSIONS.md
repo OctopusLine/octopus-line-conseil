@@ -16,3 +16,4 @@ Pour revenir en arrière :
 | 21/12/2026 | (ce commit) | Diagnostic flash : entretiens et ateliers IT et métiers, restitution en comité de direction |
 | 21/12/2026 | (ce commit) | Situations : fusion-acquisition, LBO ou carve-out ; retournement |
 | 21/12/2026 | (ce commit) | Cartographie du SI, remplacement immédiat, regard objectif et externe |
+| 21/12/2026 | (ce commit) | Haut de page : business partner SI, vision 360° |
