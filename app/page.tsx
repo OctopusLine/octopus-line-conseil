@@ -391,14 +391,14 @@ export default function OctopusLineConseil() {
           <h2 className="section-title">{lang==="fr"?"Vous êtes dans l'une de ces situations ?":"Does one of these sound familiar?"}</h2>
           <div className="situations-grid">
             {(lang==="fr"?[
-              {i:"relais",h:"/dsi-de-transition",t:"Votre DSI part ou ne peut plus tenir le poste",e:"Projets gelés, équipes qui décrochent, dépendance aux prestataires.",d:"Reprise en main immédiate, continuité des opérations, réorganisation et préparation de la succession.",u:"Durée type : 3 à 9 mois",l:"Résultat : DSI stabilisée, successeur en poste"},
+              {i:"relais",h:"/dsi-de-transition",t:"Votre DSI part ou ne peut plus tenir le poste",e:"Projets gelés, équipes qui décrochent, dépendance aux prestataires.",d:"Remplacement immédiat, sans interruption de l'activité : continuité des opérations, réorganisation et préparation de la succession.",u:"Durée type : 3 à 9 mois",l:"Résultat : DSI stabilisée, successeur en poste"},
               {i:"jalons",h:"#contact",t:"Un programme ou un ERP dérape, un retournement à mener",e:"Chaque mois de retard coûte, le budget n'est plus maîtrisé.",d:"Diagnostic flash, recadrage avec l'intégrateur, nouveau plan réaliste et pilotage jusqu'à la mise en service.",u:"Durée type : 1 à 3 mois de diagnostic, puis pilotage",l:"Résultat : plan recadré, coûts et délais tenus"},
               {i:"ia",h:"/ia-cybersecurite",t:"Vos équipes utilisent déjà l'IA, sans cadre ni gains mesurés",e:"Des dépenses sans retour, des données sensibles exposées.",d:"Recensement des usages, gouvernance IA, choix de 2 ou 3 cas d'usage par la valeur, passage en production et adoption par les équipes.",u:"Durée type : 3 à 6 mois",l:"Résultat : usages encadrés, gains mesurés"},
               {i:"bouclier",h:"/ia-cybersecurite",t:"Une cyberattaque ou une mise en conformité NIS2",e:"Arrêt de l'activité, responsabilité de la direction engagée.",d:"Gestion de crise et remédiation immédiates, puis plan de conformité NIS2, DORA, RGPD et AI Act, avec preuves.",u:"Durée type : crise immédiate, conformité 6 à 18 mois",l:"Résultat : activité rétablie, preuves pour l'assureur"},
               {i:"lien",h:"#contact",t:"Fusion-acquisition, LBO ou carve-out",e:"Séparer ou intégrer le SI sans casser l'activité, dans le calendrier de l'opération et du fonds.",d:"Diagnostic d'intégration, carve-out, convergence des ERP et des données, accords de services transitoires.",u:"Durée type : 6 à 18 mois",l:"Résultat : SI intégré ou séparé, dans les délais de l'opération"},
               {i:"graph",h:"#contact",t:"Vos coûts IT augmentent sans visibilité",e:"Un budget qui dérive, une valeur difficile à démontrer.",d:"Diagnostic des coûts, rationalisation des contrats et des applications, infogérance, Green IT.",u:"Durée type : 1 à 3 mois de diagnostic",l:"Résultat : économies chiffrées, coûts pilotés"}
             ]:[
-              {i:"relais",h:"/dsi-de-transition",t:"Your CIO is leaving or can no longer hold the role",e:"Frozen projects, disengaged teams, dependence on suppliers.",d:"Immediate takeover, business continuity, reorganisation and succession planning.",u:"Typical duration: 3 to 9 months",l:"Outcome: stable IT function, successor in place"},
+              {i:"relais",h:"/dsi-de-transition",t:"Your CIO is leaving or can no longer hold the role",e:"Frozen projects, disengaged teams, dependence on suppliers.",d:"Immediate replacement, with no interruption to the business: continuity of operations, reorganisation and succession planning.",u:"Typical duration: 3 to 9 months",l:"Outcome: stable IT function, successor in place"},
               {i:"jalons",h:"#contact",t:"A programme or ERP is going off track, a turnaround to lead",e:"Every month of delay costs money, the budget is out of control.",d:"Flash assessment, reset with the integrator, a realistic new plan and steering through go-live.",u:"Typical duration: 1 to 3-month assessment, then steering",l:"Outcome: reset plan, cost and schedule on track"},
               {i:"ia",h:"/ia-cybersecurite",t:"Your teams already use AI, with no framework or measured gains",e:"Spending with no return, sensitive data exposed.",d:"Usage mapping, AI governance, 2 or 3 use cases chosen by value, moved to production and adopted by teams.",u:"Typical duration: 3 to 6 months",l:"Outcome: governed usage, measured gains"},
               {i:"bouclier",h:"/ia-cybersecurite",t:"A cyberattack or NIS2 compliance",e:"Business stopped, management liability engaged.",d:"Immediate crisis management and remediation, then a NIS2, DORA, GDPR and AI Act compliance plan, with evidence.",u:"Typical duration: crisis now, compliance 6 to 18 months",l:"Outcome: business restored, evidence for insurers"},
@@ -477,7 +477,7 @@ export default function OctopusLineConseil() {
         <div style={{maxWidth:"1280px",margin:"0 auto",width:"100%",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"24px"}} className="expertises-grid reveal">
           {(lang==="fr"?[
             {n:"01",t:"DSI de Transition",c:"#6fd3bd",i:"relais",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
-            {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"carte",d:"Diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
+            {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"carte",d:"Cartographie du SI, diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
             {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"ia",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, passage du POC à l'industrialisation."},
             {n:"04",t:"Cybersécurité & RSSI de transition",c:"#ff4d4d",i:"bouclier",d:"Conformité et diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
             {n:"05",t:"Architecture & CTO de transition",c:"#289cff",i:"cloud",d:"Architecture et urbanisation du SI, cloud hybride et Kubernetes, orchestration des API et des agents IA, pilotage de l'infogérance et réversibilité des contrats."},
@@ -486,7 +486,7 @@ export default function OctopusLineConseil() {
             {n:"08",t:"Green IT & Optimisation des coûts",c:"#35ff9c",i:"feuille",d:"Virtualisation, rationalisation du parc et des applications, réemploi du matériel, démarche RSE."}
           ]:[
             {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"relais",d:"Interim leadership, restructuring, IT governance, performance management and business alignment."},
-            {n:"02",t:"IT Master Plan & Transformation",c:"#b86cff",i:"carte",d:"Assessment, IT master plan, roadmap, ERP strategy and IT modernisation."},
+            {n:"02",t:"IT Master Plan & Transformation",c:"#b86cff",i:"carte",d:"IT landscape mapping, assessment, IT master plan, roadmap, ERP strategy and IT modernisation."},
             {n:"03",t:"AI & Interim CAIO",c:"#00ffd5",i:"ia",d:"AI strategy, generative and agentic AI, AI governance and AI Act, from POC to production."},
             {n:"04",t:"Cybersecurity & Interim CISO",c:"#ff4d4d",i:"bouclier",d:"Compliance and cyber assessment, NIS2, DORA, GDPR, ISO 27001, BCP/DRP and evidence for insurers and auditors."},
             {n:"05",t:"Architecture & Interim CTO",c:"#289cff",i:"cloud",d:"Enterprise architecture, hybrid cloud and Kubernetes, orchestration of APIs and AI agents, managed-services governance and contract reversibility."},
@@ -1035,13 +1035,13 @@ export default function OctopusLineConseil() {
           <div className="engagements-grid">
             {(lang==="fr"?[
               {i:"cadenas",t:"Confidentialité",d:"Accord de confidentialité signé dès le premier échange détaillé. Aucune référence citée sans l'accord du client."},
-              {i:"balance",t:"Neutralité",d:"Indépendant des éditeurs : aucune commission sur les solutions recommandées."},
+              {i:"balance",t:"Regard objectif et externe",d:"Indépendants des éditeurs : aucune commission sur les solutions recommandées."},
               {i:"dsi",t:"Un associé dédié",d:"Un interlocuteur unique, du cadrage à la passation. Rappel sous 24 h ouvrées."},
               {i:"relais",t:"Passation préparée",d:"Dès le premier jour, pour que vos équipes restent autonomes après la mission."},
               {i:"equipe",t:"Conduite du changement",d:"Transformer, c'est d'abord remobiliser les équipes : adhésion, formation, adoption de l'IA."}
             ]:[
               {i:"cadenas",t:"Confidentiality",d:"NDA signed from the first detailed discussion. No reference cited without the client's consent."},
-              {i:"balance",t:"Neutrality",d:"Independent from software vendors: no commission on recommended solutions."},
+              {i:"balance",t:"Objective outside view",d:"Independent from software vendors: no commission on recommended solutions."},
               {i:"dsi",t:"A dedicated partner",d:"A single point of contact, from scoping to handover. Call back within 24 business hours."},
               {i:"relais",t:"Planned handover",d:"From day one, so your teams stay autonomous after the assignment."},
               {i:"equipe",t:"Change management",d:"Transformation starts with re-engaging teams: buy-in, training, AI adoption."}
@@ -1105,11 +1105,11 @@ export default function OctopusLineConseil() {
           <div className="offres-grid">
             {(lang==="fr"?[
               {k:"a",n:"Auto-diagnostic",p:"Gratuit",b:["Le quiz de maturité SI en 5 minutes","Votre score sur 4 axes et vos 3 priorités","Un premier échange de 30 min offert","Sans engagement"],c:"Évaluer mon SI en 5 minutes",h:"/diagnostic",f:false},
-              {k:"b",n:"Diagnostic ou audit",p:"Sur devis",b:["Diagnostic flash en 30 jours, audit complet en 2 à 3 mois","Entretiens et ateliers avec l'IT et chaque direction métier","Sur site : SI, IA, cyber, organisation","Risques et priorités chiffrés, feuille de route restituée en comité de direction"],c:"Parler de votre situation",h:"#contact",f:true},
+              {k:"b",n:"Diagnostic ou audit",p:"Sur devis",b:["Diagnostic flash en 30 jours, audit complet en 2 à 3 mois","Entretiens et ateliers avec l'IT et chaque direction métier","Cartographie du SI : applications, flux, dépendances et contrats","Sur site : SI, IA, cyber, organisation","Risques et priorités chiffrés, feuille de route restituée en comité de direction"],c:"Parler de votre situation",h:"#contact",f:true},
               {k:"c",n:"Mission de transition",p:"Sur devis",b:["DSI, CAIO, RSSI de transition ou direction de programme","Démarrage sous 1 à 2 semaines","Un associé à vos côtés jusqu'à la passation","Recrutement du successeur en option"],c:"Parler de votre situation",h:"#contact",f:false}
             ]:[
               {k:"a",n:"Self-assessment",p:"Free",b:["The 5-minute IT maturity quiz","Your score on 4 axes and your 3 priorities","A first 30-min call, free","No commitment"],c:"Assess my IT in 5 minutes",h:"/diagnostic",f:false},
-              {k:"b",n:"Assessment or audit",p:"On quotation",b:["Flash assessment in 30 days, full audit in 2 to 3 months","Interviews and workshops with IT and every business unit","On site: IT, AI, cyber, organisation","Costed risks and priorities, roadmap presented to the executive committee"],c:"Discuss your situation",h:"#contact",f:true},
+              {k:"b",n:"Assessment or audit",p:"On quotation",b:["Flash assessment in 30 days, full audit in 2 to 3 months","Interviews and workshops with IT and every business unit","IT landscape mapping: applications, flows, dependencies and contracts","On site: IT, AI, cyber, organisation","Costed risks and priorities, roadmap presented to the executive committee"],c:"Discuss your situation",h:"#contact",f:true},
               {k:"c",n:"Interim assignment",p:"On quotation",b:["Interim CIO, CAIO, CISO or programme director","Start within 1 to 2 weeks","A partner at your side until handover","Successor recruitment as an option"],c:"Discuss your situation",h:"#contact",f:false}
             ]).map((o)=>(
               <div key={o.k} style={{background:o.f?"rgba(111,211,189,0.07)":"#071120",border:o.f?"1px solid #6fd3bd":"1px solid rgba(111,211,189,0.15)",borderRadius:"14px",padding:"1.6rem",display:"flex",flexDirection:"column",boxShadow:o.f?"0 10px 40px rgba(111,211,189,0.12)":"none"}}>
