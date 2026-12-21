@@ -12,3 +12,4 @@ Pour revenir en arrière :
 | 21/12/2026 | 642ae7c | Références anonymisées, délais cohérents, cabinet à taille humaine, lettre de mission |
 | 21/12/2026 | cefc3cf | Réseau (libellé du CV) |
 | 21/12/2026 | 9f6d672 | Boutons unifiés (contact / quiz) |
+| 21/12/2026 | (ce commit) | Accueil moins technique, « Management de transition », « dès le premier jour de mission », espace dans Octopus Line Conseil |
