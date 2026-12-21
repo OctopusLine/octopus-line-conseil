@@ -998,17 +998,17 @@ export default function OctopusLineConseil() {
       {/* COMMENCER */}
       <section id="commencer" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
-          <div className="section-label">{lang==="fr"?"PAR OÙ COMMENCER":"WHERE TO START"}</div>
-          <h2 className="section-title">{lang==="fr"?"Trois façons de commencer.":"Three ways to get started."}</h2>
+          <div className="section-label">{lang==="fr"?"PREMIER PAS":"FIRST STEP"}</div>
+          <h2 className="section-title">{lang==="fr"?"Par où commencer ?":"Where to start?"}</h2>
           <div className="offres-grid">
             {(lang==="fr"?[
               {k:"a",n:"Auto-diagnostic",p:"Gratuit",b:["Le quiz de maturité SI en 5 minutes","Votre score sur 4 axes et vos 3 priorités","Un premier échange de 30 min offert","Sans engagement"],c:"Évaluer mon SI",h:"/diagnostic",f:false},
               {k:"b",n:"Diagnostic ou audit",p:"Sur devis",b:["Diagnostic flash en 30 jours, audit complet en 2 à 3 mois","Sur site : SI, IA, cyber, organisation","Risques et priorités, chiffrés","Feuille de route présentée à la direction"],c:"Demander un diagnostic",h:"#contact",f:true},
-              {k:"c",n:"Mission de transition",p:"Sur devis",b:["DSI, CAIO, RSSI de transition ou direction de programme","Sur place dès la première semaine","Un associé à vos côtés jusqu'à la passation"],c:"Échanger avec un expert",h:"#contact",f:false}
+              {k:"c",n:"Mission de transition",p:"Sur devis",b:["DSI, CAIO, RSSI de transition ou direction de programme","Sur place dès la première semaine","Un associé à vos côtés jusqu'à la passation","Recrutement du successeur en option"],c:"Échanger avec un expert",h:"#contact",f:false}
             ]:[
               {k:"a",n:"Self-assessment",p:"Free",b:["The 5-minute IT maturity quiz","Your score on 4 axes and your 3 priorities","A first 30-min call, free","No commitment"],c:"Assess my IT",h:"/diagnostic",f:false},
               {k:"b",n:"Assessment or audit",p:"On quotation",b:["Flash assessment in 30 days, full audit in 2 to 3 months","On site: IT, AI, cyber, organisation","Risks and priorities, costed","Roadmap presented to management"],c:"Request an assessment",h:"#contact",f:true},
-              {k:"c",n:"Interim assignment",p:"On quotation",b:["Interim CIO, CAIO, CISO or programme director","On site from week one","A partner at your side until handover"],c:"Talk with an expert",h:"#contact",f:false}
+              {k:"c",n:"Interim assignment",p:"On quotation",b:["Interim CIO, CAIO, CISO or programme director","On site from week one","A partner at your side until handover","Successor recruitment as an option"],c:"Talk with an expert",h:"#contact",f:false}
             ]).map((o)=>(
               <div key={o.k} style={{background:o.f?"rgba(111,211,189,0.07)":"#071120",border:o.f?"1px solid #6fd3bd":"1px solid rgba(111,211,189,0.15)",borderRadius:"14px",padding:"1.6rem",display:"flex",flexDirection:"column",boxShadow:o.f?"0 10px 40px rgba(111,211,189,0.12)":"none"}}>
                 <div style={{fontSize:"0.85rem",fontWeight:800,color:"rgba(255,255,255,0.8)"}}>{o.n}</div>
