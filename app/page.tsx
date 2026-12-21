@@ -156,6 +156,7 @@ export default function OctopusLineConseil() {
         .offres-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
         .situations-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
         .specialiste-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
+        .bascule-grid { display:grid; grid-template-columns:1fr 180px 1fr; gap:1.2rem; align-items:center; }
         .engagements-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
 
         footer { padding:2vw 4vw; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:flex-start; align-items:center; color:rgba(255,255,255,0.4); font-size:0.8rem; gap:2rem; flex-wrap:wrap; }
@@ -196,6 +197,8 @@ export default function OctopusLineConseil() {
           .modes-grid { grid-template-columns:1fr; }
           .engagements-grid { grid-template-columns:1fr; }
           .situations-grid, .specialiste-grid, .offres-grid { grid-template-columns:1fr; }
+          .bascule-grid { grid-template-columns:1fr; }
+          .bascule-arrow { transform:rotate(90deg); display:inline-block; }
           .methode-grid { grid-template-columns:1fr !important; gap:2rem !important; }
           .strategie-grid { grid-template-columns:1fr !important; }
           .diagnostic-grid { grid-template-columns:1fr !important; }
@@ -927,6 +930,31 @@ export default function OctopusLineConseil() {
               </div>
             ))}
           </div>
+        </div>
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"3.5rem auto 0"}}>
+          <div className="section-label" style={{marginBottom:"0.8rem"}}>{lang==="fr"?"CONDUITE DU CHANGEMENT":"CHANGE MANAGEMENT"}</div>
+          <h3 style={{fontSize:"clamp(1.6rem,3.5vw,2.4rem)",fontWeight:900,letterSpacing:"-0.03em",margin:"0 0 0.6rem",color:"#fff"}}>{lang==="fr"?"Avant la technique, ":"Before technology, "}<span style={{color:"#6fd3bd"}}>{lang==="fr"?"la bascule.":"the shift."}</span></h3>
+          <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,maxWidth:"820px",margin:"0 0 1.6rem"}}>{lang==="fr"?"Dans une DSI sous tension, le premier chantier n'est pas un outil : c'est faire passer les équipes de l'excuse à la responsabilité.":"In an IT function under pressure, the first workstream is not a tool: it is moving teams from excuses to ownership."}</p>
+          <div className="bascule-grid">
+            <div style={{background:"rgba(255,107,107,0.06)",border:"1px solid rgba(255,107,107,0.28)",borderRadius:"14px",padding:"1.3rem 1.4rem"}}>
+              <div style={{fontSize:"0.72rem",fontWeight:800,letterSpacing:"0.12em",color:"#ff8a8a",marginBottom:"0.8rem"}}>{lang==="fr"?"CE QUE NOUS TROUVONS EN ARRIVANT":"WHAT WE FIND ON ARRIVAL"}</div>
+              {(lang==="fr"?[["Ignorer","Personne ne voit venir le problème."],["Nier","« Ce n'est pas si grave. »"],["Accuser","L'intégrateur, les métiers, l'ancien DSI."],["Se justifier","Les raisons plutôt que les solutions."]]:[["Ignoring","Nobody sees the problem coming."],["Denying","“It's not that bad.”"],["Blaming","The integrator, the business, the former CIO."],["Justifying","Reasons rather than solutions."]]).map(([a,b])=>(
+                <div key={a} style={{display:"flex",gap:"12px",padding:"0.5rem 0",borderTop:"1px solid rgba(255,255,255,0.06)"}}><strong style={{color:"#ffb3b3",minWidth:"110px"}}>{a}</strong><span style={{color:"rgba(255,255,255,0.6)",fontSize:"0.88rem"}}>{b}</span></div>
+              ))}
+            </div>
+            <div style={{textAlign:"center",padding:"0.5rem"}}>
+              <div className="bascule-arrow" style={{fontSize:"2.4rem",color:"#ffb86b",lineHeight:1}}>→</div>
+              <div style={{fontWeight:900,color:"#ffb86b",fontSize:"1.1rem",marginTop:"0.3rem"}}>{lang==="fr"?"La bascule":"The shift"}</div>
+              <div style={{color:"rgba(255,255,255,0.6)",fontSize:"0.82rem",marginTop:"0.3rem"}}>{lang==="fr"?"Chacun prend sa part de ce qui arrive.":"Everyone owns their share of what happens."}</div>
+            </div>
+            <div style={{background:"rgba(111,211,189,0.08)",border:"1px solid rgba(111,211,189,0.4)",borderRadius:"14px",padding:"1.3rem 1.4rem"}}>
+              <div style={{fontSize:"0.72rem",fontWeight:800,letterSpacing:"0.12em",color:"#6fd3bd",marginBottom:"0.8rem"}}>{lang==="fr"?"CE QUE NOUS INSTALLONS":"WHAT WE BUILD"}</div>
+              {(lang==="fr"?[["Assumer","Nommer le problème et s'engager."],["Corriger","Stabiliser vite, avec des gains visibles."],["Apprendre","Comprendre et améliorer durablement."],["Proposer","Des équipes qui portent leurs propres solutions."]]:[["Owning","Naming the problem and committing."],["Fixing","Stabilising fast, with visible gains."],["Learning","Understanding and improving for good."],["Proposing","Teams that drive their own solutions."]]).map(([a,b])=>(
+                <div key={a} style={{display:"flex",gap:"12px",padding:"0.5rem 0",borderTop:"1px solid rgba(255,255,255,0.06)"}}><strong style={{color:"#9ff0dc",minWidth:"110px"}}>{a}</strong><span style={{color:"rgba(255,255,255,0.6)",fontSize:"0.88rem"}}>{b}</span></div>
+              ))}
+            </div>
+          </div>
+          <div style={{color:"rgba(255,255,255,0.3)",fontSize:"0.72rem",marginTop:"0.8rem"}}>{lang==="fr"?"Inspiré du « Responsibility Process » de Christopher Avery.":"Inspired by Christopher Avery's Responsibility Process."}</div>
         </div>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"3.5rem auto 0"}}>
           <div className="section-label" style={{marginBottom:"1.2rem"}}>{lang==="fr"?"NOS ENGAGEMENTS":"OUR COMMITMENTS"}</div>
