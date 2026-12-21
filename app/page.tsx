@@ -298,7 +298,7 @@ export default function OctopusLineConseil() {
             </span>
             <span className="eyebrow-sep" style={{opacity:0.6}}>·</span>
             <span style={{whiteSpace:"nowrap"}}>
-              {lang==="fr"?"DSI · CTO · CAIO · RSSI / CISO":"CIO · CTO · CAIO · CISO"}
+              {lang==="fr"?"DSI · CAIO · RSSI / CISO · CTO":"CIO · CAIO · CISO · CTO"}
             </span>
           </div>
           <h1>{lang==="fr"?"DSI de transition, expert IA et cybersécurité.":"Interim CIO, AI and cybersecurity expert."}<br/><em>{lang==="fr"?"Sur place, opérationnel dès le premier jour.":"On site, operational from day one."}</em></h1>
@@ -326,17 +326,17 @@ export default function OctopusLineConseil() {
               <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Transformation SI & gouvernance · Alignement métier & performance":"IT Transformation & Governance · Business & Performance Alignment"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Alignement stratégie IT, gouvernance DSI, pilotage de la performance et gestion du portefeuille IT.":"IT strategy alignment, IT governance, performance management and IT portfolio."}</div>
             </div>
-            <div className="role-box" style={{border:"1px solid rgba(255,80,80,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
-              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="rssi" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#ff6060"}}>{lang==="fr"?"RSSI / CISO":"CISO"}</div></div></div>
-              <div style={{height:"2px",background:"rgba(255,80,80,0.5)",marginBottom:"12px"}}></div>
-              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Cybersécurité, résilience & gestion des risques":"Cybersecurity, Resilience & Risk Management"}</div>
-              <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie cybersécurité, NIS2, ISO 27001, gestion des risques et réponse aux incidents.":"Cybersecurity strategy, NIS2, ISO 27001, risk management and incident response."}</div>
-            </div>
             <div className="role-box" style={{border:"1px solid rgba(190,100,255,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
               <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="ia" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#c084fc"}}>CAIO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#a78bfa",textTransform:"uppercase"}}>{lang==="fr"?"INTELLIGENCE ARTIFICIELLE":"ARTIFICIAL INTELLIGENCE"}</div></div></div>
               <div style={{height:"2px",background:"rgba(190,100,255,0.5)",marginBottom:"12px"}}></div>
               <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"IA générative & agentique · Gouvernance IA & AI Act · Data intégrée":"Generative & agentic AI · AI governance & AI Act · Data built in"}</div>
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie IA et socle data, comité IA, maîtrise du shadow AI, passage du POC à l'industrialisation. +15 à 20 % de productivité documentés.":"AI strategy and data foundations, AI committee, shadow AI control, from POC to production. +15 to 20% documented productivity."}</div>
+            </div>
+            <div className="role-box" style={{border:"1px solid rgba(255,80,80,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
+              <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="rssi" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#ff6060"}}>{lang==="fr"?"RSSI / CISO":"CISO"}</div></div></div>
+              <div style={{height:"2px",background:"rgba(255,80,80,0.5)",marginBottom:"12px"}}></div>
+              <div style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.45)",lineHeight:1.5,marginBottom:"6px"}}>{lang==="fr"?"Cybersécurité, résilience & gestion des risques":"Cybersecurity, Resilience & Risk Management"}</div>
+              <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",lineHeight:1.55}}>{lang==="fr"?"Stratégie cybersécurité, NIS2, ISO 27001, gestion des risques et réponse aux incidents.":"Cybersecurity strategy, NIS2, ISO 27001, risk management and incident response."}</div>
             </div>
             <div className="role-box" style={{border:"1px solid rgba(0,240,192,0.3)",background:"linear-gradient(180deg,#071120,#06101d)"}}>
               <div style={{display:"flex",alignItems:"center",gap:"12px",marginBottom:"12px"}}><Icon name="cloud" size={26}/><div><div style={{fontSize:"1.4rem",fontWeight:900,color:"#00f0c0"}}>CTO</div><div style={{fontSize:"0.65rem",fontWeight:700,color:"#00f0c0",textTransform:"uppercase"}}>{lang==="fr"?"ARCHITECTURE & CLOUD":"ARCHITECTURE & CLOUD"}</div></div></div>
@@ -1047,7 +1047,7 @@ export default function OctopusLineConseil() {
           <strong>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
         <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a></div>
-        <div style={{color:"rgba(255,255,255,0.3)"}}>{lang==="fr"?"DSI · CTO · CAIO · RSSI / CISO · ":"CIO · CTO · CAIO · CISO · "}{lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
+        <div style={{color:"rgba(255,255,255,0.3)"}}>{lang==="fr"?"DSI · CAIO · RSSI / CISO · CTO · ":"CIO · CAIO · CISO · CTO · "}{lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
       </footer>
     </>
   );
