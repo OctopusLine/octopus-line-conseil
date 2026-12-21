@@ -157,7 +157,18 @@ export default function OctopusLineConseil() {
         .situations-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
         .specialiste-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
         .bascule-grid { display:grid; grid-template-columns:1fr 180px 1fr; gap:1.2rem; align-items:center; }
+        .marches { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px; align-items:start; }
+        .marche { border-radius:10px; padding:10px; margin-top:calc((9 - var(--i)) * 24px); min-height:150px; }
+        .marche-low { background:rgba(255,107,107,0.08); border:1px solid rgba(255,107,107,0.35); }
+        .marche-high { background:rgba(111,211,189,0.09); border:1px solid rgba(111,211,189,0.45); }
+        .marche-pivot { background:#ffb86b; color:#1a1000; }
+        .marche-t { font-weight:900; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.03em; }
+        .marche-low .marche-t { color:#ff9b9b; } .marche-high .marche-t { color:#8ef0d6; }
+        .marche-d { font-size:0.72rem; line-height:1.4; margin-top:4px; color:rgba(255,255,255,0.7); }
+        .marche-pivot .marche-d { color:#3a2600; font-weight:700; }
+        .marche-o { font-size:0.68rem; color:#6fd3bd; font-weight:700; margin-top:6px; }
         .engagements-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
+        @media(max-width:1100px) and (min-width:769px){ .marches { grid-template-columns:repeat(5,minmax(0,1fr)); } .marche { margin-top:0; } }
 
         footer { padding:2vw 4vw; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:flex-start; align-items:center; color:rgba(255,255,255,0.4); font-size:0.8rem; gap:2rem; flex-wrap:wrap; }
 
@@ -198,6 +209,9 @@ export default function OctopusLineConseil() {
           .engagements-grid { grid-template-columns:1fr; }
           .situations-grid, .specialiste-grid, .offres-grid { grid-template-columns:1fr; }
           .bascule-grid { grid-template-columns:1fr; }
+          .marches { grid-template-columns:1fr; min-height:0; }
+          .marche { margin-top:0; min-height:0; }
+          .marches { display:flex; flex-direction:column; gap:8px; }
           .bascule-arrow { transform:rotate(90deg); display:inline-block; }
           .methode-grid { grid-template-columns:1fr !important; gap:2rem !important; }
           .strategie-grid { grid-template-columns:1fr !important; }
@@ -672,6 +686,47 @@ export default function OctopusLineConseil() {
               <p style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.55)",lineHeight:1.7}}>{c.d}</p>
             </div>
           ))}
+        </div>
+
+        {/* Marches IA */}
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
+          <h3 style={{fontSize:"clamp(1.5rem,3.2vw,2.2rem)",fontWeight:900,letterSpacing:"-0.03em",margin:"0 0 0.5rem",color:"#fff"}}>{lang==="fr"?"Face à l'IA, ":"Facing AI, "}<span style={{color:"#00ffd5"}}>{lang==="fr"?"à quelle marche êtes-vous ?":"which step are you on?"}</span></h3>
+          <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,margin:"0 0 1.6rem",maxWidth:"820px"}}>{lang==="fr"?"Tant que l'entreprise ne bascule pas, l'IA avance sans elle. Après la bascule, la direction la pilote.":"Until the company makes the shift, AI moves on without it. After the shift, management steers it."}</p>
+          <div className="marches">
+            {(lang==="fr"?[
+              ["low","Ignorer","« Personne n'utilise l'IA ici. » Elle est pourtant partout.",""],
+              ["low","Nier","« Ce n'est pas un vrai risque chez nous. »",""],
+              ["low","Interdire","Bloquer ChatGPT, reprocher aux équipes de l'utiliser.",""],
+              ["low","Attendre","« On verra quand l'AI Act s'appliquera. »",""],
+              ["pivot","La bascule","L'IA est là, on la pilote.",""],
+              ["high","Voir","Recenser tous les usages, shadow AI compris.","Diagnostic IA"],
+              ["high","Décider","Un comité IA qui tranche, des règles claires.","Gouvernance, AI Act"],
+              ["high","Protéger","Données sensibles, agents, accès.","Cybersécurité"],
+              ["high","Produire","2 ou 3 cas d'usage en production, gains mesurés.","Mise en production"],
+              ["high","S'adapter","Des équipes qui adoptent chaque nouvelle IA.","Conduite du changement"]
+            ]:[
+              ["low","Ignore","“Nobody uses AI here.” Yet it is everywhere.",""],
+              ["low","Deny","“It's not a real risk for us.”",""],
+              ["low","Forbid","Block ChatGPT, blame teams for using it.",""],
+              ["low","Wait","“We'll see when the AI Act applies.”",""],
+              ["pivot","The shift","AI is here, we steer it.",""],
+              ["high","See","Map every use, shadow AI included.","AI assessment"],
+              ["high","Decide","An AI committee that decides, clear rules.","Governance, AI Act"],
+              ["high","Protect","Sensitive data, agents, access.","Cybersecurity"],
+              ["high","Deliver","2 or 3 use cases in production, measured gains.","Go-live"],
+              ["high","Adapt","Teams that adopt each new AI.","Change management"]
+            ]).map(([k,t,d,o],i)=>(
+              <div key={t} className={"marche marche-"+k} style={{["--i" as string]:i} as React.CSSProperties}>
+                <div className="marche-t">{t}</div>
+                <div className="marche-d">{d}</div>
+                {o && <div className="marche-o">{o}</div>}
+              </div>
+            ))}
+          </div>
+          <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:"0.5rem",marginTop:"1rem"}}>
+            <div style={{color:"#00ffd5",fontStyle:"italic",fontSize:"0.95rem"}}>{lang==="fr"?"Aujourd'hui, sur quelle marche êtes-vous ?":"Today, which step are you on?"}</div>
+            <div style={{color:"rgba(255,255,255,0.3)",fontSize:"0.72rem"}}>{lang==="fr"?"Inspiré du « Responsibility Process » de Christopher Avery.":"Inspired by Christopher Avery's Responsibility Process."}</div>
+          </div>
         </div>
 
         {/* Diagnostic IA + Stratégie IA */}
