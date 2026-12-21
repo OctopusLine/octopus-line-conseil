@@ -14,3 +14,4 @@ Pour revenir en arrière :
 | 21/12/2026 | 9f6d672 | Boutons unifiés (contact / quiz) |
 | 21/12/2026 | (ce commit) | Accueil moins technique, « Management de transition », « dès le premier jour de mission », espace dans Octopus Line Conseil |
 | 21/12/2026 | (ce commit) | Diagnostic flash : entretiens et ateliers IT et métiers, restitution en comité de direction |
+| 21/12/2026 | (ce commit) | Situations : fusion-acquisition, LBO ou carve-out ; retournement |
