@@ -1,0 +1,14 @@
+# Versions en production — octopus-line-conseil.com
+
+Chaque mise en production correspond à un commit de la branche `main`.
+Pour revenir en arrière :
+- **Le plus rapide (1 minute)** : Vercel → projet octopus-line-conseil → Deployments → choisir une version « Production » précédente → « Instant Rollback ».
+- **Par le code** : remettre `main` sur le commit voulu (demander à Claude, avec le numéro ci-dessous).
+
+| Date | Commit | Contenu |
+|---|---|---|
+| 21/12/2026 | aae06c2 | Bloc « Avant la technique, la bascule » |
+| 21/12/2026 | d9aa531 | Escalier IA 8 marches cliquable, quiz « Gouvernance & organisation » |
+| 21/12/2026 | 642ae7c | Références anonymisées, délais cohérents, cabinet à taille humaine, lettre de mission |
+| 21/12/2026 | cefc3cf | Réseau (libellé du CV) |
+| 21/12/2026 | 9f6d672 | Boutons unifiés (contact / quiz) |
