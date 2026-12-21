@@ -49,7 +49,7 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           {o.title}<br /><span style={{ color: C.vert }}>{o.accent}</span>
         </h1>
         <p style={{ color: C.txt, lineHeight: 1.8, maxWidth: 720, fontSize: "1.05rem" }}>{o.intro}</p>
-        <Link href="/#contact" style={{ display: "inline-block", marginTop: "1.6rem", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Échangez avec un expert →", "Talk with an expert →")}</Link>
+        <Link href="/#contact" style={{ display: "inline-block", marginTop: "1.6rem", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Parler de votre situation (30 min) →", "Discuss your situation (30 min) →")}</Link>
       </section>
 
       <section style={sec}>
@@ -99,7 +99,7 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
       <section style={{ ...sec, textAlign: "center", paddingBottom: "5rem" }}>
         <h2 style={h2}>{L("Parlons de votre situation.", "Let's discuss your situation.")}</h2>
         <p style={{ color: C.txt, marginBottom: "1.5rem" }}>{L("Échange confidentiel · Sophia Antipolis, Nice, Monaco, Aix-Marseille", "Confidential discussion · Sophia Antipolis, Nice, Monaco, Aix-Marseille")}</p>
-        <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Échangez avec un expert →", "Talk with an expert →")}</Link>
+        <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Parler de votre situation (30 min) →", "Discuss your situation (30 min) →")}</Link>
         <div style={{ marginTop: "2rem" }}><Link href="/" style={{ color: C.vert, textDecoration: "none" }}>{L("← Retour au site", "← Back to site")}</Link></div>
       </section>
 
