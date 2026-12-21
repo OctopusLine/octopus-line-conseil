@@ -335,7 +335,7 @@ export default function OctopusLineConseil() {
           <div style={{display:"flex",alignItems:"center",gap:"14px",marginBottom:"24px",paddingBottom:"18px",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
             <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
             <div>
-              <div style={{fontSize:"1rem",fontWeight:900,color:"#fff"}}>Octopus<span style={{color:"#6fd3bd"}}>Line</span> <strong>Conseil</strong></div>
+              <div style={{fontSize:"1rem",fontWeight:900,color:"#fff"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong>Conseil</strong></div>
               <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.1em"}}>{lang==="fr"?"Cabinet à taille humaine · réseau d'experts seniors":"Boutique firm · senior expert network"}</div>
             </div>
           </div>
