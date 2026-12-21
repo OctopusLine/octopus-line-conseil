@@ -9,6 +9,7 @@ export default function OctopusLineConseil() {
   const [lang, setLang] = useState<"fr" | "en">("fr");
   const [menuOpen, setMenuOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
+  const [marche, setMarche] = useState<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600);
@@ -158,7 +159,7 @@ export default function OctopusLineConseil() {
         .specialiste-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
         .bascule-grid { display:grid; grid-template-columns:1fr 180px 1fr; gap:1.2rem; align-items:center; }
         .marches { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px; align-items:start; }
-        .marche { border-radius:10px; padding:10px; margin-top:calc((9 - var(--i)) * 24px); min-height:150px; }
+        .marche { position:relative; text-align:left; font:inherit; color:inherit; cursor:pointer; border-radius:10px; padding:10px; margin-top:calc((9 - var(--i)) * 24px); min-height:150px; }
         .marche-low { background:rgba(255,107,107,0.08); border:1px solid rgba(255,107,107,0.35); }
         .marche-high { background:rgba(111,211,189,0.09); border:1px solid rgba(111,211,189,0.45); }
         .marche-pivot { background:#ffb86b; color:#1a1000; }
@@ -166,6 +167,11 @@ export default function OctopusLineConseil() {
         .marche-low .marche-t { color:#ff9b9b; } .marche-high .marche-t { color:#8ef0d6; }
         .marche-d { font-size:0.72rem; line-height:1.4; margin-top:4px; color:rgba(255,255,255,0.7); }
         .marche-pivot .marche-d { color:#3a2600; font-weight:700; }
+        .marche:hover { transform:translateY(-3px); }
+        .marche:focus-visible { outline:2px solid #00ffd5; outline-offset:2px; }
+        .marche-sel { outline:3px solid #fff; outline-offset:0; box-shadow:0 0 0 6px rgba(255,255,255,0.15); }
+        .marche-tag { position:absolute; top:-11px; left:10px; background:#fff; color:#000; font-size:0.6rem; font-weight:900; padding:2px 6px; border-radius:4px; }
+        .marche-res { scroll-margin-top:90px; margin-top:1.4rem; display:grid; grid-template-columns:1.5fr 1fr; gap:1.4rem; background:rgba(111,211,189,0.06); border:1px solid rgba(111,211,189,0.35); border-radius:14px; padding:1.4rem 1.5rem; }
         .marche-o { font-size:0.68rem; color:#6fd3bd; font-weight:700; margin-top:6px; }
         .engagements-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
         @media(max-width:1100px) and (min-width:769px){ .marches { grid-template-columns:repeat(5,minmax(0,1fr)); } .marche { margin-top:0; } }
@@ -210,7 +216,8 @@ export default function OctopusLineConseil() {
           .situations-grid, .specialiste-grid, .offres-grid { grid-template-columns:1fr; }
           .bascule-grid { grid-template-columns:1fr; }
           .marches { grid-template-columns:1fr; min-height:0; }
-          .marche { margin-top:0; min-height:0; }
+          .marche { margin-top:0; min-height:0; width:100%; }
+          .marche-res { grid-template-columns:1fr; }
           .marches { display:flex; flex-direction:column; gap:8px; }
           .bascule-arrow { transform:rotate(90deg); display:inline-block; }
           .methode-grid { grid-template-columns:1fr !important; gap:2rem !important; }
@@ -690,41 +697,60 @@ export default function OctopusLineConseil() {
 
         {/* Marches IA */}
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
-          <h3 style={{fontSize:"clamp(1.5rem,3.2vw,2.2rem)",fontWeight:900,letterSpacing:"-0.03em",margin:"0 0 0.5rem",color:"#fff"}}>{lang==="fr"?"Face à l'IA, ":"Facing AI, "}<span style={{color:"#00ffd5"}}>{lang==="fr"?"à quelle marche êtes-vous ?":"which step are you on?"}</span></h3>
-          <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,margin:"0 0 1.6rem",maxWidth:"820px"}}>{lang==="fr"?"Tant que l'entreprise ne bascule pas, l'IA avance sans elle. Après la bascule, la direction la pilote.":"Until the company makes the shift, AI moves on without it. After the shift, management steers it."}</p>
-          <div className="marches">
-            {(lang==="fr"?[
-              ["low","Ignorer","« Personne n'utilise l'IA ici. » Elle est pourtant partout.",""],
-              ["low","Nier","« Ce n'est pas un vrai risque chez nous. »",""],
-              ["low","Interdire","Bloquer ChatGPT, reprocher aux équipes de l'utiliser.",""],
-              ["low","Attendre","« On verra quand l'AI Act s'appliquera. »",""],
-              ["pivot","La bascule","L'IA est là, on la pilote.",""],
-              ["high","Voir","Recenser tous les usages, shadow AI compris.","Diagnostic IA"],
-              ["high","Décider","Un comité IA qui tranche, des règles claires.","Gouvernance, AI Act"],
-              ["high","Protéger","Données sensibles, agents, accès.","Cybersécurité"],
-              ["high","Produire","2 ou 3 cas d'usage en production, gains mesurés.","Mise en production"],
-              ["high","S'adapter","Des équipes qui adoptent chaque nouvelle IA.","Conduite du changement"]
+          <h3 style={{fontSize:"clamp(1.5rem,3.2vw,2.2rem)",fontWeight:900,letterSpacing:"-0.03em",margin:"0 0 0.5rem",color:"#fff"}}>{lang==="fr"?"Face à l'IA, ":"Facing AI, "}<span style={{color:"#00ffd5"}}>{lang==="fr"?"sur quelle marche êtes-vous ?":"which step are you on?"}</span></h3>
+          <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,margin:"0 0 1.6rem",maxWidth:"860px"}}>{lang==="fr"?"Une seule question. Cliquez sur la marche qui ressemble le plus à votre entreprise aujourd'hui.":"One question. Click the step that looks most like your company today."}</p>
+          {(()=>{const M=lang==="fr"?[
+              ["low","Ignorer","« Personne n'utilise l'IA ici. » Elle est pourtant partout.","","Vos équipes utilisent très probablement déjà l'IA, sans que vous le sachiez. Vos données en sortent peut-être, sans aucune règle.","Voir","Recenser les usages réels, shadow AI compris. En quelques semaines, vous savez où vous en êtes."],
+              ["low","Nier","« Ce n'est pas un vrai risque chez nous. »","","Le risque ne se voit pas, il semble donc absent. Pourtant, fuite de données et conformité à l'AI Act concernent toutes les entreprises.","Voir","Recenser les usages réels et les données exposées, pour mesurer le risque avec des faits."],
+              ["low","Interdire","Bloquer ChatGPT, reprocher aux équipes de l'utiliser.","","C'est un réflexe fréquent, et compréhensible. Mais interdire ne fait pas disparaître l'IA : elle passe sur les téléphones personnels, avec vos données dedans.","Voir","Recenser les usages réels, shadow AI compris, puis fixer quelques règles simples."],
+              ["low","Attendre","« On verra quand l'AI Act s'appliquera. »","","Les premières obligations de l'AI Act s'appliquent depuis février 2025, et vos concurrents avancent. Attendre coûte plus cher que démarrer petit.","Voir","Faire un état des lieux rapide : usages, données, obligations qui vous concernent déjà."],
+              ["pivot","La bascule","L'IA est là, on la pilote.","","Vous avez décidé de piloter l'IA. Le plus difficile reste de passer de l'intention aux actes.","Voir","Partir des usages réels pour construire une feuille de route réaliste."],
+              ["high","Voir","Recenser tous les usages, shadow AI compris.","Diagnostic IA","Vous connaissez vos usages. Sans règles, chacun continue pourtant à sa façon.","Décider","Un comité IA, une politique d'usage, et un classement de vos cas d'usage selon l'AI Act."],
+              ["high","Décider","Un comité IA qui tranche, des règles claires.","Gouvernance, AI Act","Vos règles existent. Il faut maintenant les appliquer aux données, aux outils et aux agents.","Protéger","Sécuriser les données sensibles, les agents IA et les accès."],
+              ["high","Protéger","Données sensibles, agents, accès.","Cybersécurité","Votre cadre est solide. La valeur, elle, reste à démontrer.","Produire","Mettre en production 2 ou 3 cas d'usage et mesurer les gains réels."],
+              ["high","Produire","2 ou 3 cas d'usage en production, gains mesurés.","Mise en production","Vos cas d'usage tournent. Le risque est maintenant que l'adoption plafonne.","S'adapter","Former, accompagner et faire adopter chaque nouvel outil par les équipes."],
+              ["high","S'adapter","Des équipes qui adoptent chaque nouvelle IA.","Conduite du changement","Vous êtes parmi les entreprises les plus avancées. L'enjeu est de garder le rythme et la maîtrise.","Tenir dans la durée","Un regard extérieur régulier : gains mesurés, conformité, nouveaux usages."]
             ]:[
-              ["low","Ignore","“Nobody uses AI here.” Yet it is everywhere.",""],
-              ["low","Deny","“It's not a real risk for us.”",""],
-              ["low","Forbid","Block ChatGPT, blame teams for using it.",""],
-              ["low","Wait","“We'll see when the AI Act applies.”",""],
-              ["pivot","The shift","AI is here, we steer it.",""],
-              ["high","See","Map every use, shadow AI included.","AI assessment"],
-              ["high","Decide","An AI committee that decides, clear rules.","Governance, AI Act"],
-              ["high","Protect","Sensitive data, agents, access.","Cybersecurity"],
-              ["high","Deliver","2 or 3 use cases in production, measured gains.","Go-live"],
-              ["high","Adapt","Teams that adopt each new AI.","Change management"]
-            ]).map(([k,t,d,o],i)=>(
-              <div key={t} className={"marche marche-"+k} style={{["--i" as string]:i} as React.CSSProperties}>
+              ["low","Ignore","“Nobody uses AI here.” Yet it is everywhere.","","Your teams are very likely already using AI without your knowing. Your data may already be leaving, with no rules.","See","Map real usage, shadow AI included. Within a few weeks, you know where you stand."],
+              ["low","Deny","“It's not a real risk for us.”","","The risk is invisible, so it seems absent. Yet data leakage and AI Act compliance concern every company.","See","Map real usage and exposed data, to measure the risk with facts."],
+              ["low","Forbid","Block ChatGPT, blame teams for using it.","","A common and understandable reflex. But forbidding AI does not make it go away: it moves to personal phones, with your data in it.","See","Map real usage, shadow AI included, then set a few simple rules."],
+              ["low","Wait","“We'll see when the AI Act applies.”","","The first AI Act obligations have applied since February 2025, and your competitors are moving. Waiting costs more than starting small.","See","A quick assessment: usage, data, and the obligations that already apply to you."],
+              ["pivot","The shift","AI is here, we steer it.","","You have decided to steer AI. The hardest part is turning intent into action.","See","Start from real usage to build a realistic roadmap."],
+              ["high","See","Map every use, shadow AI included.","AI assessment","You know your usage. Without rules, everyone still does it their own way.","Decide","An AI committee, a usage policy, and your use cases classified under the AI Act."],
+              ["high","Decide","An AI committee that decides, clear rules.","Governance, AI Act","Your rules exist. Now they must apply to data, tools and agents.","Protect","Secure sensitive data, AI agents and access."],
+              ["high","Protect","Sensitive data, agents, access.","Cybersecurity","Your framework is solid. The value still has to be proven.","Deliver","Put 2 or 3 use cases into production and measure real gains."],
+              ["high","Deliver","2 or 3 use cases in production, measured gains.","Go-live","Your use cases are running. The risk now is that adoption plateaus.","Adapt","Train, support and drive adoption of each new tool."],
+              ["high","Adapt","Teams that adopt each new AI.","Change management","You are among the most advanced companies. The challenge is to keep the pace and stay in control.","Stay ahead","Regular outside perspective: measured gains, compliance, new uses."]
+            ];
+          const r=marche===null?null:M[marche];
+          return (<>
+          <div className="marches" role="radiogroup" aria-label={lang==="fr"?"Votre marche face à l'IA":"Your AI step"}>
+            {M.map(([k,t,d,o],i)=>(
+              <button type="button" role="radio" aria-checked={marche===i} key={t} onClick={()=>{setMarche(i);if(window.innerWidth<769)setTimeout(()=>document.querySelector(".marche-res")?.scrollIntoView({behavior:"smooth",block:"start"}),50);}} className={"marche marche-"+k+(marche===i?" marche-sel":"")} style={{["--i" as string]:i} as React.CSSProperties}>
+                {marche===i && <span className="marche-tag">{lang==="fr"?"VOTRE CHOIX":"YOUR PICK"}</span>}
                 <div className="marche-t">{t}</div>
                 <div className="marche-d">{d}</div>
                 {o && <div className="marche-o">{o}</div>}
-              </div>
+              </button>
             ))}
           </div>
-          <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:"0.5rem",marginTop:"1rem"}}>
-            <div style={{color:"#00ffd5",fontStyle:"italic",fontSize:"0.95rem"}}>{lang==="fr"?"Aujourd'hui, sur quelle marche êtes-vous ?":"Today, which step are you on?"}</div>
+          {r && (
+            <div className="marche-res" aria-live="polite">
+              <div>
+                <div style={{fontSize:"1.3rem",fontWeight:900,marginBottom:"0.6rem",color:"#fff"}}>{lang==="fr"?"Vous êtes sur la marche ":"You are on the step "}<span style={{color:r[0]==="low"?"#ff9b9b":r[0]==="pivot"?"#ffb86b":"#8ef0d6"}}>« {r[1]} »</span></div>
+                <p style={{color:"rgba(255,255,255,0.72)",lineHeight:1.65,margin:0}}>{r[4]}</p>
+                <div style={{color:"#6fd3bd",fontWeight:800,fontSize:"0.8rem",letterSpacing:"0.1em",margin:"1rem 0 0.4rem",textTransform:"uppercase"}}>{lang==="fr"?"Votre prochaine marche : ":"Your next step: "}{r[5]}</div>
+                <p style={{color:"rgba(255,255,255,0.72)",lineHeight:1.65,margin:0}}>{r[6]}</p>
+              </div>
+              <div style={{display:"flex",flexDirection:"column",gap:"10px",justifyContent:"center"}}>
+                <button type="button" onClick={()=>goTo("contact")} style={{background:"#6fd3bd",color:"#000",fontWeight:800,padding:"14px",borderRadius:"6px",border:"none",cursor:"pointer",fontSize:"1rem"}}>{lang==="fr"?"Demander un diagnostic IA →":"Request an AI assessment →"}</button>
+                <a href="/diagnostic" style={{border:"1px solid #6fd3bd",color:"#6fd3bd",fontWeight:800,padding:"13px",borderRadius:"6px",textAlign:"center",textDecoration:"none"}}>{lang==="fr"?"Faire le diagnostic complet (5 min)":"Take the full assessment (5 min)"}</a>
+                <div style={{color:"rgba(255,255,255,0.4)",fontSize:"0.75rem"}}>{lang==="fr"?"Aucune donnée enregistrée : votre réponse reste sur votre écran.":"Nothing is stored: your answer stays on your screen."}</div>
+              </div>
+            </div>
+          )}
+          </>);})()}
+          <div style={{display:"flex",justifyContent:"flex-end",marginTop:"0.8rem"}}>
             <div style={{color:"rgba(255,255,255,0.3)",fontSize:"0.72rem"}}>{lang==="fr"?"Inspiré du « Responsibility Process » de Christopher Avery.":"Inspired by Christopher Avery's Responsibility Process."}</div>
           </div>
         </div>
