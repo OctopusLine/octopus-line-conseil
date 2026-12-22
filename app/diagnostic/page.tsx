@@ -1,5 +1,16 @@
 "use client";
 import Link from "next/link";
+import { ROLES, isValidEmail, normalizePhone } from "../../supabase/functions/_shared/validate";
+const FAKE = ["toto.com","toto.fr","test.com","test.fr","example.com","example.fr","exemple.com","exemple.fr","demo.com","fake.com","aaa.com","abc.com","azerty.com","qwerty.com","yopmail.com","yopmail.fr","mailinator.com","guerrillamail.com","10minutemail.com","tempmail.com","temp-mail.org","trashmail.com","jetable.org","sharklasers.com","dispostable.com","maildrop.cc","getnada.com","throwawaymail.com"];
+const FAKE_USER = /^(test|toto|tata|titi|aaa+|abc|azerty|qwerty|xxx+|demo|fake|noreply|no-reply|nom|prenom)$/i;
+function emailReel(e: string): boolean {
+  if (!isValidEmail(e)) return false;
+  const [u, d] = e.toLowerCase().split("@");
+  if (FAKE.includes(d) || FAKE_USER.test(u)) return false;
+  const tld = d.split(".").pop() || "";
+  return tld.length >= 2 && !/^(\w)\1+$/.test(d.split(".")[0]);
+}
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 
 import { useMemo, useState } from "react";
 
@@ -94,6 +105,9 @@ function Radar({ values, labels }: { values: number[]; labels: string[] }) {
 export default function Diagnostic() {
   const [i, setI] = useState(-1);
   const [rep, setRep] = useState<number[]>([]);
+  const [unlocked, setUnlocked] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [err, setErr] = useState("");
   const fini = rep.length === QUESTIONS.length && i >= QUESTIONS.length;
 
   const res = useMemo(() => {
@@ -114,6 +128,7 @@ export default function Diagnostic() {
 
   return (
     <main style={{ background: C.bg, color: "#fff", minHeight: "100vh", padding: "5vw 6%", fontFamily: "system-ui, sans-serif" }}>
+      <style>{`.diag-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.diag-form input,.diag-form select{background:#020817;color:#fff;border:1px solid rgba(111,211,189,0.3);border-radius:8px;padding:12px;font-size:0.95rem}@media(max-width:600px){.diag-form{grid-template-columns:1fr}}`}</style>
       <div style={{ maxWidth: "760px", margin: "0 auto" }}>
         <Link href="/" style={{ color: C.vert, textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</Link>
         <div style={{ display: "flex", alignItems: "center", gap: "14px", margin: "1.5rem 0 1rem" }}>
@@ -124,7 +139,7 @@ export default function Diagnostic() {
         {i === -1 && (
           <section>
             <h1 style={{ fontSize: "2.2rem", fontWeight: 900, lineHeight: 1.1, margin: "0 0 1rem" }}>Quelle est la maturité de votre SI ?</h1>
-            <p style={{ color: C.txt, lineHeight: 1.8 }}>13 questions, 5 minutes, sur 4 axes : gouvernance et organisation, sécurité et conformité, IA et changement, projets et continuité. Votre résultat s&apos;affiche immédiatement, avec vos 3 priorités. Aucune donnée n&apos;est demandée ni enregistrée.</p>
+            <p style={{ color: C.txt, lineHeight: 1.8 }}>13 questions, 5 minutes, sur 4 axes : gouvernance et organisation, sécurité et conformité, IA et changement, projets et continuité. Votre niveau s&apos;affiche immédiatement. Pour voir votre radar détaillé et vos 3 priorités, il vous suffit de laisser vos coordonnées.</p>
             <button onClick={() => setI(0)} style={{ marginTop: "1.5rem", background: C.vert, color: "#02121a", border: "none", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", cursor: "pointer" }}>Commencer le diagnostic →</button>
           </section>
         )}
@@ -153,17 +168,57 @@ export default function Diagnostic() {
           <section>
             <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "0 0 0.4rem" }}>Votre niveau : <span style={{ color: C.vert }}>{res.niveau.nom}</span></h1>
             <p style={{ color: C.txt, lineHeight: 1.7 }}>Score global : <strong>{res.global.toFixed(1)} / 5</strong>. {res.niveau.msg}</p>
+            {unlocked ? (<>
             <div style={{ margin: "1.5rem 0" }}><Radar values={res.parAxe} labels={AXES} /></div>
             <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: "1.5rem 0 0.8rem" }}>Vos 3 priorités</h2>
             <ol style={{ color: C.txt, lineHeight: 1.8, paddingLeft: "1.2rem" }}>
               {res.prios.map((p, k) => <li key={p} style={{ listStyle: "none" }}><strong style={{ color: C.vert }}>{k + 1}.</strong> {p}</li>)}
             </ol>
+            </>) : (
+            <form onSubmit={async (e) => {
+              e.preventDefault(); setErr("");
+              const f = new FormData(e.currentTarget); const g = (k: string) => String(f.get(k) || "").trim();
+              const phone = normalizePhone(g("phone"));
+              const miss: string[] = [];
+              if (g("name").length < 2) miss.push("nom");
+              if (!emailReel(g("email"))) miss.push("une adresse e-mail réelle (les adresses jetables ou de test sont refusées)");
+              if (g("company").length < 2) miss.push("entreprise");
+              if (!phone) miss.push("téléphone");
+              if (f.get("consent") !== "on") miss.push("consentement");
+              if (miss.length) { setErr("Merci de compléter : " + miss.join(", ") + "."); return; }
+              const message = ["[Diagnostic SI en ligne]", `Niveau : ${res.niveau.nom} · score ${res.global.toFixed(1)} / 5`,
+                ...AXES.map((a, k) => `${a} : ${res.parAxe[k].toFixed(1)} / 5`), "Priorités :", ...res.prios.map((p, k) => `${k + 1}. ${p}`)].join("\n").slice(0, 2000);
+              setSending(true);
+              try {
+                const r = await fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: g("name"), email: g("email"), phone, company: g("company"), role: g("role"), message, consent: true, website: g("website") }) });
+                if (r.ok) setUnlocked(true); else setErr("L'envoi n'a pas abouti. Merci de réessayer dans un instant.");
+              } catch { setErr("L'envoi n'a pas abouti. Merci de réessayer dans un instant."); }
+              setSending(false);
+            }} style={{ margin: "1.5rem 0", padding: "1.5rem", border: `1px solid ${C.bord}`, borderRadius: "12px", background: C.card }}>
+              <div style={{ fontWeight: 800, fontSize: "1.1rem", marginBottom: "0.4rem" }}>Débloquez votre radar détaillé et vos 3 priorités</div>
+              <p style={{ color: C.txt, lineHeight: 1.6, margin: "0 0 1rem", fontSize: "0.92rem" }}>Votre analyse par axe et nos recommandations s&apos;affichent dès l&apos;envoi.</p>
+              <div className="diag-form">
+                <input name="name" placeholder="Nom et prénom *" autoComplete="name" />
+                <input name="email" type="email" placeholder="E-mail professionnel *" autoComplete="email" />
+                <input name="company" placeholder="Entreprise *" autoComplete="organization" />
+                <input name="phone" type="tel" placeholder="Téléphone *" autoComplete="tel" />
+                <select name="role" defaultValue=""><option value="">Fonction</option>{ROLES.map((r) => <option key={r} value={r}>{r}</option>)}</select>
+                <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
+              </div>
+              <label style={{ display: "flex", gap: "8px", alignItems: "flex-start", color: C.txt, fontSize: "0.82rem", margin: "1rem 0", lineHeight: 1.5 }}>
+                <input type="checkbox" name="consent" style={{ marginTop: "3px" }} />
+                <span>J&apos;accepte qu&apos;Octopus Line Conseil utilise ces informations et mes résultats pour me recontacter au sujet de ma demande. Ni revente ni newsletter. Voir les <Link href="/mentions-legales" style={{ color: C.vert }}>mentions légales</Link>.</span>
+              </label>
+              {err && <div style={{ color: "#ff9b9b", fontSize: "0.88rem", marginBottom: "0.8rem" }}>{err}</div>}
+              <button type="submit" disabled={sending} style={{ background: C.vert, color: "#02121a", border: "none", padding: "13px 24px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", cursor: "pointer", opacity: sending ? 0.6 : 1 }}>{sending ? "Envoi…" : "Voir mon analyse complète →"}</button>
+            </form>
+            )}
             <div style={{ marginTop: "2rem", padding: "1.5rem", border: `1px solid ${C.bord}`, borderRadius: "12px", background: C.card }}>
               <div style={{ fontWeight: 800, marginBottom: "0.4rem" }}>Aller plus loin</div>
               <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1rem" }}>Ce résultat est une première photographie. Un diagnostic sur site, de 30 jours à 3 mois selon le périmètre, permet de le confirmer et de chiffrer votre feuille de route.</p>
               <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#02121a", padding: "12px 22px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>Parler de votre situation (30 min) →</Link>
             </div>
-            <button onClick={() => { setRep([]); setI(-1); }} style={{ marginTop: "1rem", background: "transparent", color: C.txt, border: "none", cursor: "pointer" }}>Refaire le diagnostic</button>
+            <button onClick={() => { setRep([]); setI(-1); setUnlocked(false); }} style={{ marginTop: "1rem", background: "transparent", color: C.txt, border: "none", cursor: "pointer" }}>Refaire le diagnostic</button>
             <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", marginTop: "2rem" }}>Résultat indicatif, calculé sur vos seules réponses. Il ne constitue ni un audit ni une certification.</p>
           </section>
         )}
