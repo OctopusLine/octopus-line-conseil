@@ -1007,18 +1007,18 @@ export default function OctopusLineConseil() {
         </div>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"3.5rem auto 0"}}>
           <div className="section-label" style={{marginBottom:"0.8rem"}}>{lang==="fr"?"CONDUITE DU CHANGEMENT":"CHANGE MANAGEMENT"}</div>
-          <h3 style={{fontSize:"clamp(1.6rem,3.5vw,2.4rem)",fontWeight:900,letterSpacing:"-0.03em",margin:"0 0 0.6rem",color:"#fff"}}>{lang==="fr"?"Avant la technique, ":"Before technology, "}<span style={{color:"#6fd3bd"}}>{lang==="fr"?"la bascule.":"the shift."}</span></h3>
-          <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,maxWidth:"820px",margin:"0 0 1.6rem"}}>{lang==="fr"?"Dans une DSI sous tension, le premier chantier n'est pas un outil : c'est faire passer les équipes de l'excuse à la responsabilité.":"In an IT function under pressure, the first workstream is not a tool: it is moving teams from excuses to ownership."}</p>
+          <h3 style={{fontSize:"clamp(1.6rem,3.5vw,2.4rem)",fontWeight:900,letterSpacing:"-0.03em",margin:"0 0 0.6rem",color:"#fff"}}>{lang==="fr"?"Redonner du sens ":"Restore meaning "}<span style={{color:"#6fd3bd"}}>{lang==="fr"?"avant de déployer.":"before deploying."}</span></h3>
+          <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,maxWidth:"820px",margin:"0 0 1.6rem"}}>{lang==="fr"?"Dans une DSI sous tension, le premier chantier n'est pas un outil. C'est clarifier qui décide quoi, avec un RACI partagé, et remettre les équipes en posture de business partner.":"In an IT function under pressure, the first workstream is not a tool. It is clarifying who decides what, with a shared RACI, and putting teams back in a business-partner posture."}</p>
           <div className="bascule-grid">
             <div style={{background:"rgba(255,107,107,0.06)",border:"1px solid rgba(255,107,107,0.28)",borderRadius:"14px",padding:"1.3rem 1.4rem"}}>
-              <div style={{fontSize:"0.72rem",fontWeight:800,letterSpacing:"0.12em",color:"#ff8a8a",marginBottom:"0.8rem"}}>{lang==="fr"?"CE QUE NOUS TROUVONS EN ARRIVANT":"WHAT WE FIND ON ARRIVAL"}</div>
+              <div style={{fontSize:"0.72rem",fontWeight:800,letterSpacing:"0.12em",color:"#ff8a8a",marginBottom:"0.8rem"}}>{lang==="fr"?"LES ÉTAPES QUE TRAVERSE TOUTE ÉQUIPE FACE AU CHANGEMENT":"THE STAGES EVERY TEAM GOES THROUGH IN CHANGE"}</div>
               {(lang==="fr"?[["Ignorer","Personne ne voit venir le problème."],["Nier","« Ce n'est pas si grave. »"],["Accuser","L'intégrateur, les métiers, l'ancien DSI."],["Se justifier","Les raisons plutôt que les solutions."]]:[["Ignoring","Nobody sees the problem coming."],["Denying","“It's not that bad.”"],["Blaming","The integrator, the business, the former CIO."],["Justifying","Reasons rather than solutions."]]).map(([a,b])=>(
                 <div key={a} style={{display:"flex",gap:"12px",padding:"0.5rem 0",borderTop:"1px solid rgba(255,255,255,0.06)"}}><strong style={{color:"#ffb3b3",minWidth:"110px"}}>{a}</strong><span style={{color:"rgba(255,255,255,0.6)",fontSize:"0.88rem"}}>{b}</span></div>
               ))}
             </div>
             <div style={{textAlign:"center",padding:"0.5rem"}}>
               <div className="bascule-arrow" style={{fontSize:"2.4rem",color:"#ffb86b",lineHeight:1}}>→</div>
-              <div style={{fontWeight:900,color:"#ffb86b",fontSize:"1.1rem",marginTop:"0.3rem"}}>{lang==="fr"?"La bascule":"The shift"}</div>
+              <div style={{fontWeight:900,color:"#ffb86b",fontSize:"1.1rem",marginTop:"0.3rem"}}>{lang==="fr"?"Le déclic":"The turning point"}</div>
               <div style={{color:"rgba(255,255,255,0.6)",fontSize:"0.82rem",marginTop:"0.3rem"}}>{lang==="fr"?"Chacun prend sa part de ce qui arrive.":"Everyone owns their share of what happens."}</div>
             </div>
             <div style={{background:"rgba(111,211,189,0.08)",border:"1px solid rgba(111,211,189,0.4)",borderRadius:"14px",padding:"1.3rem 1.4rem"}}>
