@@ -19,3 +19,4 @@ Pour revenir en arrière :
 | 21/12/2026 | (ce commit) | Haut de page : business partner SI, vision 360° |
 | 22/12/2026 | (ce commit) | IA : chiffre Bain 5 % / 25 %, consultation du CSE |
 | 22/12/2026 | (ce commit) | Redonner du sens avant de déployer ; premier rendez-vous en 4 temps ; FAQ |
+| 22/12/2026 | (ce commit) | Quiz : coordonnées obligatoires avant de commencer (e-mail pro, téléphone, fonction, effectif), consentement décoché par défaut |
