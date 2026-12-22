@@ -478,7 +478,7 @@ export default function OctopusLineConseil() {
           {(lang==="fr"?[
             {n:"01",t:"DSI de Transition",c:"#6fd3bd",i:"relais",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
             {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"carte",d:"Cartographie du SI, diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
-            {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"ia",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, passage du POC à l'industrialisation."},
+            {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"ia",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, dialogue social et consultation du CSE, passage du POC à l'industrialisation."},
             {n:"04",t:"Cybersécurité & RSSI de transition",c:"#ff4d4d",i:"bouclier",d:"Conformité et diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
             {n:"05",t:"Architecture & CTO de transition",c:"#289cff",i:"cloud",d:"Architecture et urbanisation du SI, cloud hybride et Kubernetes, orchestration des API et des agents IA, pilotage de l'infogérance et réversibilité des contrats."},
             {n:"06",t:"Direction de Programme",c:"#ff9800",i:"jalons",d:"Programmes complexes, appels d'offres et intégrateurs, maîtrise des coûts, des délais et de la qualité."},
@@ -487,7 +487,7 @@ export default function OctopusLineConseil() {
           ]:[
             {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"relais",d:"Interim leadership, restructuring, IT governance, performance management and business alignment."},
             {n:"02",t:"IT Master Plan & Transformation",c:"#b86cff",i:"carte",d:"IT landscape mapping, assessment, IT master plan, roadmap, ERP strategy and IT modernisation."},
-            {n:"03",t:"AI & Interim CAIO",c:"#00ffd5",i:"ia",d:"AI strategy, generative and agentic AI, AI governance and AI Act, from POC to production."},
+            {n:"03",t:"AI & Interim CAIO",c:"#00ffd5",i:"ia",d:"AI strategy, generative and agentic AI, AI governance and AI Act, employee representative consultation, from POC to production."},
             {n:"04",t:"Cybersecurity & Interim CISO",c:"#ff4d4d",i:"bouclier",d:"Compliance and cyber assessment, NIS2, DORA, GDPR, ISO 27001, BCP/DRP and evidence for insurers and auditors."},
             {n:"05",t:"Architecture & Interim CTO",c:"#289cff",i:"cloud",d:"Enterprise architecture, hybrid cloud and Kubernetes, orchestration of APIs and AI agents, managed-services governance and contract reversibility."},
             {n:"06",t:"Programme Direction",c:"#ff9800",i:"jalons",d:"Complex programmes, tenders and integrators, cost, schedule and quality control."},
@@ -694,7 +694,7 @@ export default function OctopusLineConseil() {
         {/* Marches IA */}
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <h3 style={{fontSize:"clamp(1.5rem,3.2vw,2.2rem)",fontWeight:900,letterSpacing:"-0.03em",margin:"0 0 0.5rem",color:"#fff"}}>{lang==="fr"?"Face à l'IA, ":"Facing AI, "}<span style={{color:"#00ffd5"}}>{lang==="fr"?"sur quelle marche êtes-vous ?":"which step are you on?"}</span></h3>
-          <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,margin:"0 0 1.6rem",maxWidth:"860px"}}>{lang==="fr"?"Une seule question. Cliquez sur la marche qui ressemble le plus à votre entreprise aujourd'hui.":"One question. Click the step that looks most like your company today."}</p>
+          <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,margin:"0 0 1.6rem",maxWidth:"860px"}}>{lang==="fr"?"L'outil seul plafonne autour de 5 % de productivité ; en repensant le travail, les entreprises les plus avancées atteignent jusqu'à 25 % (Bain & Company, 2026). Une seule question : cliquez sur la marche qui ressemble le plus à votre entreprise aujourd'hui.":"Tools alone plateau at around 5% productivity; by redesigning work, the most advanced companies reach up to 25% (Bain & Company, 2026). One question: click the step that looks most like your company today."}</p>
           {(()=>{const M=lang==="fr"?[
               ["Ignorer","« Personne n'utilise l'IA ici, ce n'est pas un risque pour nous. »","","Vos équipes utilisent très probablement déjà l'IA sans que vous le sachiez, et vos données en sortent peut-être sans aucune règle.","Voir","Recenser les usages réels, shadow AI compris. En quelques semaines, vous savez où vous en êtes."],
               ["Freiner","Bloquer ChatGPT, ou attendre l'AI Act.","","Un réflexe fréquent et compréhensible. Mais l'IA passe alors sur les téléphones personnels, et les premières obligations de l'AI Act s'appliquent depuis février 2025.","Voir","Faire un état des lieux : usages, données, obligations qui vous concernent déjà."],
