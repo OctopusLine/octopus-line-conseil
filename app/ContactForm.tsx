@@ -10,6 +10,7 @@ import { ROLES, LIMITS, isValidEmail, normalizePhone, firstName } from "../supab
 type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error" | "info"; text: string; mailto?: string } | null;
 
+import { getTurnstileToken } from "./turnstile";
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 
 const ROLE_EN: Record<string, string> = { "Direction générale": "Executive management", DSI: "CIO", RSSI: "CISO", DPO: "DPO", DAF: "CFO", Autre: "Other" };
@@ -52,18 +53,21 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     const message = [extra && `[${extra}]`, get("message")].filter(Boolean).join("\n").slice(0, LIMITS.message);
     const payload = {
       name, email, phone, company, role: get("role"), role_other: get("role_other"),
-      message, consent: true, website: get("website"),
+      message, consent: true, website: get("website"), turnstile: "",
     };
 
     setSending(true);
     try {
       if (!ENDPOINT) throw new Error("endpoint");
+      payload.turnstile = await getTurnstileToken("contact");
       const res = await fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       if (res.ok) {
         (e.target as HTMLFormElement).reset(); setRole("");
         show({ kind: "ok", text: fr ? `Merci ${firstName(name)}, nous vous recontactons sous deux jours ouvrés.` : `Thank you ${firstName(name)}, we will get back to you within two business days.` });
       } else if (res.status === 429) {
         show({ kind: "error", text: fr ? "Trop de demandes depuis votre connexion. Merci de réessayer dans une heure." : "Too many requests from your connection. Please try again in an hour." });
+      } else if (res.status === 403) {
+        show({ kind: "error", text: fr ? "La vérification anti-robot a échoué. Merci de recharger la page et de réessayer." : "The anti-bot check failed. Please reload the page and try again." });
       } else if (res.status === 422) {
         show({ kind: "error", text: fr ? "Certains champs ne sont pas valides. Merci de les vérifier." : "Some fields are not valid. Please check them." });
       } else {

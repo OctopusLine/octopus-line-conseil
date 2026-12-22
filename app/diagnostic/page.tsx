@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { getTurnstileToken } from "../turnstile";
 import { ROLES, isValidEmail, normalizePhone } from "../../supabase/functions/_shared/validate";
 const FAKE = ["toto.com","toto.fr","test.com","test.fr","example.com","example.fr","exemple.com","exemple.fr","demo.com","fake.com","aaa.com","abc.com","azerty.com","qwerty.com","yopmail.com","yopmail.fr","mailinator.com","guerrillamail.com","10minutemail.com","tempmail.com","temp-mail.org","trashmail.com","jetable.org","sharklasers.com","dispostable.com","maildrop.cc","getnada.com","throwawaymail.com"];
 const WEBMAIL = ["gmail.com","googlemail.com","hotmail.com","hotmail.fr","live.com","live.fr","outlook.com","outlook.fr","msn.com","yahoo.com","yahoo.fr","ymail.com","icloud.com","me.com","mac.com","aol.com","orange.fr","wanadoo.fr","free.fr","sfr.fr","neuf.fr","laposte.net","bbox.fr","gmx.fr","gmx.com","gmx.de","proton.me","protonmail.com","zoho.com","mail.com"];
@@ -13,7 +14,7 @@ function emailReel(e: string): boolean {
 }
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 // Diagnostic de maturité SI & IA : 13 questions, 4 axes, score calculé dans le navigateur.
 // Aucune donnée n'est envoyée : le résultat s'affiche immédiatement, sans e-mail.
@@ -107,7 +108,7 @@ export default function Diagnostic() {
   const [i, setI] = useState(-1);
   const [rep, setRep] = useState<number[]>([]);
   const [contact, setContact] = useState<Record<string, string> | null>(null);
-  const [sentRes, setSentRes] = useState(false);
+  const sentRes = useRef(false);
   const [sending, setSending] = useState(false);
   const [err, setErr] = useState("");
   const fini = rep.length === QUESTIONS.length && i >= QUESTIONS.length;
@@ -124,16 +125,18 @@ export default function Diagnostic() {
     return { parAxe, global, niveau, prios };
   }, [fini, rep]);
 
-  const envoyer = (c: Record<string, string>, message: string) =>
-    fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: `${c.prenom} ${c.nom}`, email: c.email, phone: c.phone, company: c.company, role: c.role, message, consent: true, website: c.website }) });
+  const envoyer = async (c: Record<string, string>, message: string) => {
+    const turnstile = await getTurnstileToken("diagnostic");
+    return fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: `${c.prenom} ${c.nom}`, email: c.email, phone: c.phone, company: c.company, role: c.role, message, consent: true, website: c.website, turnstile }) });
+  };
 
   useEffect(() => {
-    if (!res || !contact || sentRes) return;
-    setSentRes(true);
+    if (!res || !contact || sentRes.current) return;
+    sentRes.current = true;
     const message = ["[Diagnostic SI en ligne] Résultat", `Effectif : ${contact.effectif}`, `Niveau : ${res.niveau.nom} · score ${res.global.toFixed(1)} / 5`,
       ...AXES.map((a, k) => `${a} : ${res.parAxe[k].toFixed(1)} / 5`), "Priorités :", ...res.prios.map((p, k) => `${k + 1}. ${p}`)].join("\n").slice(0, 2000);
     envoyer(contact, message).catch(() => {});
-  }, [res, contact, sentRes]);
+  }, [res, contact]);
 
   const choisir = (v: number) => {
     const r = [...rep]; r[i] = v; setRep(r); setI(i + 1);
@@ -171,7 +174,7 @@ export default function Diagnostic() {
               setSending(true);
               try {
                 const r = await envoyer(c, `[Diagnostic SI en ligne] Démarré\nEffectif : ${c.effectif}`);
-                if (r.ok) { setContact(c); setI(0); } else setErr("L'envoi n'a pas abouti. Merci de réessayer dans un instant.");
+                if (r.ok) { setContact(c); setI(0); } else setErr(r.status === 403 ? "La vérification anti-robot a échoué. Merci de recharger la page et de réessayer." : r.status === 429 ? "Trop de demandes depuis votre connexion. Merci de réessayer dans une heure." : "L'envoi n'a pas abouti. Merci de réessayer dans un instant.");
               } catch { setErr("L'envoi n'a pas abouti. Merci de réessayer dans un instant."); }
               setSending(false);
             }} style={{ marginTop: "1.5rem", padding: "1.5rem", border: `1px solid ${C.bord}`, borderRadius: "12px", background: C.card }}>
@@ -230,7 +233,7 @@ export default function Diagnostic() {
               <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1rem" }}>Ce résultat est une première photographie. Un diagnostic sur site, de 30 jours à 3 mois selon le périmètre, permet de le confirmer et de chiffrer votre feuille de route.</p>
               <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#02121a", padding: "12px 22px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>Parler de votre situation (30 min) →</Link>
             </div>
-            <button onClick={() => { setRep([]); setI(0); setSentRes(false); }} style={{ marginTop: "1rem", background: "transparent", color: C.txt, border: "none", cursor: "pointer" }}>Refaire le diagnostic</button>
+            <button onClick={() => { setRep([]); setI(0); sentRes.current = false; }} style={{ marginTop: "1rem", background: "transparent", color: C.txt, border: "none", cursor: "pointer" }}>Refaire le diagnostic</button>
             <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", marginTop: "2rem" }}>Résultat indicatif, calculé sur vos seules réponses. Il ne constitue ni un audit ni une certification.</p>
           </section>
         )}

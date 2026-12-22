@@ -9,6 +9,8 @@
 //   CONTACT_NOTIFY_EMAIL   facultatif : destinataire de la notification
 //   CONTACT_FROM           facultatif : expéditeur validé dans Resend
 //   CONTACT_WEBHOOK        facultatif : webhook Teams ou Slack
+//   TURNSTILE_SECRET_KEY   clé secrète Cloudflare Turnstile : dès qu'elle est réglée,
+//                          toute fiche sans jeton valide est refusée (403)
 // SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont fournis automatiquement par Supabase.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -42,6 +44,19 @@ function clientIp(req: Request): string {
     ?? "").trim() || "inconnue";
 }
 
+// Vérifie le jeton Cloudflare Turnstile auprès de Cloudflare. Échec ou panne = refus.
+async function turnstileOk(secret: string, token: unknown, ip: string): Promise<boolean> {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  const form = new FormData();
+  form.append("secret", secret); form.append("response", token);
+  if (ip && ip !== "inconnue") form.append("remoteip", ip);
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const j = await r.json() as { success?: boolean };
+    return j.success === true;
+  } catch { return false; }
+}
+
 Deno.serve(async (req) => {
   // Secrets relus à chaque appel : une modification dans Supabase s'applique tout de suite.
   const ORIGINS = (Deno.env.get("CONTACT_ORIGINS") ?? "").split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean);
@@ -54,6 +69,12 @@ Deno.serve(async (req) => {
 
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ ok: false, error: "format" }, 400, origin); }
+
+  // Anti-robot : contrôlé avant toute lecture ou écriture en base.
+  const TS_SECRET = Deno.env.get("TURNSTILE_SECRET_KEY") ?? "";
+  if (TS_SECRET && !(await turnstileOk(TS_SECRET, body.turnstile, clientIp(req)))) {
+    return json({ ok: false, error: "captcha" }, 403, origin);
+  }
 
   const isCandidate = body.type === "candidature";
 

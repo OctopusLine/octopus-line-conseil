@@ -10,6 +10,7 @@ import { AVAILABILITY, STATUSES, PROFILES, CANDIDATE_LIMITS, CV_MAX_BYTES, CV_TY
 type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error"; text: string; mailto?: string } | null;
 
+import { getTurnstileToken } from "./turnstile";
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 const STATUS_EN: Record<string, string> = { "Indépendant (société)": "Self-employed (company)", "Portage salarial": "Umbrella company", "Salarié en poste": "Currently employed", "En recherche / fin de contrat": "Looking / end of contract", Autre: "Other" };
 const TJM = [...Array.from({ length: 9 }, (_, i) => `${(600 + i * 100).toLocaleString("fr-FR").replace(/\u202f|\s/g, " ")} à ${(700 + i * 100).toLocaleString("fr-FR").replace(/\u202f|\s/g, " ")} €`), "Plus de 1 500 €", "À discuter"];
@@ -56,17 +57,20 @@ export default function JoinForm({ lang }: { lang: Lang }) {
     if (missing.length) return show({ kind: "error", text: (fr ? "Merci de compléter : " : "Please complete: ") + missing.join(", ") + "." });
 
     const payload = { type: "candidature", name, email, phone: rawPhone, profile: get("profile"), profile_other: get("profile_other"),
-      daily_rate: get("daily_rate"), availability: get("availability"), status: get("status"), summary: get("summary"), profile_url: url, consent: true, website: get("website"),
+      daily_rate: get("daily_rate"), availability: get("availability"), status: get("status"), summary: get("summary"), profile_url: url, consent: true, website: get("website"), turnstile: "",
       cv: undefined as undefined | { type: string; data: string } };
     setSending(true);
     try {
       if (file) payload.cv = { type: file.type, data: await toBase64(file) };
+      payload.turnstile = await getTurnstileToken("candidature");
       const res = await fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       if (res.ok) {
         (e.target as HTMLFormElement).reset(); setProfile("");
         show({ kind: "ok", text: fr ? `Merci ${firstName(name)}, votre profil a bien été reçu. Nous revenons vers vous si une mission correspond.` : `Thank you ${firstName(name)}, your profile has been received. We will be in touch if an assignment matches.` });
       } else if (res.status === 429) {
         show({ kind: "error", text: fr ? "Trop de demandes depuis votre connexion. Merci de réessayer dans une heure." : "Too many requests. Please try again in an hour." });
+      } else if (res.status === 403) {
+        show({ kind: "error", text: fr ? "La vérification anti-robot a échoué. Merci de recharger la page et de réessayer." : "The anti-bot check failed. Please reload the page and try again." });
       } else if (res.status === 422) {
         show({ kind: "error", text: fr ? "Certains champs ne sont pas valides. Merci de les vérifier." : "Some fields are not valid. Please check them." });
       } else { throw new Error("server"); }
