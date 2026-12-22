@@ -170,6 +170,13 @@ export default function OctopusLineConseil() {
         .marche-tag { position:absolute; top:-11px; left:10px; background:#fff; color:#000; font-size:0.6rem; font-weight:900; padding:2px 6px; border-radius:4px; }
         .marche-res { scroll-margin-top:90px; margin-top:1.4rem; display:grid; grid-template-columns:1.5fr 1fr; gap:1.4rem; background:rgba(111,211,189,0.06); border:1px solid rgba(111,211,189,0.35); border-radius:14px; padding:1.4rem 1.5rem; }
         .marche-o { font-size:0.68rem; color:hsl(var(--h),70%,62%); font-weight:700; margin-top:6px; }
+        .rdv-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+        .faq-item { border-top:1px solid rgba(255,255,255,0.08); padding:0.2rem 0; }
+        .faq-item summary { cursor:pointer; list-style:none; padding:0.9rem 0; font-weight:800; color:#fff; display:flex; justify-content:space-between; gap:1rem; }
+        .faq-item summary::after { content:"+"; color:#6fd3bd; font-weight:900; }
+        .faq-item[open] summary::after { content:"–"; }
+        .faq-item summary::-webkit-details-marker { display:none; }
+        .faq-item p { color:rgba(255,255,255,0.65); line-height:1.65; margin:0 0 1rem; max-width:860px; }
         .engagements-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
         @media(max-width:1100px) and (min-width:769px){ .marches { grid-template-columns:repeat(4,minmax(0,1fr)); } .marche { margin-top:0; } }
 
@@ -213,6 +220,7 @@ export default function OctopusLineConseil() {
           .situations-grid, .specialiste-grid, .offres-grid { grid-template-columns:1fr; }
           .bascule-grid { grid-template-columns:1fr; }
           .marches { grid-template-columns:1fr; min-height:0; }
+          .rdv-grid { grid-template-columns:1fr 1fr; }
           .marche { margin-top:0; min-height:0; width:100%; }
           .marche-res { grid-template-columns:1fr; }
           .marches { display:flex; flex-direction:column; gap:8px; }
@@ -1122,9 +1130,40 @@ export default function OctopusLineConseil() {
               </div>
             ))}
           </div>
-          <div className="reveal" style={{display:"flex",flexWrap:"wrap",gap:"0.6rem",alignItems:"center",justifyContent:"center",marginTop:"1.6rem",color:"rgba(255,255,255,0.7)",fontSize:"0.9rem"}}>
-            {(lang==="fr"?["1. Échange de 30 minutes","2. Proposition écrite sous 48 h","3. Lettre de mission : périmètre, objectifs, durée"]:["1. 30-minute call","2. Written proposal within 48h","3. Engagement letter: scope, objectives, duration"]).map((t,k,a)=>(
-              <span key={t} style={{display:"inline-flex",alignItems:"center",gap:"0.6rem"}}><span style={{border:"1px solid rgba(111,211,189,0.35)",borderRadius:"999px",padding:"6px 14px"}}>{t}</span>{k<a.length-1 && <span style={{color:"#6fd3bd"}}>→</span>}</span>
+          <div className="reveal" style={{marginTop:"2.2rem"}}>
+            <h3 style={{fontSize:"1.3rem",fontWeight:900,color:"#fff",margin:"0 0 0.4rem"}}>{lang==="fr"?"Notre premier rendez-vous : ":"Our first meeting: "}<span style={{color:"#6fd3bd"}}>{lang==="fr"?"30 minutes utiles":"30 useful minutes"}</span></h3>
+            <p style={{color:"rgba(255,255,255,0.6)",margin:"0 0 1.1rem",lineHeight:1.6}}>{lang==="fr"?"Vous cherchez à régler une situation, pas à recruter. Nous partons de votre problème, avec vos mots.":"You want to solve a situation, not to hire. We start from your problem, in your words."}</p>
+            <div className="rdv-grid">
+              {(lang==="fr"?[["1","Votre situation","Nous reformulons vos enjeux et vos objectifs, pour vérifier que nous avons bien compris."],["2","Ce que nous avons déjà vécu","Les expériences qui ressemblent à votre contexte : taille, secteur, actionnariat, urgence."],["3","Notre valeur ajoutée","Premières pistes concrètes, risques à surveiller, plan des 30 premiers jours."],["4","Vos questions, puis la suite","Proposition écrite sous 48 h, puis lettre de mission : périmètre, objectifs, durée."]]:[["1","Your situation","We restate your challenges and objectives to check we have understood."],["2","What we have already done","The experiences that match your context: size, sector, ownership, urgency."],["3","Our added value","First concrete options, risks to watch, a 30-day plan."],["4","Your questions, then next steps","Written proposal within 48h, then an engagement letter: scope, objectives, duration."]]).map(([n,t,d])=>(
+                <div key={n} style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(111,211,189,0.25)",borderRadius:"12px",padding:"1rem 1.1rem"}}>
+                  <div style={{width:"34px",height:"34px",borderRadius:"50%",background:"#00ffd5",color:"#020817",fontWeight:900,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:"0.6rem"}}>{n}</div>
+                  <div style={{fontWeight:800,color:"#fff",marginBottom:"0.35rem"}}>{t}</div>
+                  <div style={{color:"rgba(255,255,255,0.6)",fontSize:"0.88rem",lineHeight:1.55}}>{d}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="reveal" style={{marginTop:"2.6rem"}}>
+            <h3 style={{fontSize:"1.3rem",fontWeight:900,color:"#fff",margin:"0 0 1rem"}}>{lang==="fr"?"Questions fréquentes":"Frequently asked questions"}</h3>
+            {(lang==="fr"?[
+              ["Pourquoi un manager de transition plutôt qu'un recrutement ?","Un recrutement de DSI prend souvent trois à six mois. Nous démarrons sous une à deux semaines, avec une expérience déjà éprouvée, des objectifs et une durée fixés dès le départ, sans engagement long."],
+              ["Qu'est-ce qui vous distingue d'un cabinet généraliste ?","Nous sommes spécialisés DSI, IA et cybersécurité. L'associé qui vous rencontre est celui qui intervient, ou qui pilote l'expert de notre réseau mobilisé pour vous."],
+              ["Que se passe-t-il pendant les 30 premiers jours ?","Immersion sur site, entretiens avec l'IT et les métiers, premières actions visibles, puis une feuille de route restituée en comité de direction."],
+              ["Comment la mission est-elle contractualisée ?","Au jour ou au forfait. Après notre premier échange, vous recevez une proposition écrite sous 48 h, puis une lettre de mission qui fixe le périmètre, les objectifs et la durée."],
+              ["Comment la mission se termine-t-elle ?","La passation se prépare dès le premier jour. Nous pouvons accompagner le recrutement de votre successeur, pour ne laisser aucune dépendance."],
+              ["Et la confidentialité ?","Totale. Nous signons un accord de confidentialité dès le premier échange si vous le souhaitez, et nos références restent anonymes."]
+            ]:[
+              ["Why an interim manager rather than a hire?","Hiring a CIO often takes three to six months. We start within one to two weeks, with proven experience, objectives and duration set from day one, and no long-term commitment."],
+              ["What sets you apart from a generalist firm?","We specialise in IT, AI and cybersecurity. The partner you meet is the one who delivers, or who steers the expert from our network assigned to you."],
+              ["What happens in the first 30 days?","On-site immersion, interviews with IT and business units, first visible actions, then a roadmap presented to the executive committee."],
+              ["How is the engagement contracted?","Daily rate or fixed price. After our first call, you receive a written proposal within 48h, then an engagement letter setting scope, objectives and duration."],
+              ["How does the engagement end?","Handover is prepared from day one. We can support the hiring of your successor, so no dependency is left behind."],
+              ["What about confidentiality?","Complete. We sign a non-disclosure agreement from the first conversation if you wish, and our references stay anonymous."]
+            ]).map(([q,a])=>(
+              <details key={q} className="faq-item">
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
             ))}
           </div>
         </div>
