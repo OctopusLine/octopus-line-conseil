@@ -16,7 +16,7 @@ input{min-height:48px;width:100%;border:2px solid var(--line);border-radius:12px
 label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="top"><div class="wrap"><h1 id="titre">Quiz logiciels métiers</h1><p id="sous" style="margin:0">Choisissez votre jeu. Vos réponses restent sur votre téléphone, sauf si vous choisissez de les envoyer.</p></div></header>
+<header class="top"><div class="wrap"><h1 id="titre">Quiz logiciels métiers</h1><p id="sous" style="margin:0">Choisissez votre jeu. Vos réponses restent sur votre téléphone, sauf si vous les envoyez.</p></div></header>
 <main><div class="wrap" id="app" aria-live="polite">
 <style>
 .jeux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:22px 0}
@@ -73,6 +73,12 @@ ia:{t:'IA : vrai ou faux ?',d:'8 affirmations à démêler',c:C[2],q:[
  V("Un agent IA peut agir sans aucun contrôle humain.",0,"Il faut des droits limités, des contrôles et une personne responsable."),
  V("L'IA peut jouer un client difficile pour vous entraîner.",1,"C'est un bon exercice avant un rendez-vous. Trois demandes sont dans votre dossier."),
  V("Un mail préparé par l'IA peut partir sans relecture.",0,"Vous signez, donc vous relisez.")]},
+choix:{t:'Choisir une solution',d:'5 questions pour penser comme un client',c:C[2],q:[
+ M("Un client choisit d'abord la solution :",[1],"Le besoin passe avant le prix et le nombre de fonctions.",["la plus riche en fonctions","qui répond à son besoin","la moins chère"]),
+ M("Avec un logiciel SaaS, le client paie surtout :",[0],"Il paie un abonnement, et l'éditeur gère les serveurs.",["un abonnement","un achat unique","des serveurs"]),
+ M("Le coût que les entreprises oublient souvent :",[2],"Trier et corriger les données prend du temps. La formation est souvent oubliée aussi.",["le prix des licences","le prix affiché sur le devis","la reprise des données"]),
+ M("Pour échanger sans attendre, deux logiciels utilisent :",[0],"L'API permet un échange direct. Un fichier envoyé la nuit donne des données en retard.",["une API","un fichier envoyé la nuit","un tableau imprimé"]),
+ M("Avant de démarrer un nouvel ERP, il faut :",[1],"Tennant a perdu environ trois semaines de commandes après son démarrage.",["supprimer l'ancien système","tester avec de vraies commandes","former les équipes plus tard"])]},
 final:{t:'Quiz final',d:'10 questions pour mesurer vos progrès',c:C[3],q:[
  M("Un client saisit ses commandes dans deux logiciels. Il a besoin de :",[1],"Relier les logiciels évite la double saisie.",["un nouveau site","relier ses logiciels","plus de serveurs"]),
  M("Pour suivre la production en atelier :",[0],"Le MES suit les machines et les pièces.",["un MES","un CMS","un CRM"]),
@@ -94,20 +100,24 @@ const appareil=()=>{if(!S.id){try{S.id=crypto.randomUUID()}catch{S.id='10000000-
 const resultats=()=>{const fini=k=>jeu(k).r.length===JEUX[k].q.length,sc=k=>fini(k)?note(k):null,
   rat=k=>fini(k)?JEUX[k].q.map((q,i)=>q.b.includes(jeu(k).r[i])?0:i+1).filter(Boolean):null;
  const r=[0,1,2].map(o=>S.notes.every(l=>l[o])?CR.reduce((s,c,i)=>s+c[1]*S.notes[i][o],0):null),m=Math.max(...r.map(v=>v??-1));
- return {type:'quiz',quiz:'ibm634',appareil:appareil(),equipe:S.eq,depart:sc('depart'),mystere:sc('mystere'),ia:sc('ia'),final:sc('final'),
-  ratees:{depart:rat('depart'),mystere:rat('mystere'),ia:rat('ia'),final:rat('final')},
+ return {type:'quiz',quiz:'ibm634',appareil:appareil(),equipe:S.eq,depart:sc('depart'),mystere:sc('mystere'),ia:sc('ia'),choix:sc('choix'),final:sc('final'),
+  ratees:{depart:rat('depart'),mystere:rat('mystere'),ia:rat('ia'),choix:rat('choix'),final:rat('final')},
   defi_offre:r.every(v=>v!=null)?'ABC'[r.indexOf(m)]:null,defi_couts:S.couts.some(c=>c)?OF.filter((o,i)=>nb(String(S.couts[i]).replace(/[\s.]/g,''))===o[1]).length:null,consent:true}};
+const TS_KEY='0x4AAAAAAG9wZxb_6CF3IFCL';let tsLoad=null;
+const jeton=()=>new Promise((ok,ko)=>{const go=()=>{const el=document.createElement('div');el.style.cssText='position:fixed;right:8px;bottom:8px;z-index:9';document.body.append(el);let id;const fin=()=>{try{id&&turnstile.remove(id)}catch{}el.remove()};const t=setTimeout(()=>{fin();ko()},20000);
+ id=turnstile.render(el,{sitekey:TS_KEY,action:'quiz',callback:v=>{clearTimeout(t);fin();ok(v)},'error-callback':()=>{clearTimeout(t);fin();ko()}})};
+ if(window.turnstile)return go();tsLoad??=new Promise((a,b)=>{const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.onload=a;sc.onerror=()=>{tsLoad=null;b()};document.head.append(sc)});tsLoad.then(go,ko)});
 const code=()=>appareil().slice(0,8).toUpperCase();
 const envoiHTML=()=>`<div class="avis" style="margin-top:22px"><b>Envoyer mes résultats au formateur</b>${S.envoye?`<p>Résultats envoyés${S.envoye!==true?' le '+esc(S.envoye):''}. Vous pouvez les renvoyer après un nouveau jeu.</p>`:''}
- <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0"><input type="checkbox" id="ok" style="width:24px;min-height:24px;margin-top:2px;flex:none"><span>J'accepte que mon équipe et mes résultats soient transmis au formateur, sans mon prénom, pour un bilan de la classe. Tout est supprimé au plus tard le 28 février 2027.</span></label>
- <p style="font-size:14px;margin:0 0 12px">Résultats reçus par Octopus Line Conseil, pour un bilan anonyme de la classe. Conservés jusqu'au 28 février 2027 au plus tard. Pour les faire supprimer, donnez le code affiché après l'envoi. <a href="/mentions-legales" style="color:inherit">Mentions légales</a></p>
- <button class="go" id="envoi" style="width:100%">Envoyer mes résultats</button><p id="envoi-msg" role="status" style="margin:10px 0 0"></p>${S.envoye?`<p style="margin:8px 0 0">Votre code de suppression : <b style="font-size:20px;letter-spacing:1px">${esc(code())}</b></p>`:''}</div>`;
+ <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0"><input type="checkbox" id="ok" style="width:24px;min-height:24px;margin-top:2px;flex:none"><span>J'accepte que mon équipe et mes résultats soient transmis, sans mon nom, pour la moyenne de la classe.</span></label>
+ <p style="font-size:14px;margin:0 0 12px">Reçus par Octopus Line Conseil, supprimés au plus tard le 28 février 2027. Pour les faire supprimer avant, donnez le code affiché après l'envoi. <a href="/mentions-legales" style="color:inherit">Mentions légales</a></p>
+ <button class="go" id="envoi" style="width:100%">Envoyer mes résultats</button><p id="envoi-msg" role="status" style="margin:10px 0 0"></p>${S.envoye?`<p style="margin:8px 0 0">Votre code : <b style="font-size:20px;letter-spacing:1px">${esc(code())}</b></p>`:''}</div>`;
 const bindEnvoi=()=>{const b=$('envoi');if(!b)return;b.onclick=async()=>{const m=$('envoi-msg');
  if(!$('ok').checked){m.textContent='Cochez la case pour accepter l\'envoi.';return}
  b.disabled=true;m.textContent='Envoi…';
- try{const r=await fetch(ENVOI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(resultats())});
-  if(r.ok){S.envoye=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});save();m.innerHTML='Merci, vos résultats sont envoyés.<br>Votre code de suppression : <b style="font-size:20px;letter-spacing:1px">'+esc(code())+'</b>. Notez-le si vous souhaitez un jour les faire supprimer.'}
-  else m.textContent=r.status===429?'Trop d\'envois depuis ce réseau. Réessayez dans quelques minutes.':'L\'envoi n\'a pas abouti. Réessayez ou montrez votre écran au formateur.'}
+ try{let tj='';try{tj=await jeton()}catch{}const r=await fetch(ENVOI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...resultats(),turnstile:tj})});
+  if(r.ok){S.envoye=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});save();m.innerHTML='Merci, vos résultats sont envoyés.<br>Votre code : <b style="font-size:20px;letter-spacing:1px">'+esc(code())+'</b><br><small>Notez-le si vous souhaitez un jour les faire supprimer.</small>'}
+  else m.textContent=r.status===403?'La vérification anti-robot a échoué. Réessayez ou montrez votre écran au formateur.':r.status===429?'Trop d\'envois depuis ce réseau. Réessayez dans quelques minutes.':'L\'envoi n\'a pas abouti. Réessayez ou montrez votre écran au formateur.'}
  catch{m.textContent='Pas de connexion. Réessayez ou montrez votre écran au formateur.'}
  b.disabled=false}};
 
@@ -116,8 +126,8 @@ const tete=(t,s)=>{$('titre').textContent=t;$('sous').textContent=s;scrollTo(0,0
 const aller=h=>{if(location.hash.slice(1)===h)vue();else location.hash=h};
 const retour='<button class="alt" data-go="accueil" id="b-retour">Tous les jeux</button>';
 const put=h=>{const st=app.querySelector('style');app.innerHTML='';app.append(st);app.insertAdjacentHTML('beforeend',h)};
-function accueil(){tete('Quiz logiciels métiers','Choisissez votre jeu. Vos réponses restent sur votre téléphone, sauf si vous choisissez de les envoyer.');
- put(`<div class="duo"><label>Prénom<input id="nom" autocomplete="off" maxlength="30" value="${esc(S.nom)}"></label><label>Équipe<input id="eq" autocomplete="off" maxlength="30" value="${esc(S.eq)}"></label></div>
+function accueil(){tete('Quiz logiciels métiers','Choisissez votre jeu. Vos réponses restent sur votre téléphone, sauf si vous les envoyez.');
+ put(`<div class="duo"><label>Surnom <span style="font-weight:400;font-size:13px">(pas votre vrai nom)</span><input id="nom" autocomplete="off" maxlength="30" placeholder="Pas votre vrai nom" value="${esc(S.nom)}"></label><label>Équipe<input id="eq" autocomplete="off" maxlength="30" value="${esc(S.eq)}"></label></div>
  <div class="jeux">${Object.entries(JEUX).map(([k,j])=>{const g=jeu(k),n=j.q.length;return `<button class="jeu" id="j-${k}" data-go="${k}" style="background:${j.c}"><b>${j.t}</b><span>${g.r.length===n?`Terminé : ${note(k)} sur ${n}`:g.r.length?`En cours : question ${g.r.length+1}`:j.d}</span></button>`}).join('')}
  <button class="jeu" id="j-defi" data-go="defi" style="background:#00143f;border:2px solid var(--gold)"><b>Le défi Cimalta</b><span>Comparer trois offres en équipe</span></button></div>${Object.keys(JEUX).some(k=>jeu(k).r.length)?envoiHTML():''}`);
  $('nom').oninput=e=>{S.nom=e.target.value;save()};$('eq').oninput=e=>{S.eq=e.target.value;save()};bindEnvoi()}
@@ -149,7 +159,20 @@ function anim(){tete('Le classement des équipes','Réservé au formateur. Les n
  const pod=()=>{const l=S.teams.map((t,i)=>[t[0]||'Équipe '+(i+1),nb(t[1])]).filter(t=>t[1]!=null).map(t=>[t[0],Math.min(20,t[1])]).sort((a,b)=>b[1]-a[1]);$('pod').innerHTML=l.length?l.map(t=>`<div class="pod p"><i style="width:${t[1]*5}%"></i><span>${l.filter(u=>u[1]>t[1]).length+1}. ${esc(t[0])}</span><span>${String(t[1]).replace('.',',')}/20</span></div>`).join(''):'<p>Entrez une première note pour lancer le classement.</p>'};
  S.teams.forEach((t,i)=>{$('e'+i).oninput=e=>{t[0]=e.target.value;save();pod()};$('p'+i).oninput=e=>{t[1]=e.target.value;save();pod()}});
  $('plus').onclick=()=>{if(S.teams.length<10)S.teams.push(['','']);save();anim()};$('raz').onclick=()=>{S.teams=Array.from({length:5},()=>['','']);save();anim()};pod()}
-function vue(){const h=location.hash.slice(1);JEUX[h]?quiz(h):h==='defi'?defi():h==='animateur'?anim():accueil()}
+let classeTimer=null;
+const QL={depart:'Quiz de départ',mystere:'Logiciel mystère',ia:'IA vrai ou faux',choix:'Choisir une solution',final:'Quiz final'};
+function classe(){tete('La moyenne de la classe','En direct, sans aucun nom. Actualisation toutes les 5 secondes.');
+ put(`<style>.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:8px 0 26px}.big div{background:var(--soft);border-radius:20px;padding:22px;text-align:center}.big strong{display:block;font-size:clamp(56px,11vw,120px);line-height:1;font-weight:800}.big span{font-size:clamp(17px,2.2vw,24px);font-weight:600}.big .or{background:var(--gold);color:#00143f}.qr{font-size:clamp(18px,2.4vw,26px);background:var(--soft);border-radius:14px;padding:14px 18px;margin-bottom:12px}.qr b{color:var(--ko)}</style><div id="cl"><p style="font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;margin:40px 0">Chargement…</p></div><div class="rang">${retour}</div>`);
+ const maj=async()=>{const z=$('cl');if(!z)return;try{const r=await fetch(ENVOI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'quiz_classe',quiz:'ibm634'})});const d=await r.json();if(!$('cl'))return;
+  if(!r.ok||!d.ok){z.innerHTML='<p style="font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;margin:40px 0">Résultats momentanément indisponibles</p>';return}
+  if(!d.assez){z.innerHTML='<p style="font-size:clamp(28px,4vw,48px);font-weight:800;text-align:center;margin:50px 0">En attente des résultats</p>';return}
+  const f=v=>v==null?'–':String(v).replace('.',','),pg=d.progression;
+  z.innerHTML=`<div class="big"><div><strong>${f(d.depart.moyenne)}</strong><span>Quiz de départ, sur 10</span></div><div class="or"><strong>${f(d.final.moyenne)}</strong><span>Quiz final, sur 10</span></div><div><strong>${d.participants}</strong><span>participants</span></div></div>
+  <div class="avis" style="font-size:clamp(18px,2.4vw,26px)"><b style="font-size:inherit">Progression : ${pg.gain==null?'–':(pg.gain>0?'+':'')+f(pg.gain)+' point'+(Math.abs(pg.gain)>=2?'s':'')}</b><p>${pg.gain==null?`En attente : ${pg.telephones} téléphone${pg.telephones>1?'s':''} sur ${d.min} nécessaires ont fait les deux quiz`:`de ${f(pg.depart)} à ${f(pg.final)} sur 10, calculée sur ${pg.telephones} téléphone${pg.telephones>1?'s':''} ayant fait les deux quiz`}.</p></div>
+  ${d.top.length?`<h2 style="margin-top:26px">Les 3 questions les plus ratées</h2>${d.top.map(t=>{const q=JEUX[t.jeu]?.q[t.question-1];return `<div class="qr"><b>${t.ratees}×</b> ${esc(QL[t.jeu]||t.jeu)}, question ${t.question}${q?' : '+esc(q.q):''}</div>`}).join('')}`:''}`}
+ catch{const z2=$('cl');if(z2)z2.innerHTML='<p style="font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;margin:40px 0">Pas de connexion, nouvel essai dans 5 secondes</p>'}};
+ maj();classeTimer=setInterval(()=>{if(location.hash!=='#classe'){clearInterval(classeTimer);classeTimer=null;return}maj()},5000)}
+function vue(){if(classeTimer){clearInterval(classeTimer);classeTimer=null}const h=location.hash.slice(1);JEUX[h]?quiz(h):h==='defi'?defi():h==='animateur'?anim():h==='classe'?classe():accueil()}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)aller(b.dataset.go)});addEventListener('hashchange',vue);
 const start=d=>{try{const o=JSON.parse(localStorage.getItem(K));if(o)S={...S,...o}}catch{}if(d&&d.jeux)S={...S,...d};vue()};
 window.claude?.hot?.snapshot(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
