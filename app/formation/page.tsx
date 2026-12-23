@@ -116,14 +116,15 @@ export default function Formation() {
           <p style={{ color: C.txt, margin: "0 0 1.1rem", fontSize: "0.95rem" }}>Trois sujets qui font réagir, traités pendant la matinée.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem" }}>
             {[
-              { t: "Intelligence artificielle", c: "85 %", l: "des 18-24 ans ont déjà utilisé l'IA générative", s: "Et au travail ? Trois règles pour s'en servir sans risque." },
-              { t: "Cybersécurité", c: "2 jours", l: "sans logiciel de gestion après une cyberattaque", s: "Un cas français récent, puis un quiz." },
-              { t: "Green IT et conformité", c: "4,4 %", l: "de l'empreinte carbone de la France vient du numérique", s: "RGPD, RSE, loi cyber : ce que l'acheteur va vérifier." },
+              { t: "Intelligence artificielle", img: "/formation/actu-ia.jpg", alt: "Extrait du support : l'IA est déjà dans votre journée, six exemples dessinés", c: "85 %", l: "des 18-24 ans ont déjà utilisé l'IA générative", s: "Et au travail ? Trois règles pour s'en servir sans risque." },
+              { t: "Cybersécurité", img: "/formation/actu-cyber.jpg", alt: "Extrait du support : quand l'éditeur est attaqué, ses clients s'arrêtent", c: "2 jours", l: "sans logiciel de gestion après une cyberattaque", s: "Un cas français récent, puis un quiz." },
+              { t: "Green IT et conformité", img: "/formation/actu-green.jpg", alt: "Extrait du support : RGPD, conformité, RSE, ce que le client doit prouver", c: "4,4 %", l: "de l'empreinte carbone de la France vient du numérique", s: "RGPD, RSE, loi cyber : ce que l'acheteur va vérifier." },
             ].map((x) => (
               <div key={x.t} style={{ borderLeft: `3px solid ${C.vert}`, paddingLeft: "0.9rem" }}>
                 <div style={{ fontSize: "0.8rem", fontWeight: 700, color: C.vert, letterSpacing: "0.05em" }}>{x.t.toUpperCase()}</div>
                 <div style={{ fontSize: "1.8rem", fontWeight: 900, color: "#fff", margin: "0.2rem 0" }}>{x.c}</div>
-                <div style={{ color: "#fff", fontSize: "0.95rem", lineHeight: 1.5 }}>{x.l}</div>
+                <div style={{ color: "#fff", fontSize: "0.95rem", lineHeight: 1.5, minHeight: "3em" }}>{x.l}</div>
+                <img src={x.img} alt={x.alt} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: "8px", margin: "0.7rem 0 0.2rem", display: "block" }} />
                 <div style={{ color: C.txt, fontSize: "0.9rem", lineHeight: 1.5, marginTop: "0.4rem" }}>{x.s}</div>
               </div>
             ))}
