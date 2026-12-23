@@ -22,3 +22,4 @@ Pour revenir en arrière :
 | 22/12/2026 | (ce commit) | Quiz : coordonnées obligatoires avant de commencer (e-mail pro, téléphone, fonction, effectif), consentement décoché par défaut |
 | 23/12/2026 | (ce commit) | Anti-robot Cloudflare Turnstile (invisible) côté site sur quiz, contact et candidature ; inactif tant que TURNSTILE_SECRET_KEY n est pas réglée dans Supabase |
 | 23/12/2026 | (Supabase) | Fonction quick-worker redéployée avec Turnstile + secret TURNSTILE_SECRET_KEY réglé : anti-robot actif, test réel validé (fiche reçue 10 h 09). Retour arrière : supprimer le secret. |
+| 23/12/2026 | (ce commit) | Page /formation (lien pied de page) et quiz étudiants /quiz-ibm634/ (noindex), à retirer après le 31/01/2027 |
