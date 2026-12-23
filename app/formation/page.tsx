@@ -44,7 +44,7 @@ const ENTREPRISES = [
     titre: "Piloter le système d'information",
     format: "Une journée, trois ou quatre modules au choix",
     texte: "Le temps de recul de fin d'année : où en est la DSI, et ce qu'elle doit préparer avec les métiers.",
-    points: ["Maturité et organisation de la DSI", "Schéma directeur, portefeuille projets, gouvernance avec les métiers", "Développement, données, support aux utilisateurs, ERP", "IA et conduite du changement", "Cybersécurité : NIS 2, continuité, plan de réponse", "Green IT et engagements RSE"],
+    points: ["Maturité et organisation de la DSI", "Schéma directeur, portefeuille projets, gouvernance avec les métiers", "Développement, données, support aux utilisateurs, ERP", "IA et conduite du changement", "Cybersécurité : NIS2, continuité, plan de réponse", "Green IT et engagements RSE"],
   },
 ];
 

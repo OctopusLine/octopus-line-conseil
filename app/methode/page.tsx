@@ -196,7 +196,7 @@ export default function Methode() {
             Feuille de route, obsolescence, exigences réglementaires et aléas. Suivi de l&apos;engagé et du reste à engager, et mesure de la valeur créée.
           </Etape>
           <Etape n="SÉCURITÉ ET CONFORMITÉ" titre="Une politique posée, puis tenue">
-            Menaces et exigences (RGPD, NIS 2), niveau de maturité, gouvernance et feuille de route, formation des équipes, amélioration continue.
+            Menaces et exigences (RGPD, NIS2), niveau de maturité, gouvernance et feuille de route, formation des équipes, amélioration continue.
           </Etape>
         </div>
 

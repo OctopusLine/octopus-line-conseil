@@ -21,7 +21,7 @@ export default function Eventail() {
   };
   return (
     <div className="eventail" style={{ position: "relative", width: "420px", height: "280px", flexShrink: 0 }}>
-      <style>{`.offre{transition:box-shadow .3s,border-color .3s}.offre-choisie{border-color:var(--hl) !important;background:color-mix(in srgb,var(--hl) 12%,#071120) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--hl) 60%,transparent),0 0 44px color-mix(in srgb,var(--hl) 30%,transparent)}.eventail button:hover{transform:var(--r) translateY(-14px) !important}@media (max-width:640px){.eventail{transform:scale(.82);margin:-24px auto}}`}</style>
+      <style>{`.offre{transition:box-shadow .3s,border-color .3s}.offre-choisie{border-color:var(--hl) !important;background:color-mix(in srgb,var(--hl) 12%,#071120) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--hl) 60%,transparent),0 0 44px color-mix(in srgb,var(--hl) 30%,transparent)}.eventail button:hover{transform:var(--r) translateY(-14px) !important}@media (max-width:640px){.eventail{zoom:.78;margin:0 auto}}`}</style>
       {CARTES.map((k, i) => {
         const a = (i - (n - 1) / 2) * 16;
         const actif = choix === k.id;

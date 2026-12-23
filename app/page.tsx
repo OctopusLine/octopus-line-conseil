@@ -518,7 +518,7 @@ export default function OctopusLineConseil() {
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"2.5rem auto 0"}}>
           <div className="section-label" style={{marginBottom:"1rem"}}>{lang==="fr"?"DOMAINES D'INTERVENTION":"AREAS OF EXPERTISE"}</div>
           <div style={{display:"flex",flexWrap:"wrap",gap:"0.6rem"}}>
-            {(lang==="fr"?["Stratégie des systèmes d'information","Gouvernance des SI","Architecture et urbanisation du SI","Direction de programme","Transformation digitale","ERP et CRM : SAP S/4HANA, Microsoft Dynamics 365, Salesforce","E-commerce et portails : Magento, PIM, DAM, PLM","Data Platform et MDM","IA générative et agentique : assistants IA internes, agents IA, RAG, automatisation des processus","Cybersécurité et conformité : ISO 27001, NIS 2, RGPD, AI Act, PRA/PCA","Digital Workplace, infrastructures, cloud hybride et télécoms : Microsoft 365, Azure, datacenters, infogérance","Green IT et optimisation des coûts : virtualisation et consolidation, réemploi du matériel (postes, téléphones), économie circulaire, optimisation des espaces, démarches RSE (EcoVadis)"]
+            {(lang==="fr"?["Stratégie des systèmes d'information","Gouvernance des SI","Architecture et urbanisation du SI","Direction de programme","Transformation digitale","ERP et CRM : SAP S/4HANA, Microsoft Dynamics 365, Salesforce","E-commerce et portails : Magento, PIM, DAM, PLM","Data Platform et MDM","IA générative et agentique : assistants IA internes, agents IA, RAG, automatisation des processus","Cybersécurité et conformité : ISO 27001, NIS2, RGPD, AI Act, PRA/PCA","Digital Workplace, infrastructures, cloud hybride et télécoms : Microsoft 365, Azure, datacenters, infogérance","Green IT et optimisation des coûts : virtualisation et consolidation, réemploi du matériel (postes, téléphones), économie circulaire, optimisation des espaces, démarches RSE (EcoVadis)"]
             :["IT Strategy","IT Governance","Enterprise Architecture","Programme Management","Digital Transformation","ERP and CRM: SAP S/4HANA, Microsoft Dynamics 365, Salesforce","E-commerce and portals: Magento, PIM, DAM, PLM","Data Platform and MDM","Generative and agentic AI: in-house AI assistants, AI agents, RAG, process automation","Cybersecurity and compliance: ISO 27001, NIS 2, GDPR, AI Act, DRP/BCP","Digital Workplace, infrastructure, hybrid cloud and telecoms: Microsoft 365, Azure, data centres, managed services","Green IT and cost optimisation: virtualisation and consolidation, hardware reuse (laptops, phones), circular economy, office space optimisation, CSR programmes (EcoVadis)"]).map((d,i)=>(
               <span key={i} style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.8)",border:"1px solid rgba(111,211,189,0.25)",background:"rgba(111,211,189,0.05)",borderRadius:"999px",padding:"0.45rem 0.9rem",lineHeight:1.4}}>{d}</span>
             ))}
@@ -829,7 +829,7 @@ export default function OctopusLineConseil() {
             {v:"1-3 mois",l:"Diagnostic & audit"},
             {v:"12 mois",l:"Feuille de route"},
             {v:"CODIR/DG",l:"Niveau pilotage"},
-            {v:"+15-20%",l:"Productivité documentée"},
+            {v:"+15-20 %",l:"Productivité documentée"},
           ]:[
             {v:"1-3 months",l:"Assessment & audit"},
             {v:"12 months",l:"AI roadmap"},
@@ -924,7 +924,7 @@ export default function OctopusLineConseil() {
           </div>
         </div>
         <div className="reveal kpi-row" style={{maxWidth:"1280px",width:"100%",margin:"1.5rem auto 0",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:0,background:"rgba(255,107,107,0.04)",border:"1px solid rgba(255,107,107,0.12)",borderRadius:"12px",overflow:"hidden"}}>
-          {(lang==="fr"?[{v:"1-3 mois",l:"Diagnostic & audit"},{v:"NIS2 · DORA",l:"RGPD · AI Act"},{v:"6-18m",l:"Plan de conformité"},{v:"CODIR/DG",l:"Restitution"}]:[{v:"1-3 months",l:"Assessment & audit"},{v:"NIS2 · DORA",l:"GDPR · AI Act"},{v:"6-18m",l:"Compliance roadmap"},{v:"Board",l:"Debrief"}]).map((s,i,arr)=>(
+          {(lang==="fr"?[{v:"1-3 mois",l:"Diagnostic & audit"},{v:"NIS2 · DORA",l:"RGPD · AI Act"},{v:"6-18 mois",l:"Plan de conformité"},{v:"CODIR/DG",l:"Restitution"}]:[{v:"1-3 months",l:"Assessment & audit"},{v:"NIS2 · DORA",l:"GDPR · AI Act"},{v:"6-18m",l:"Compliance roadmap"},{v:"Board",l:"Debrief"}]).map((s,i,arr)=>(
             <div key={i} style={{padding:"1rem",textAlign:"center",borderRight:i<arr.length-1?"1px solid rgba(255,107,107,0.12)":"none"}}>
               <div style={{fontSize:"clamp(1rem,2.5vw,1.6rem)",fontWeight:900,color:"#ff6b6b",lineHeight:1}}>{s.v}</div>
               <div style={{fontSize:"clamp(0.5rem,1.2vw,0.62rem)",color:"rgba(255,255,255,0.3)",textTransform:"uppercase",letterSpacing:"0.04em",marginTop:"0.3rem"}}>{s.l}</div>
@@ -968,7 +968,7 @@ export default function OctopusLineConseil() {
         <div className="methode-grid reveal" style={{maxWidth:"1280px",margin:"0 auto"}}>
           <div>
             {(lang==="fr"?[
-              {w:"Semaine 1",t:"Immersion & Diagnostic flash",b:"100% sur site. Rencontres IT & métiers, cartographie des dépendances critiques, signaux faibles."},
+              {w:"Semaine 1",t:"Immersion & Diagnostic flash",b:"100 % sur site. Rencontres IT & métiers, cartographie des dépendances critiques, signaux faibles."},
               {w:"Semaines 2–3",t:"Stabilisation & Quick Wins",b:"Nous rassurons et remobilisons les équipes. Gains rapides visibles dès J+10. Priorisation urgence/importance."},
               {w:"Semaine 4",t:"Roadmap & Reporting COMEX/DG",b:"Plan d'action priorisé Valeur × Effort. Roadmap 6–24 mois livrée au COMEX/DG. Préparation de la succession dès J+1."}
             ]:[
@@ -988,7 +988,7 @@ export default function OctopusLineConseil() {
             <a href="/methode" style={{display:"inline-block",marginTop:"1.2rem",color:"#6fd3bd",fontWeight:700,fontSize:"0.9rem",textDecoration:"none"}}>{lang==="fr"?"La méthode détaillée : diagnostic, maturité de la DSI, pilotage →":"Detailed method (in French) →"}</a>
             <div style={{background:"rgba(111,211,189,0.05)",border:"1px solid rgba(111,211,189,0.15)",padding:"1.5rem",borderRadius:"8px",marginTop:"2rem"}}>
               <blockquote style={{fontSize:"0.95rem",fontStyle:"italic",color:"rgba(255,255,255,0.65)",lineHeight:1.8,marginBottom:"0.8rem"}}>
-                &ldquo;{lang==="fr"?"La DSI ne doit pas être un centre de coûts — c'est un levier de croissance. Notre réseau transforme votre SI en avantage concurrentiel mesurable.":"IT should not be a cost center — it's a growth lever. Our network transforms your IT into measurable competitive advantage."}&rdquo;
+                {lang==="fr"?"« ":"“"}{lang==="fr"?"La DSI ne doit pas être un centre de coûts — c'est un levier de croissance. Notre réseau transforme votre SI en avantage concurrentiel mesurable.":"IT should not be a cost center — it's a growth lever. Our network transforms your IT into measurable competitive advantage."}{lang==="fr"?" »":"”"}
               </blockquote>
               <div style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:600}}>— Octopus Line Conseil · {lang==="fr"?"Cabinet de Conseil & Management de Transition IT":"IT Consulting & Interim Management"}</div>
             </div>

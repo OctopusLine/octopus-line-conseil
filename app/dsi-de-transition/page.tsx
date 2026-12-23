@@ -33,7 +33,7 @@ const fr: Offer = {
   proof: [
     { ctx: "Assurance · 500 M€ à 1 Md€ · départ soudain du DSI", res: "DSI opérationnel à J+1, équipes stabilisées en 30 jours" },
     { ctx: "Énergies renouvelables · 50 à 100 M€ · crise COVID", res: "PRA déployé sous 48 h, continuité garantie" },
-    { ctx: "Groupe immobilier · 250 à 500 M€ · post-fusion", res: "4 ERP harmonisés, -30 % de délais de traitement" },
+    { ctx: "Groupe immobilier · 250 à 500 M€ · post-fusion", res: "Data Hub sur 4 ERP, -30 % de délais de traitement" },
   ],
 };
 
