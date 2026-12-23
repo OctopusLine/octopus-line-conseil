@@ -20,8 +20,8 @@ const OFFRES = [
     pour: "Direction générale et COMEX",
     titre: "Les enjeux de l'IT et de l'IA",
     format: "Une demi-journée",
-    texte: "Ce qu'un comité de direction doit savoir pour décider : où l'IA crée de la valeur, quels risques elle ajoute, et comment garder la main.",
-    points: ["IA : cas d'usage, gains réels, passage du pilote à la production", "Risques cyber : attaques récentes et leurs conséquences", "RGPD et règlement européen sur l'IA", "Gouvernance : qui décide, qui pilote, qui contrôle", "Conduite du changement : former et mettre à jour les équipes"],
+    texte: "Ce qu'un comité de direction doit savoir pour décider : faire du numérique un sujet de stratégie, porté par la direction et les métiers, pas seulement par la DSI. Où l'IA crée de la valeur, quels risques elle ajoute, et comment garder la main.",
+    points: ["Stratégie numérique et schéma directeur : aligner le SI sur la stratégie de l'entreprise", "IA : cas d'usage, gains réels, passage du pilote à la production", "Risques cyber : attaques récentes et leurs conséquences", "RGPD et règlement européen sur l'IA", "Gouvernance : qui décide, qui pilote, qui contrôle", "Conduite du changement : former et mettre à jour les équipes"],
   },
   {
     pour: "Directions des systèmes d'information",
