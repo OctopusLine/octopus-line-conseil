@@ -261,7 +261,7 @@ export default function OctopusLineConseil() {
             <a href="#transition" onClick={(e)=>{e.preventDefault();document.getElementById('transition')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"DSI DE TRANSITION":"INTERIM CIO"}</strong></a>
             <a href="#expertises" onClick={(e)=>{e.preventDefault();document.getElementById('expertises')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"EXPERTISES":"EXPERTISE"}</strong></a>
             <a href="#strategie" onClick={(e)=>{e.preventDefault();document.getElementById('strategie')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"SCHÉMA DIRECTEUR SI":"IT MASTER PLAN"}</strong></a>
-            <a href="#ai" onClick={(e)=>{e.preventDefault();document.getElementById('ai')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"IA & INNOVATION":"AI & INNOVATION"}</strong></a>
+            <a href="#ai" onClick={(e)=>{e.preventDefault();document.getElementById('ai')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"IA & DATA":"AI & DATA"}</strong></a>
             <a href="#cyber" onClick={(e)=>{e.preventDefault();document.getElementById('cyber')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"CYBERSÉCURITÉ":"CYBERSECURITY"}</strong></a>
             <a href="#methode" onClick={(e)=>{e.preventDefault();document.getElementById('methode')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"MÉTHODE":"METHOD"}</strong></a>
             <a href="/formation"><strong>FORMATION</strong></a>
@@ -288,7 +288,7 @@ export default function OctopusLineConseil() {
             ["situations",lang==="fr"?"Votre situation":"Your situation"],
             ["expertises",lang==="fr"?"Expertises":"Expertise"],
             ["strategie",lang==="fr"?"Schéma directeur SI":"IT master plan"],
-            ["ai",lang==="fr"?"IA & innovation":"AI & innovation"],
+            ["ai",lang==="fr"?"IA & data":"AI & data"],
             ["cyber",lang==="fr"?"Cybersécurité":"Cybersecurity"],
             ["methode",lang==="fr"?"Méthode & engagements":"Method & commitments"],
             ["contact","Contact"],
@@ -637,7 +637,7 @@ export default function OctopusLineConseil() {
             <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
-              <div>{lang==="fr"?"IA & INNOVATION":"AI & INNOVATION"}</div>
+              <div>{lang==="fr"?"IA & DATA":"AI & DATA"}</div>
             </div>
           </div>
           <h2 className="section-title">
