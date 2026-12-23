@@ -16,7 +16,7 @@ input{min-height:48px;width:100%;border:2px solid var(--line);border-radius:12px
 label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="top"><div class="wrap"><h1 id="titre">Quiz logiciels métiers</h1><p id="sous" style="margin:0">Choisissez votre jeu. Vos réponses restent sur votre téléphone.</p></div></header>
+<header class="top"><div class="wrap"><h1 id="titre">Quiz logiciels métiers</h1><p id="sous" style="margin:0">Choisissez votre jeu. Vos réponses restent sur votre téléphone, sauf si vous choisissez de les envoyer.</p></div></header>
 <main><div class="wrap" id="app" aria-live="polite">
 <style>
 .jeux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:22px 0}
@@ -90,19 +90,23 @@ let S={nom:'',eq:'',jeux:{},couts:['','',''],notes:CR.map(()=>['','','']),teams:
 const K='quiz-ibm634',save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 const jeu=k=>S.jeux[k]??={r:[],n:0};
 const ENVOI='https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker';
-const resultats=()=>{const sc=k=>{const g=jeu(k);return g.r.length===JEUX[k].q.length?note(k):null};
+const appareil=()=>{if(!S.id){try{S.id=crypto.randomUUID()}catch{S.id='10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16))}save()}return S.id};
+const resultats=()=>{const fini=k=>jeu(k).r.length===JEUX[k].q.length,sc=k=>fini(k)?note(k):null,
+  rat=k=>fini(k)?JEUX[k].q.map((q,i)=>q.b.includes(jeu(k).r[i])?0:i+1).filter(Boolean):null;
  const r=[0,1,2].map(o=>S.notes.every(l=>l[o])?CR.reduce((s,c,i)=>s+c[1]*S.notes[i][o],0):null),m=Math.max(...r.map(v=>v??-1));
- return {type:'quiz',quiz:'ibm634',prenom:S.nom,equipe:S.eq,depart:sc('depart'),mystere:sc('mystere'),ia:sc('ia'),final:sc('final'),
+ return {type:'quiz',quiz:'ibm634',appareil:appareil(),equipe:S.eq,depart:sc('depart'),mystere:sc('mystere'),ia:sc('ia'),final:sc('final'),
+  ratees:{depart:rat('depart'),mystere:rat('mystere'),ia:rat('ia'),final:rat('final')},
   defi_offre:r.every(v=>v!=null)?'ABC'[r.indexOf(m)]:null,defi_couts:S.couts.some(c=>c)?OF.filter((o,i)=>nb(String(S.couts[i]).replace(/[\s.]/g,''))===o[1]).length:null,consent:true}};
+const code=()=>appareil().slice(0,8).toUpperCase();
 const envoiHTML=()=>`<div class="avis" style="margin-top:22px"><b>Envoyer mes résultats au formateur</b>${S.envoye?`<p>Résultats envoyés${S.envoye!==true?' le '+esc(S.envoye):''}. Vous pouvez les renvoyer après un nouveau jeu.</p>`:''}
- <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0"><input type="checkbox" id="ok" style="width:24px;min-height:24px;margin-top:2px;flex:none"><span>J'accepte que mon prénom, mon équipe et mes scores soient transmis à mon formateur pour le suivi du cours. Rien d'autre n'est envoyé, et tout est supprimé au plus tard le 28 février 2027.</span></label>
- <button class="go" id="envoi" style="width:100%">Envoyer mes résultats</button><p id="envoi-msg" role="status" style="margin:10px 0 0"></p></div>`;
+ <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0"><input type="checkbox" id="ok" style="width:24px;min-height:24px;margin-top:2px;flex:none"><span>J'accepte que mon équipe et mes résultats soient transmis au formateur, sans mon prénom, pour un bilan de la classe. Tout est supprimé au plus tard le 28 février 2027.</span></label>
+ <p style="font-size:14px;margin:0 0 12px">Résultats reçus par Octopus Line Conseil, pour un bilan anonyme de la classe. Conservés jusqu'au 28 février 2027 au plus tard. Pour les faire supprimer, donnez le code affiché après l'envoi. <a href="/mentions-legales" style="color:inherit">Mentions légales</a></p>
+ <button class="go" id="envoi" style="width:100%">Envoyer mes résultats</button><p id="envoi-msg" role="status" style="margin:10px 0 0"></p>${S.envoye?`<p style="margin:8px 0 0">Votre code de suppression : <b style="font-size:20px;letter-spacing:1px">${esc(code())}</b></p>`:''}</div>`;
 const bindEnvoi=()=>{const b=$('envoi');if(!b)return;b.onclick=async()=>{const m=$('envoi-msg');
- if(!S.nom.trim()){m.textContent='Indiquez votre prénom sur la page d\'accueil du quiz.';return}
  if(!$('ok').checked){m.textContent='Cochez la case pour accepter l\'envoi.';return}
  b.disabled=true;m.textContent='Envoi…';
  try{const r=await fetch(ENVOI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(resultats())});
-  if(r.ok){S.envoye=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});save();m.textContent='Merci, vos résultats sont envoyés.'}
+  if(r.ok){S.envoye=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});save();m.innerHTML='Merci, vos résultats sont envoyés.<br>Votre code de suppression : <b style="font-size:20px;letter-spacing:1px">'+esc(code())+'</b>. Notez-le si vous souhaitez un jour les faire supprimer.'}
   else m.textContent=r.status===429?'Trop d\'envois depuis ce réseau. Réessayez dans quelques minutes.':'L\'envoi n\'a pas abouti. Réessayez ou montrez votre écran au formateur.'}
  catch{m.textContent='Pas de connexion. Réessayez ou montrez votre écran au formateur.'}
  b.disabled=false}};
@@ -112,7 +116,7 @@ const tete=(t,s)=>{$('titre').textContent=t;$('sous').textContent=s;scrollTo(0,0
 const aller=h=>{if(location.hash.slice(1)===h)vue();else location.hash=h};
 const retour='<button class="alt" data-go="accueil" id="b-retour">Tous les jeux</button>';
 const put=h=>{const st=app.querySelector('style');app.innerHTML='';app.append(st);app.insertAdjacentHTML('beforeend',h)};
-function accueil(){tete('Quiz logiciels métiers','Choisissez votre jeu. Vos réponses restent sur votre téléphone.');
+function accueil(){tete('Quiz logiciels métiers','Choisissez votre jeu. Vos réponses restent sur votre téléphone, sauf si vous choisissez de les envoyer.');
  put(`<div class="duo"><label>Prénom<input id="nom" autocomplete="off" maxlength="30" value="${esc(S.nom)}"></label><label>Équipe<input id="eq" autocomplete="off" maxlength="30" value="${esc(S.eq)}"></label></div>
  <div class="jeux">${Object.entries(JEUX).map(([k,j])=>{const g=jeu(k),n=j.q.length;return `<button class="jeu" id="j-${k}" data-go="${k}" style="background:${j.c}"><b>${j.t}</b><span>${g.r.length===n?`Terminé : ${note(k)} sur ${n}`:g.r.length?`En cours : question ${g.r.length+1}`:j.d}</span></button>`}).join('')}
  <button class="jeu" id="j-defi" data-go="defi" style="background:#00143f;border:2px solid var(--gold)"><b>Le défi Cimalta</b><span>Comparer trois offres en équipe</span></button></div>${Object.keys(JEUX).some(k=>jeu(k).r.length)?envoiHTML():''}`);
