@@ -95,6 +95,12 @@ export default function Formation() {
           <Eventail />
         </div>
 
+        <div aria-label="Trois sujets d'actualité dans toutes nos formations" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.8rem 1.4rem", border: `1px solid ${C.vert}`, borderRadius: "14px", padding: "1rem 1.4rem", margin: "0 0 2rem" }}>
+          <span style={{ fontWeight: 800, color: "#fff", fontSize: "1.05rem" }}>L&apos;actualité dans toutes nos formations</span>
+          {["Intelligence artificielle", "Cybersécurité", "Green IT"].map((t) => (
+            <span key={t} style={{ background: C.vert, color: "#0b1622", fontWeight: 700, borderRadius: "999px", padding: "0.35rem 0.9rem", fontSize: "0.95rem" }}>{t}</span>
+          ))}
+        </div>
 
         <Carte o={PHARE} phare id="f-ia" />
 
