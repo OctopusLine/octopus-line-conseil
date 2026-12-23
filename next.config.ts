@@ -12,7 +12,17 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      { source: "/quiz-ibm634/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
+  },
+  // Quiz étudiants (fichier statique public/quiz-ibm634/index.html), adresse fixe à cause des QR codes.
+  async rewrites() {
+    return [
+      { source: "/quiz-ibm634", destination: "/quiz-ibm634/index.html" },
+      { source: "/quiz-ibm634/", destination: "/quiz-ibm634/index.html" },
+    ];
   },
 };
 

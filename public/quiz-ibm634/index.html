@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Quiz logiciels métiers</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#080f22);--ink:light-dark(#00143f,#f1f4fb);--soft:light-dark(#eef1f6,#152040);--line:light-dark(#c3ccdd,#3a4a75);--gold:#e0bc5a;--navy:#00143f;--ok:light-dark(#0b7a4b,#53d79b);--ko:light-dark(#b3261e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,8vw,50px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}h2{font-size:clamp(25px,6vw,34px);line-height:1.15;margin:0 0 14px;font-weight:800;text-wrap:balance}p{margin:0 0 12px;max-width:65ch}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:48px;border:0;border-radius:12px;padding:12px 18px;font-weight:600}
+input{min-height:48px;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:17px}
+:focus-visible{outline:4px solid #3d8bff;outline-offset:2px}[hidden]{display:none!important}
+.top{background:var(--navy);color:#fff;padding:26px max(5vw,18px) 30px}.wrap{max-width:860px;margin:auto}main{padding:24px max(5vw,18px) 60px}
+.go{background:var(--gold);color:#00143f}.alt{background:var(--soft)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="top"><div class="wrap"><h1 id="titre">Quiz logiciels métiers</h1><p id="sous" style="margin:0">Choisissez votre jeu. Vos réponses restent sur votre téléphone.</p></div></header>
+<main><div class="wrap" id="app" aria-live="polite">
+<style>
+.jeux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:22px 0}
+.jeu{text-align:start;color:#fff;padding:20px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}.jeu b{font-size:22px;line-height:1.2}.jeu span{font-weight:400;font-size:15px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.barre{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:0 0 20px}.barre i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.rep{display:grid;gap:12px;margin:18px 0}.rep button{color:#fff;text-align:start;font-size:18px;padding:16px;display:flex;gap:12px;align-items:center}.rep b{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#00143f;display:grid;place-items:center}
+.rep button:disabled{opacity:.38;cursor:default}.rep button.bon,.rep button.choix{opacity:1}.rep .bon{outline:5px solid var(--ok);outline-offset:2px}.rep .faux{outline:5px solid var(--ko);outline-offset:2px}
+.avis{background:var(--soft);border-radius:14px;padding:16px 18px;margin-bottom:16px}.avis b{display:block;font-size:20px}.avis p{margin:4px 0 0}
+.score{background:var(--gold);color:#00143f;border-radius:20px;text-align:center;padding:26px 18px;margin-bottom:18px}.score strong{display:block;font-size:clamp(72px,24vw,130px);line-height:1;font-weight:800}.score small{font-size:17px}
+.rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.offre{background:var(--soft);border-radius:16px;padding:16px;margin-bottom:14px}.offre h3{margin:0 0 8px;font-size:20px}
+.crit{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-bottom:8px}.crit span{font-size:15px;line-height:1.25}.crit b{text-align:center}.crit select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px;font-size:17px}
+.total{background:var(--navy);color:#fff;border-radius:14px;padding:14px 10px}.total b{font-size:23px;color:var(--gold)}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;margin-bottom:10px}
+.pod{margin:0 0 9px;border-radius:12px;background:var(--soft);position:relative;overflow:hidden;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:600}.pod i{position:absolute;inset:0 auto 0 0;background:var(--gold)}.pod span{position:relative;overflow-wrap:anywhere}.pod.p{color:#00143f;background:#f3e4b8}
+</style>
+</div></main>
+<script>
+{
+const C=['#23508a','#8a2f5c','#0f6b62','#7a4a00'],$=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// q: question, r: réponses, b: bonne(s) réponse(s), e: explication
+const F=['ERP','CRM','BI'],M=(q,b,e,r=F)=>({q,r,b,e}),V=(q,v,e)=>({q,r:['Vrai','Faux'],b:[v?0:1],e});
+const JEUX={
+depart:{t:'Quiz de départ',d:'10 questions pour se tester',c:C[0],q:[
+ M("Un ERP sert d'abord à :",[0],"L'ERP réunit la gestion dans une base commune.",["réunir les activités de gestion","créer un site internet","envoyer des mails"]),
+ M("Un CRM aide à :",[1],"Le CRM garde la mémoire des prospects, des clients et des ventes.",["gérer les stocks","suivre la relation client","calculer la paie"]),
+ M("Un logiciel SaaS est :",[2],"On l'utilise en ligne et on paie un abonnement.",["gratuit","installé sur vos serveurs","utilisé en ligne, par abonnement"]),
+ M("La BI sert à :",[0],"La BI part des données et affiche des indicateurs utiles à la décision.",["transformer des données en indicateurs","protéger le réseau","recruter"]),
+ M("Une API permet de :",[1],"C'est la porte d'échange entre deux logiciels.",["imprimer","faire échanger deux logiciels","filmer une réunion"]),
+ M("ChatGPT et Claude sont :",[2],"Ils créent du texte à partir de votre demande.",["des ERP","des CRM","des assistants d'IA générative"]),
+ M("Un éditeur :",[0],"Il conçoit le logiciel et le vend.",["conçoit et vend un logiciel","forme les salariés du client","fabrique des ordinateurs"]),
+ M("Un intégrateur :",[1],"Il installe, adapte et relie le logiciel chez le client.",["héberge des sites","installe et adapte le logiciel chez le client","rédige les lois"]),
+ M("Le RGPD concerne :",[2],"Ce règlement européen protège les données personnelles.",["les brevets","les impôts","les données personnelles"]),
+ M("Un cahier des charges :",[0],"Il décrit le besoin du client. Il faut souvent le compléter par des questions.",["décrit le besoin du client","est une facture","est un contrat de travail"])]},
+mystere:{t:'Le logiciel mystère',d:'10 clients, 10 problèmes : quel logiciel ?',c:C[1],q:[
+ M("« Un commercial est parti avec tous ses contacts. »",[1],"Le CRM garde les contacts dans l'entreprise, même quand un vendeur s'en va."),
+ M("« Nous saisissons chaque commande deux fois. »",[0],"Avec un ERP, une commande saisie une fois sert à tous les services."),
+ M("« Le rapport des ventes arrive dix jours trop tard. »",[2],"La BI met les indicateurs à jour sans travail à la main."),
+ M("« Nous ne savons pas ce qu'il reste en stock. »",[0],"L'ERP suit le stock à chaque commande. Un WMS peut compléter pour un grand entrepôt."),
+ M("« Nos mails partent à tous les clients, sans tri. »",[1],"Le CRM permet de classer les clients et de cibler les envois."),
+ M("« Finance et ventes n'ont pas le même chiffre d'affaires. »",[0,2],"ERP et BI se défendent tous les deux. Le vrai sujet est de partager la même donnée."),
+ M("« Dans l'entrepôt, on cherche les cartons pendant des heures. »",[1],"Le WMS guide le préparateur vers le bon emplacement.",['CRM','WMS','SI RH']),
+ M("« Les demandes de congés se perdent dans les mails. »",[2],"Le SI RH gère congés, paie et recrutement.",['PLM','BI','SI RH']),
+ M("« Personne ne sait combien de pièces sortent de la machine. »",[0],"Le MES suit la production en atelier.",['MES','CMS','CRM']),
+ M("« Trois versions du plan de notre produit circulent. »",[1],"Le PLM garde la bonne version, de la conception à la fin de vie.",['WMS','PLM','CRM'])]},
+ia:{t:'IA : vrai ou faux ?',d:'8 affirmations à démêler',c:C[2],q:[
+ V("Une réponse bien écrite par une IA est toujours exacte.",0,"L'IA cherche une suite probable. Probable ne veut pas dire vrai."),
+ V("Préciser son rôle et le contexte améliore la réponse.",1,"Rôle, contexte, tâche et limite : quatre éléments qui changent tout."),
+ V("Une IA peut inventer une source.",1,"Vérifiez toujours les noms, les chiffres et les sources."),
+ V("On peut copier sa liste de clients dans n'importe quel assistant.",0,"Ce sont des données personnelles et confidentielles. Il faut un outil autorisé par l'entreprise."),
+ V("L'IA existe aussi dans les CRM, les ERP et la BI.",1,"Elle résume un échange, lit une facture ou crée un graphique."),
+ V("Un agent IA peut agir sans aucun contrôle humain.",0,"Il faut des droits limités, des contrôles et une personne responsable."),
+ V("L'IA peut jouer un client difficile pour vous entraîner.",1,"C'est un bon exercice avant un rendez-vous. Trois demandes sont dans votre dossier."),
+ V("Un mail préparé par l'IA peut partir sans relecture.",0,"Vous signez, donc vous relisez.")]},
+final:{t:'Quiz final',d:'10 questions pour mesurer vos progrès',c:C[3],q:[
+ M("Un client saisit ses commandes dans deux logiciels. Il a besoin de :",[1],"Relier les logiciels évite la double saisie.",["un nouveau site","relier ses logiciels","plus de serveurs"]),
+ M("Pour suivre la production en atelier :",[0],"Le MES suit les machines et les pièces.",["un MES","un CMS","un CRM"]),
+ M("« Best of breed » signifie :",[2],"On choisit le meilleur outil par domaine, puis on relie le tout.",["un seul logiciel","le moins cher","le meilleur outil par domaine, relié aux autres"]),
+ M("Le coût sur 5 ans comprend :",[1],"La licence n'est qu'une partie de la dépense.",["les licences seules","licences, mise en place, formation, support","le matériel seul"]),
+ M("Le principal point de vigilance du SaaS :",[0],"Il faut prévoir la sortie du contrat et la récupération des données.",["la dépendance au fournisseur","l'achat de serveurs","l'installation sur chaque poste"]),
+ M("Un signal de projet ERP :",[2],"Une date de fin de maintenance oblige le client à bouger.",["un nouveau logo","un salon","une fin de maintenance annoncée"]),
+ M("Avant d'envoyer un texte préparé par l'IA, il faut :",[1],"L'IA peut se tromper avec assurance.",["l'envoyer tel quel","vérifier chiffres, noms et sources","demander l'avis de l'IA"]),
+ M("Une cause fréquente d'échec :",[0],"Un logiciel non utilisé est un échec, même s'il fonctionne.",["des utilisateurs mal accompagnés","trop de formation","un besoin trop clair"]),
+ M("Dans un assistant IA non autorisé, ne jamais copier :",[2],"Ce sont des données personnelles et confidentielles.",["une question générale","un texte public","une liste de clients"]),
+ M("La première question à poser à un client :",[1],"Le besoin passe avant le prix.",["« Quel est votre budget ? »","« Quel problème voulez-vous résoudre ? »","« Quand signez-vous ? »"])]}};
+const CR=[['Réponse aux besoins',35],['Délai et risque',20],['Coût sur 5 ans',15],["Facilité d'utilisation",15],['Intégration et évolution',10],['Sécurité et hébergement',5]];
+const OF=[['A : CRM en ligne',282000,"Pensez à : abonnement de 45 personnes sur 60 mois, connecteurs sur 5 ans, mise en place, formation."],['B : ERP en ligne',500000,"Pensez à : abonnement de 70 personnes sur 60 mois, mise en place, reprise des données, formation."],['C : logiciel sur site',425000,"Pensez à : licence, maintenance sur 5 ans, mise en place, serveurs, formation."]];
+let S={nom:'',eq:'',jeux:{},couts:['','',''],notes:CR.map(()=>['','','']),teams:Array.from({length:5},()=>['',''])};
+const K='quiz-ibm634',save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+const jeu=k=>S.jeux[k]??={r:[],n:0};
+const note=k=>jeu(k).r.reduce((s,x,i)=>s+(JEUX[k].q[i].b.includes(x)?1:0),0);
+const tete=(t,s)=>{$('titre').textContent=t;$('sous').textContent=s;scrollTo(0,0)};
+const aller=h=>{if(location.hash.slice(1)===h)vue();else location.hash=h};
+const retour='<button class="alt" data-go="accueil" id="b-retour">Tous les jeux</button>';
+const put=h=>{const st=app.querySelector('style');app.innerHTML='';app.append(st);app.insertAdjacentHTML('beforeend',h)};
+function accueil(){tete('Quiz logiciels métiers','Choisissez votre jeu. Vos réponses restent sur votre téléphone.');
+ put(`<div class="duo"><label>Prénom<input id="nom" autocomplete="off" maxlength="30" value="${esc(S.nom)}"></label><label>Équipe<input id="eq" autocomplete="off" maxlength="30" value="${esc(S.eq)}"></label></div>
+ <div class="jeux">${Object.entries(JEUX).map(([k,j])=>{const g=jeu(k),n=j.q.length;return `<button class="jeu" id="j-${k}" data-go="${k}" style="background:${j.c}"><b>${j.t}</b><span>${g.r.length===n?`Terminé : ${note(k)} sur ${n}`:g.r.length?`En cours : question ${g.r.length+1}`:j.d}</span></button>`}).join('')}
+ <button class="jeu" id="j-defi" data-go="defi" style="background:#00143f;border:2px solid var(--gold)"><b>Le défi Cimalta</b><span>Comparer trois offres en équipe</span></button></div>`);
+ $('nom').oninput=e=>{S.nom=e.target.value;save()};$('eq').oninput=e=>{S.eq=e.target.value;save()}}
+function quiz(k){const j=JEUX[k],g=jeu(k),n=j.q.length;if(g.n>=n)return fin(k);
+ const q=j.q[g.n],x=g.r[g.n],fait=x!=null;tete(j.t,`Question ${g.n+1} sur ${n}`);
+ put(`<div class="barre"><i style="width:${(g.n+fait)/n*100}%"></i></div><h2>${q.q}</h2><div class="rep">${q.r.map((r,i)=>`<button id="r${i}" data-r="${i}" style="background:${C[i]}" ${fait?'disabled':''} class="${fait?(q.b.includes(i)?'bon ':'')+(i===x?'choix'+(q.b.includes(i)?'':' faux'):''):''}"><b>${'ABC'[i]}</b><span>${r}</span></button>`).join('')}</div>
+ ${fait?`<div class="avis"><b style="color:var(--${q.b.includes(x)?'ok':'ko'})">${q.b.includes(x)?'Bien vu !':'Pas cette fois'}</b><p>${q.e}</p></div><button class="go" id="suite" style="width:100%">${g.n+1<n?'Question suivante':'Voir mon score'}</button>`:''}`);
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{g.r[g.n]=+b.dataset.r;save();quiz(k);$('suite').focus({preventScroll:true});$('suite').scrollIntoView({block:'nearest'})});
+ if(fait)$('suite').onclick=()=>{g.n++;save();quiz(k)}}
+function fin(k){const j=JEUX[k],n=j.q.length,s=note(k),p=s/n,rate=j.q.map((q,i)=>[q,jeu(k).r[i]]).filter(([q,x])=>!q.b.includes(x));tete(j.t,'Terminé ! Montrez cet écran au formateur.');
+ let prog='';if(k==='final'&&jeu('depart').r.length===10)prog=`<p><b>Votre progression :</b> ${note('depart')} sur 10 ce matin, ${s} sur 10 maintenant.</p>`;
+ put(`<div class="score"><small>${esc([S.nom,S.eq&&'équipe '+S.eq].filter(Boolean).join(', ')||'Votre score')}</small><strong>${s}/${n}</strong><small>${p===1?'Sans faute, bravo !':p>=.7?'Très bon score':p>=.5?'Bonne base, encore un effort':'Relisez les points ci-dessous'}</small></div>${prog}
+ ${rate.length?`<h2>À revoir</h2>${rate.map(([q])=>`<div class="avis"><b style="font-size:17px">${q.q} ${q.b.map(i=>q.r[i]).join(' ou ')}</b><p>${q.e}</p></div>`).join('')}`:''}<div class="rang"><button class="go" id="again">Recommencer</button>${retour}</div>`);
+ $('again').onclick=()=>{S.jeux[k]={r:[],n:0};save();quiz(k)}}
+const nb=v=>{const n=parseFloat(String(v).replace(/[^\d,.]/g,'').replace(',','.'));return isNaN(n)?null:n};
+function defi(){tete('Le défi Cimalta','Calculez, notez, puis défendez votre choix. Les offres sont dans le dossier étudiant.');
+ put(`<h2>Combien coûte chaque offre sur 5 ans ?</h2>${OF.map((o,i)=>`<div class="offre"><h3>Offre ${o[0]}</h3><label>Coût total en euros<input id="c${i}" inputmode="numeric" autocomplete="off" value="${esc(S.couts[i])}"></label><p id="m${i}" role="status" style="margin:0"></p></div>`).join('')}<button class="go" id="verif">Vérifier mes calculs</button>
+ <h2 style="margin-top:36px">Notez chaque offre de 1 à 5</h2><p>1 = faible, 5 = excellent. La note finale tient compte du poids de chaque critère.</p>
+ <div class="crit"><span></span><b>A</b><b>B</b><b>C</b></div>${CR.map((c,i)=>`<div class="crit"><span><b>${c[0]}</b><br>${c[1]} %</span>${[0,1,2].map(o=>`<select id="n${i}${o}" aria-label="${c[0]}, offre ${'ABC'[o]}"><option value="">–</option>${[1,2,3,4,5].map(v=>`<option ${S.notes[i][o]==v?'selected':''}>${v}</option>`).join('')}</select>`).join('')}</div>`).join('')}
+ <div class="crit total"><span>Note sur 5</span><b id="t0"></b><b id="t1"></b><b id="t2"></b></div><p id="mieux" role="status" style="margin-top:14px"></p><div class="rang"><button class="alt" id="vider">Tout effacer</button>${retour}</div>`);
+ const tot=()=>{const r=[0,1,2].map(o=>S.notes.every(l=>l[o])?CR.reduce((s,c,i)=>s+c[1]*S.notes[i][o],0)/100:null);r.forEach((v,o)=>$('t'+o).textContent=v==null?'–':v.toFixed(2).replace('.',','));
+  const ok=r.every(v=>v!=null),m=Math.max(...r),w=[0,1,2].filter(o=>r[o]===m);$('mieux').textContent=!ok?'Complétez les 18 notes pour comparer les offres.':w.length>1?'Égalité ! À vous de trancher et de dire pourquoi.':`L'offre ${'ABC'[w[0]]} arrive en tête avec vos notes. Répond-elle aux deux priorités, dans le délai et le budget ?`};
+ OF.forEach((o,i)=>$('c'+i).oninput=e=>{S.couts[i]=e.target.value;$('m'+i).textContent='';save()});
+ $('verif').onclick=()=>OF.forEach((o,i)=>{const v=nb(S.couts[i].replace(/[\s.]/g,'')),m=$('m'+i);m.textContent=v==null?'Entrez votre résultat.':v===o[1]?'Exact !':'À revoir. '+o[2];m.style.color=v===o[1]?'var(--ok)':''});
+ CR.forEach((c,i)=>[0,1,2].forEach(o=>$(`n${i}${o}`).onchange=e=>{S.notes[i][o]=e.target.value;save();tot()}));
+ $('vider').onclick=()=>{S.couts=['','',''];S.notes=CR.map(()=>['','','']);save();defi()};tot()}
+function anim(){tete('Le classement des équipes','Réservé au formateur. Les notes restent sur cet appareil.');
+ put(`${S.teams.map((t,i)=>`<div class="eq"><input id="e${i}" aria-label="Nom de l'équipe ${i+1}" placeholder="Équipe ${i+1}" maxlength="30" value="${esc(t[0])}"><input id="p${i}" aria-label="Note sur 20 de l'équipe ${i+1}" placeholder="/ 20" inputmode="decimal" value="${esc(t[1])}"></div>`).join('')}<div class="rang" style="margin-bottom:28px"><button class="alt" id="plus">Ajouter une équipe</button><button class="alt" id="raz">Tout effacer</button></div><h2>Le podium</h2><div id="pod"></div><div class="rang">${retour}</div>`);
+ const pod=()=>{const l=S.teams.map((t,i)=>[t[0]||'Équipe '+(i+1),nb(t[1])]).filter(t=>t[1]!=null).map(t=>[t[0],Math.min(20,t[1])]).sort((a,b)=>b[1]-a[1]);$('pod').innerHTML=l.length?l.map(t=>`<div class="pod p"><i style="width:${t[1]*5}%"></i><span>${l.filter(u=>u[1]>t[1]).length+1}. ${esc(t[0])}</span><span>${String(t[1]).replace('.',',')}/20</span></div>`).join(''):'<p>Entrez une première note pour lancer le classement.</p>'};
+ S.teams.forEach((t,i)=>{$('e'+i).oninput=e=>{t[0]=e.target.value;save();pod()};$('p'+i).oninput=e=>{t[1]=e.target.value;save();pod()}});
+ $('plus').onclick=()=>{if(S.teams.length<10)S.teams.push(['','']);save();anim()};$('raz').onclick=()=>{S.teams=Array.from({length:5},()=>['','']);save();anim()};pod()}
+function vue(){const h=location.hash.slice(1);JEUX[h]?quiz(h):h==='defi'?defi():h==='animateur'?anim():accueil()}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)aller(b.dataset.go)});addEventListener('hashchange',vue);
+const start=d=>{try{const o=JSON.parse(localStorage.getItem(K));if(o)S={...S,...o}}catch{}if(d&&d.jeux)S={...S,...d};vue()};
+window.claude?.hot?.snapshot(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
