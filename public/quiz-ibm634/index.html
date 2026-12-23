@@ -89,6 +89,24 @@ const OF=[['A : CRM en ligne',282000,"Pensez à : abonnement de 45 personnes sur
 let S={nom:'',eq:'',jeux:{},couts:['','',''],notes:CR.map(()=>['','','']),teams:Array.from({length:5},()=>['',''])};
 const K='quiz-ibm634',save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 const jeu=k=>S.jeux[k]??={r:[],n:0};
+const ENVOI='https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker';
+const resultats=()=>{const sc=k=>{const g=jeu(k);return g.r.length===JEUX[k].q.length?note(k):null};
+ const r=[0,1,2].map(o=>S.notes.every(l=>l[o])?CR.reduce((s,c,i)=>s+c[1]*S.notes[i][o],0):null),m=Math.max(...r.map(v=>v??-1));
+ return {type:'quiz',quiz:'ibm634',prenom:S.nom,equipe:S.eq,depart:sc('depart'),mystere:sc('mystere'),ia:sc('ia'),final:sc('final'),
+  defi_offre:r.every(v=>v!=null)?'ABC'[r.indexOf(m)]:null,defi_couts:S.couts.some(c=>c)?OF.filter((o,i)=>nb(String(S.couts[i]).replace(/[\s.]/g,''))===o[1]).length:null,consent:true}};
+const envoiHTML=()=>`<div class="avis" style="margin-top:22px"><b>Envoyer mes résultats au formateur</b>${S.envoye?`<p>Résultats envoyés${S.envoye!==true?' le '+esc(S.envoye):''}. Vous pouvez les renvoyer après un nouveau jeu.</p>`:''}
+ <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0"><input type="checkbox" id="ok" style="width:24px;min-height:24px;margin-top:2px;flex:none"><span>J'accepte que mon prénom, mon équipe et mes scores soient transmis à mon formateur pour le suivi du cours. Rien d'autre n'est envoyé, et tout est supprimé au plus tard le 28 février 2027.</span></label>
+ <button class="go" id="envoi" style="width:100%">Envoyer mes résultats</button><p id="envoi-msg" role="status" style="margin:10px 0 0"></p></div>`;
+const bindEnvoi=()=>{const b=$('envoi');if(!b)return;b.onclick=async()=>{const m=$('envoi-msg');
+ if(!S.nom.trim()){m.textContent='Indiquez votre prénom sur la page d\'accueil du quiz.';return}
+ if(!$('ok').checked){m.textContent='Cochez la case pour accepter l\'envoi.';return}
+ b.disabled=true;m.textContent='Envoi…';
+ try{const r=await fetch(ENVOI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(resultats())});
+  if(r.ok){S.envoye=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});save();m.textContent='Merci, vos résultats sont envoyés.'}
+  else m.textContent=r.status===429?'Trop d\'envois depuis ce réseau. Réessayez dans quelques minutes.':'L\'envoi n\'a pas abouti. Réessayez ou montrez votre écran au formateur.'}
+ catch{m.textContent='Pas de connexion. Réessayez ou montrez votre écran au formateur.'}
+ b.disabled=false}};
+
 const note=k=>jeu(k).r.reduce((s,x,i)=>s+(JEUX[k].q[i].b.includes(x)?1:0),0);
 const tete=(t,s)=>{$('titre').textContent=t;$('sous').textContent=s;scrollTo(0,0)};
 const aller=h=>{if(location.hash.slice(1)===h)vue();else location.hash=h};
@@ -97,8 +115,8 @@ const put=h=>{const st=app.querySelector('style');app.innerHTML='';app.append(st
 function accueil(){tete('Quiz logiciels métiers','Choisissez votre jeu. Vos réponses restent sur votre téléphone.');
  put(`<div class="duo"><label>Prénom<input id="nom" autocomplete="off" maxlength="30" value="${esc(S.nom)}"></label><label>Équipe<input id="eq" autocomplete="off" maxlength="30" value="${esc(S.eq)}"></label></div>
  <div class="jeux">${Object.entries(JEUX).map(([k,j])=>{const g=jeu(k),n=j.q.length;return `<button class="jeu" id="j-${k}" data-go="${k}" style="background:${j.c}"><b>${j.t}</b><span>${g.r.length===n?`Terminé : ${note(k)} sur ${n}`:g.r.length?`En cours : question ${g.r.length+1}`:j.d}</span></button>`}).join('')}
- <button class="jeu" id="j-defi" data-go="defi" style="background:#00143f;border:2px solid var(--gold)"><b>Le défi Cimalta</b><span>Comparer trois offres en équipe</span></button></div>`);
- $('nom').oninput=e=>{S.nom=e.target.value;save()};$('eq').oninput=e=>{S.eq=e.target.value;save()}}
+ <button class="jeu" id="j-defi" data-go="defi" style="background:#00143f;border:2px solid var(--gold)"><b>Le défi Cimalta</b><span>Comparer trois offres en équipe</span></button></div>${Object.keys(JEUX).some(k=>jeu(k).r.length)?envoiHTML():''}`);
+ $('nom').oninput=e=>{S.nom=e.target.value;save()};$('eq').oninput=e=>{S.eq=e.target.value;save()};bindEnvoi()}
 function quiz(k){const j=JEUX[k],g=jeu(k),n=j.q.length;if(g.n>=n)return fin(k);
  const q=j.q[g.n],x=g.r[g.n],fait=x!=null;tete(j.t,`Question ${g.n+1} sur ${n}`);
  put(`<div class="barre"><i style="width:${(g.n+fait)/n*100}%"></i></div><h2>${q.q}</h2><div class="rep">${q.r.map((r,i)=>`<button id="r${i}" data-r="${i}" style="background:${C[i]}" ${fait?'disabled':''} class="${fait?(q.b.includes(i)?'bon ':'')+(i===x?'choix'+(q.b.includes(i)?'':' faux'):''):''}"><b>${'ABC'[i]}</b><span>${r}</span></button>`).join('')}</div>
@@ -108,7 +126,7 @@ function quiz(k){const j=JEUX[k],g=jeu(k),n=j.q.length;if(g.n>=n)return fin(k);
 function fin(k){const j=JEUX[k],n=j.q.length,s=note(k),p=s/n,rate=j.q.map((q,i)=>[q,jeu(k).r[i]]).filter(([q,x])=>!q.b.includes(x));tete(j.t,'Terminé ! Montrez cet écran au formateur.');
  let prog='';if(k==='final'&&jeu('depart').r.length===10)prog=`<p><b>Votre progression :</b> ${note('depart')} sur 10 ce matin, ${s} sur 10 maintenant.</p>`;
  put(`<div class="score"><small>${esc([S.nom,S.eq&&'équipe '+S.eq].filter(Boolean).join(', ')||'Votre score')}</small><strong>${s}/${n}</strong><small>${p===1?'Sans faute, bravo !':p>=.7?'Très bon score':p>=.5?'Bonne base, encore un effort':'Relisez les points ci-dessous'}</small></div>${prog}
- ${rate.length?`<h2>À revoir</h2>${rate.map(([q])=>`<div class="avis"><b style="font-size:17px">${q.q} ${q.b.map(i=>q.r[i]).join(' ou ')}</b><p>${q.e}</p></div>`).join('')}`:''}<div class="rang"><button class="go" id="again">Recommencer</button>${retour}</div>`);
+ ${rate.length?`<h2>À revoir</h2>${rate.map(([q])=>`<div class="avis"><b style="font-size:17px">${q.q} ${q.b.map(i=>q.r[i]).join(' ou ')}</b><p>${q.e}</p></div>`).join('')}`:''}<div class="rang"><button class="go" id="again">Recommencer</button>${retour}</div>${envoiHTML()}`);bindEnvoi();
  $('again').onclick=()=>{S.jeux[k]={r:[],n:0};save();quiz(k)}}
 const nb=v=>{const n=parseFloat(String(v).replace(/[^\d,.]/g,'').replace(',','.'));return isNaN(n)?null:n};
 function defi(){tete('Le défi Cimalta','Calculez, notez, puis défendez votre choix. Les offres sont dans le dossier étudiant.');
