@@ -37,7 +37,7 @@ export default function Methode() {
         </p>
 
         <h2 style={h2}>1. L&apos;état des lieux</h2>
-        <p style={intro}>Rencontres avec l&apos;équipe informatique, les métiers et la direction. Le constat tient en une page, lisible par un comité de direction.</p>
+        <p style={intro}>Rencontres avec l&apos;équipe informatique, les métiers et la direction, et un point précis sur la cybersécurité : exposition, sauvegardes, accès, continuité. Le constat tient en une page, lisible par un comité de direction.</p>
         <div style={grille(230)}>
           <Etape n="LE BILAN" titre="Trois niveaux de lecture">
             <span style={{ color: "#7ee2a8" }}>Points positifs</span> : ce qui marche et sur quoi s&apos;appuyer.<br />

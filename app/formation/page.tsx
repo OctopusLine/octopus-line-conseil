@@ -19,16 +19,23 @@ const OFFRES = [
   {
     pour: "Direction générale et COMEX",
     titre: "Les enjeux de l'IT et de l'IA",
-    format: "Une demi-journée",
+    format: "Une demi-journée, ou une journée : les enjeux le matin, quiz et cas d'usage l'après-midi",
     texte: "Ce qu'un comité de direction doit savoir pour décider : faire du numérique un sujet de stratégie, porté par la direction et les métiers, pas seulement par la DSI. Où l'IA crée de la valeur, quels risques elle ajoute, et comment garder la main.",
-    points: ["Stratégie numérique et schéma directeur : aligner le SI sur la stratégie de l'entreprise", "IA : cas d'usage, gains réels, passage du pilote à la production", "Risques cyber : attaques récentes et leurs conséquences", "RGPD et règlement européen sur l'IA", "Gouvernance : qui décide, qui pilote, qui contrôle", "Conduite du changement : former et mettre à jour les équipes"],
+    points: ["Stratégie numérique et schéma directeur : aligner le SI sur la stratégie de l'entreprise", "IA : cas d'usage, gains réels, passage du pilote à la production", "Cybersécurité : attaques récentes, exposition de l'entreprise, réponse à incident", "RGPD et règlement européen sur l'IA", "Gouvernance : qui décide, qui pilote, qui contrôle", "Conduite du changement : former et mettre à jour les équipes"],
+  },
+  {
+    pour: "Équipes et managers",
+    titre: "Bien utiliser l'IA au travail",
+    format: "Une demi-journée ou une journée",
+    texte: "Des ateliers de prise en main sur les outils que les équipes utilisent déjà, avec des cas tirés de leur métier.",
+    points: ["ChatGPT, Copilot, NotebookLM : bien demander, vérifier, gagner du temps", "Cas d'usage de votre métier, préparés à l'avance", "Règles d'usage : données protégées, sources vérifiées", "Risques de l'IA : fuites de données, hameçonnage, fausses informations"],
   },
   {
     pour: "Directions des systèmes d'information",
     titre: "Séminaire DSI",
     format: "Une demi-journée ou une journée",
     texte: "Le temps de recul de fin d'année : faire le point sur l'organisation et préparer les nouveaux enjeux avec les équipes.",
-    points: ["Bilan et organisation de la DSI", "IA et transformation des métiers", "Conduite du changement, acculturation et formation des métiers", "Green IT et engagements RSE"],
+    points: ["Bilan et organisation de la DSI", "Cybersécurité : menaces, NIS 2, continuité et plan de réponse", "IA et transformation des métiers", "Conduite du changement, acculturation et formation des métiers", "Green IT et engagements RSE"],
   },
 ];
 
@@ -43,13 +50,13 @@ export default function Formation() {
         </div>
         <h1 style={{ fontSize: "clamp(2rem, 5vw, 2.8rem)", fontWeight: 900, margin: "0 0 1rem" }}>Formation et séminaires</h1>
         <p style={{ color: C.txt, lineHeight: 1.8, fontSize: "1.1rem", margin: "0 0 1rem", maxWidth: "62ch" }}>
-          Transmettre fait partie du métier. J&apos;interviens auprès d&apos;étudiants, de comités de direction et d&apos;équipes informatiques, avec l&apos;expérience de vingt ans en direction des systèmes d&apos;information.
+          Transmettre fait partie du métier. J&apos;interviens auprès d&apos;étudiants, de comités de direction, d&apos;équipes métiers et d&apos;équipes informatiques, sur le numérique, l&apos;IA et la cybersécurité, avec l&apos;expérience de vingt ans en direction des systèmes d&apos;information.
         </p>
         <p style={{ color: "#fff", lineHeight: 1.7, fontSize: "1.05rem", margin: "0 0 2.4rem", maxWidth: "62ch", borderLeft: `3px solid ${C.vert}`, paddingLeft: "1rem" }}>
           Le fil rouge : les métiers utilisent déjà l&apos;IA, souvent sans cadre. Leurs outils doivent être pilotés et gouvernés, pas interdits, et les équipes formées et mises à jour : la formation fait partie de la conduite du changement.
         </p>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "1.2rem", marginBottom: "2.4rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.2rem", marginBottom: "2.4rem" }}>
           {OFFRES.map((o) => (
             <section key={o.pour} style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)", display: "flex", flexDirection: "column" }}>
               <div style={{ fontSize: "0.72rem", fontWeight: 700, color: C.vert, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "0.5rem" }}>{o.pour}</div>
