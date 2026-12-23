@@ -96,7 +96,7 @@ export default function Formation() {
         </div>
 
         <div aria-label="Trois sujets d'actualité dans toutes nos formations" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.8rem 1.4rem", border: `1px solid ${C.vert}`, borderRadius: "14px", padding: "1rem 1.4rem", margin: "0 0 2rem" }}>
-          <span style={{ fontWeight: 800, color: "#fff", fontSize: "1.05rem" }}>L&apos;actualité dans toutes nos formations</span>
+          <span style={{ fontWeight: 800, color: "#fff", fontSize: "1.05rem" }}>Trois sujets d&apos;actualité dans toutes nos formations</span>
           {["Intelligence artificielle", "Cybersécurité", "Green IT et conformité"].map((t) => (
             <span key={t} style={{ background: C.vert, color: "#0b1622", fontWeight: 700, borderRadius: "999px", padding: "0.35rem 0.9rem", fontSize: "0.95rem" }}>{t}</span>
           ))}
@@ -110,7 +110,26 @@ export default function Formation() {
         </div>
 
         <h2 style={titreBloc}>Enseignement</h2>
-        <div style={{ marginBottom: "2.4rem" }}><Carte o={ENSEIGNEMENT} id="f-ecoles" /></div>
+        <div style={{ marginBottom: "1.2rem" }}><Carte o={ENSEIGNEMENT} id="f-ecoles" /></div>
+        <div style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)", marginBottom: "2.4rem" }}>
+          <h3 style={{ fontSize: "1.15rem", fontWeight: 800, margin: "0 0 0.3rem" }}>L&apos;actualité entre en classe</h3>
+          <p style={{ color: C.txt, margin: "0 0 1.1rem", fontSize: "0.95rem" }}>Trois sujets qui font réagir, traités pendant la matinée.</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem" }}>
+            {[
+              { t: "Intelligence artificielle", c: "85 %", l: "des 18-24 ans ont déjà utilisé l'IA générative", s: "Et au travail ? Trois règles pour s'en servir sans risque." },
+              { t: "Cybersécurité", c: "2 jours", l: "sans logiciel de gestion après une cyberattaque", s: "Un cas français récent, puis un quiz." },
+              { t: "Green IT et conformité", c: "4,4 %", l: "de l'empreinte carbone de la France vient du numérique", s: "RGPD, RSE, loi cyber : ce que l'acheteur va vérifier." },
+            ].map((x) => (
+              <div key={x.t} style={{ borderLeft: `3px solid ${C.vert}`, paddingLeft: "0.9rem" }}>
+                <div style={{ fontSize: "0.8rem", fontWeight: 700, color: C.vert, letterSpacing: "0.05em" }}>{x.t.toUpperCase()}</div>
+                <div style={{ fontSize: "1.8rem", fontWeight: 900, color: "#fff", margin: "0.2rem 0" }}>{x.c}</div>
+                <div style={{ color: "#fff", fontSize: "0.95rem", lineHeight: 1.5 }}>{x.l}</div>
+                <div style={{ color: C.txt, fontSize: "0.9rem", lineHeight: 1.5, marginTop: "0.4rem" }}>{x.s}</div>
+              </div>
+            ))}
+          </div>
+          <p style={{ color: C.txt, fontSize: "0.75rem", margin: "1rem 0 0" }}>Sources : Crédoc, baromètre du numérique 2026 ; Livres Hebdo, novembre 2026 ; Ademe et Arcep, données 2022.</p>
+        </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "1.2rem", marginBottom: "1.2rem" }}>
           <section style={{ border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)" }}>
