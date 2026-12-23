@@ -52,6 +52,51 @@ export default function Methode() {
           </Etape>
         </div>
 
+        <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "2.2rem 0 0.4rem" }}>Lire l&apos;architecture : ce qui manque compte autant que ce qui existe</h3>
+        <p style={intro}>Chaque état des lieux passe par une carte du système d&apos;information, couche par couche. Les briques absentes, en rouge, expliquent souvent la lenteur des projets et la fragilité des échanges.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(150px, 190px) 1fr", gap: "1rem" }} className="archi">
+          <div style={{ background: "#0d2236", borderRadius: "12px", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+            <div style={{ color: "#e3b55b", fontWeight: 800, fontSize: "0.78rem", letterSpacing: "0.1em", textAlign: "center", marginBottom: "0.3rem" }}>SÉCURITÉ ET ACCÈS</div>
+            {["Accès distant et double authentification", "Annuaire et comptes", "Protection des postes", "Messagerie protégée", "Surveillance (SOC)", "Gestion des habilitations"].map((x) => (
+              <div key={x} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", padding: "0.6rem", fontSize: "0.82rem", textAlign: "center", color: C.txt }}>{x}</div>
+            ))}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+            {[
+              { c: "POSTE DE TRAVAIL ET COLLABORATIF", b: [["Bureautique", "messagerie, partage"], ["Gestion documentaire", "documents, archives"], ["Sites et extranet", "site, portails clients"], ["IA bureautique", "assistants, création"]] },
+              { c: "APPLICATIONS", b: [["Cœur métier : ERP", "ventes, achats, stocks, production"], ["Applications spécifiques", "développements internes"], ["Finance et CRM", "comptabilité, relation client"], ["BI", "indicateurs, tableaux de bord"]] },
+              { c: "BASES DE DONNÉES", b: [["Bases applicatives", "une par application, souvent"], ["Bases bureautiques", "fichiers et petites bases"], ["Bases modernes", "à consolider"]] },
+            ].map((l) => (
+              <div key={l.c}>
+                <div style={{ color: "#e3b55b", fontWeight: 800, fontSize: "0.72rem", letterSpacing: "0.1em", marginBottom: "0.4rem" }}>{l.c}</div>
+                <div style={grille(150)}>
+                  {l.b.map(([t, d]) => (
+                    <div key={t} style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: "10px", padding: "0.75rem", textAlign: "center" }}>
+                      <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>{t}</div>
+                      <div style={{ color: C.gris, fontSize: "0.8rem", marginTop: "0.2rem" }}>{d}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div>
+              <div style={{ color: "#e3b55b", fontWeight: 800, fontSize: "0.72rem", letterSpacing: "0.1em", marginBottom: "0.4rem" }}>PILOTAGE, RÉFÉRENTIELS ET DONNÉES</div>
+              <div style={grille(150)}>
+                {["Référentiel de données maître", "Bus applicatif et passerelle d'API", "Entrepôt de données", "Supervision et ordonnanceur"].map((t) => (
+                  <div key={t} style={{ background: "rgba(255,90,90,0.07)", border: "1px solid rgba(255,120,110,0.55)", borderRadius: "10px", padding: "0.75rem", textAlign: "center" }}>
+                    <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "#ff9a8f" }}>{t}</div>
+                    <div style={{ color: "#ff9a8f", fontSize: "0.8rem", marginTop: "0.2rem", fontStyle: "italic" }}>souvent absent</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style={{ color: "#fff", fontWeight: 700, lineHeight: 1.6, margin: "1.2rem 0 0", borderLeft: `3px solid ${C.vert}`, paddingLeft: "1rem", maxWidth: "70ch" }}>
+          Sans brique d&apos;intégration ni référentiel, les applications s&apos;empilent et les échanges passent directement de base en base : chaque évolution devient un risque.
+        </p>
+        <style>{`@media (max-width: 640px) { .archi { grid-template-columns: 1fr !important; } }`}</style>
+
         <h2 style={h2}>2. Le plan d&apos;action</h2>
         <p style={intro}>Chaque besoin devient une action, avec un responsable et un objectif mesurable. Les premiers gains arrivent vite.</p>
         <div style={{ ...carte, overflowX: "auto" }}>
