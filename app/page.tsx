@@ -983,6 +983,7 @@ export default function OctopusLineConseil() {
                 </div>
               </div>
             ))}
+            <a href="/methode" style={{display:"inline-block",marginTop:"1.2rem",color:"#6fd3bd",fontWeight:700,fontSize:"0.9rem",textDecoration:"none"}}>{lang==="fr"?"La méthode détaillée : diagnostic, maturité de la DSI, pilotage →":"Detailed method (in French) →"}</a>
             <div style={{background:"rgba(111,211,189,0.05)",border:"1px solid rgba(111,211,189,0.15)",padding:"1.5rem",borderRadius:"8px",marginTop:"2rem"}}>
               <blockquote style={{fontSize:"0.95rem",fontStyle:"italic",color:"rgba(255,255,255,0.65)",lineHeight:1.8,marginBottom:"0.8rem"}}>
                 &ldquo;{lang==="fr"?"La DSI ne doit pas être un centre de coûts — c'est un levier de croissance. Notre réseau transforme votre SI en avantage concurrentiel mesurable.":"IT should not be a cost center — it's a growth lever. Our network transforms your IT into measurable competitive advantage."}&rdquo;
@@ -1197,7 +1198,7 @@ export default function OctopusLineConseil() {
           <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
           <strong>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
-        <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a> · <a href="/formation" style={{color:"inherit"}}>Formation</a></div>
+        <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a> · <a href="/formation" style={{color:"inherit"}}>Formation</a> · <a href="/methode" style={{color:"inherit"}}>{lang==="fr"?"Méthode":"Method"}</a></div>
         <div style={{color:"rgba(255,255,255,0.3)"}}>{lang==="fr"?"DSI · CAIO · RSSI / CISO · CTO · ":"CIO · CAIO · CISO · CTO · "}{lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
       </footer>
     </>
