@@ -397,7 +397,6 @@ export default function OctopusLineConseil() {
       {/* VOTRE SITUATION */}
       <section id="situations" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
-          <img src="/pictos/situation.png" alt="" aria-hidden="true" width={56} height={56} style={{display:"block",marginBottom:"0.9rem"}} />
           <div className="section-label">{lang==="fr"?"VOTRE SITUATION":"YOUR SITUATION"}</div>
           <h2 className="section-title">{lang==="fr"?"Vous êtes dans l'une de ces situations ?":"Does one of these sound familiar?"}</h2>
           <div className="situations-grid">
@@ -452,7 +451,7 @@ export default function OctopusLineConseil() {
       <section id="modes" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/pictos/modes.png" alt="" aria-hidden="true" width={64} height={64} style={{flexShrink:0,marginRight:"0.9rem"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
               <div>{lang==="fr"?"COMMENT NOUS INTERVENONS":"HOW WE WORK"}</div>
@@ -517,7 +516,6 @@ export default function OctopusLineConseil() {
           ))}
         </div>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"2.5rem auto 0"}}>
-          <img src="/pictos/expertises.png" alt="" aria-hidden="true" width={56} height={56} style={{display:"block",marginBottom:"0.9rem"}} />
           <div className="section-label" style={{marginBottom:"1rem"}}>{lang==="fr"?"DOMAINES D'INTERVENTION":"AREAS OF EXPERTISE"}</div>
           <div style={{display:"flex",flexWrap:"wrap",gap:"0.6rem"}}>
             {(lang==="fr"?["Stratégie des systèmes d'information","Gouvernance des SI","Architecture et urbanisation du SI","Direction de programme","Transformation digitale","ERP et CRM : SAP S/4HANA, Microsoft Dynamics 365, Salesforce","E-commerce et portails : Magento, PIM, DAM, PLM","Data Platform et MDM","IA générative et agentique : assistants IA internes, agents IA, RAG, automatisation des processus","Cybersécurité et conformité : ISO 27001, NIS 2, RGPD, AI Act, PRA/PCA","Digital Workplace, infrastructures, cloud hybride et télécoms : Microsoft 365, Azure, datacenters, infogérance","Green IT et optimisation des coûts : virtualisation et consolidation, réemploi du matériel (postes, téléphones), économie circulaire, optimisation des espaces, démarches RSE (EcoVadis)"]
@@ -532,7 +530,7 @@ export default function OctopusLineConseil() {
       <section id="strategie" style={{background:"#030d1a",borderTop:"1px solid rgba(111,211,189,0.06)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/pictos/strategie.png" alt="" aria-hidden="true" width={64} height={64} style={{flexShrink:0,marginRight:"0.9rem"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
               <div>{lang==="fr"?"STRATÉGIE SI & GOUVERNANCE":"IT STRATEGY & GOVERNANCE"}</div>
@@ -636,7 +634,7 @@ export default function OctopusLineConseil() {
       <section id="ai" style={{background:"#020b18",borderTop:"1px solid rgba(111,211,189,0.06)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",color:"#00ffd5"}}>
-            <img src="/pictos/ia.png" alt="" aria-hidden="true" width={64} height={64} style={{flexShrink:0,marginRight:"0.9rem"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
               <div>{lang==="fr"?"IA & INNOVATION":"AI & INNOVATION"}</div>
@@ -647,10 +645,6 @@ export default function OctopusLineConseil() {
             <span style={{color:"#00ffd5"}}>{lang==="fr"?"un levier stratégique":"a strategic driver"}</span><br/>
             {lang==="fr"?"de transformation.":"for transformation."}
           </h2>
-          <figure style={{margin:"0 0 1.6rem",maxWidth:"380px",background:"#fff",borderRadius:"14px",padding:"10px 14px"}}>
-            <img src="/dessins/shadow-ai.png" alt="Dessin : un fichier clients glissé en douce dans une IA" style={{width:"100%",height:"auto",display:"block"}} />
-            <figcaption style={{color:"#0b1b3f",fontSize:"0.85rem",fontWeight:600,textAlign:"center",marginTop:"4px"}}>{lang==="fr"?"Le shadow AI : l'IA utilisée sans cadre.":"Shadow AI: AI used without guardrails."}</figcaption>
-          </figure>
           <p className="section-sub" style={{maxWidth:"900px"}}>
             {lang==="fr"
               ?"Accompagnement des directions générales et métiers sur les cas d'usage IA, copilots, gouvernance IA, IA générative & LLM, innovation métier et adoption entreprise."
@@ -855,17 +849,13 @@ export default function OctopusLineConseil() {
       <section id="cyber" style={{background:"#020409",borderTop:"1px solid rgba(255,80,80,0.08)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center",color:"#ff6b6b"}}>
-            <img src="/pictos/cyber.png" alt="" aria-hidden="true" width={64} height={64} style={{flexShrink:0,marginRight:"0.9rem"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
               <div>{lang==="fr"?"CYBERSÉCURITÉ & GOUVERNANCE":"CYBERSECURITY & GOVERNANCE"}</div>
             </div>
           </div>
           <h2 className="section-title">{lang==="fr"?"Cybersécurité & conformité":"Cybersecurity & compliance"}<br/><span style={{color:"#ff6b6b"}}>{lang==="fr"?"ne sont plus des options.":"are no longer optional."}</span></h2>
-          <figure style={{margin:"0 0 1.6rem",maxWidth:"380px",background:"#fff",borderRadius:"14px",padding:"10px 14px"}}>
-            <img src="/dessins/fraude.png" alt="Dessin : un voleur s'enfuit avec une carte, le téléphone bloque le paiement" style={{width:"100%",height:"auto",display:"block"}} />
-            <figcaption style={{color:"#0b1b3f",fontSize:"0.85rem",fontWeight:600,textAlign:"center",marginTop:"4px"}}>{lang==="fr"?"Bien protégé, le vol ne passe pas.":"Well protected, the theft fails."}</figcaption>
-          </figure>
           <p className="section-sub">{lang==="fr"?"NIS2, DORA, RGPD, ISO 27001, AI Act : chaque transformation SI, et chaque usage de l'IA, doit intégrer la résilience, la gouvernance et la preuve dès le premier jour.":"NIS2, DORA, GDPR, ISO 27001, AI Act: every IT transformation, and every use of AI, must build in resilience, governance and evidence from day one."}</p>
         </div>
         <div className="cyber-grid reveal" style={{maxWidth:"1280px",margin:"0 auto"}}>
@@ -947,7 +937,7 @@ export default function OctopusLineConseil() {
       <section id="network" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 2rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/pictos/reseau.png" alt="" aria-hidden="true" width={64} height={64} style={{flexShrink:0,marginRight:"0.9rem"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
               <div>{lang==="fr"?"CABINETS PARTENAIRES & RÉSEAU DE DIRIGEANTS":"PARTNER FIRMS & IT LEADERSHIP NETWORK"}</div>
@@ -966,7 +956,7 @@ export default function OctopusLineConseil() {
       <section id="methode" style={{background:"#030d1a",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 3rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/pictos/methode.png" alt="" aria-hidden="true" width={64} height={64} style={{flexShrink:0,marginRight:"0.9rem"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
               <div>{lang==="fr"?"MÉTHODE & POSTURE":"METHOD & APPROACH"}</div>
@@ -1121,7 +1111,6 @@ export default function OctopusLineConseil() {
       {/* COMMENCER */}
       <section id="commencer" style={{background:"#020b18",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
-          <img src="/pictos/commencer.png" alt="" aria-hidden="true" width={56} height={56} style={{display:"block",marginBottom:"0.9rem"}} />
           <div className="section-label">{lang==="fr"?"PREMIER PAS":"FIRST STEP"}</div>
           <h2 className="section-title">{lang==="fr"?"Par où commencer ?":"Where to start?"}</h2>
           <div className="offres-grid">
@@ -1187,7 +1176,7 @@ export default function OctopusLineConseil() {
       <section id="contact" style={{background:"#020817",borderTop:"1px solid rgba(255,255,255,0.04)"}}>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto 2rem"}}>
           <div className="section-label" style={{display:"flex",alignItems:"center"}}>
-            <img src="/pictos/contact.png" alt="" aria-hidden="true" width={64} height={64} style={{flexShrink:0,marginRight:"0.9rem"}}/>
+            <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,marginRight:"0.9rem",borderRadius:"22%"}}/>
             <div>
               <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",letterSpacing:"normal",textTransform:"none",marginBottom:"2px"}}>Octopus <span style={{color:"#6fd3bd"}}>Line</span> Conseil</div>
               <div>CONTACT</div>
