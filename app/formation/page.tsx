@@ -100,7 +100,7 @@ export default function Formation() {
           <p style={{ color: C.txt, margin: "0 0 1.1rem", fontSize: "0.95rem" }}>Trois sujets qui font réagir, traités dans chaque formation, des écoles aux comités de direction.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem" }}>
             {[
-              { t: "Intelligence artificielle", img: "/formation/actu-ia.jpg", alt: "Extrait du support : l'IA est déjà dans votre journée, six exemples dessinés", c: "85 %", l: "des 18-24 ans ont déjà utilisé l'IA générative", s: "Et au travail ? Trois règles pour s'en servir sans risque." },
+              { t: "Intelligence artificielle", img: "/formation/actu-ia.jpg", alt: "Dessin : un robot assistant tend un document à un collaborateur dans un open space", c: "85 %", l: "des 18-24 ans ont déjà utilisé l'IA générative", s: "Et au travail ? Trois règles pour s'en servir sans risque." },
               { t: "Cybersécurité", img: "/formation/actu-cyber.jpg", alt: "Extrait du support : quand l'éditeur est attaqué, ses clients s'arrêtent", c: "2 jours", l: "sans logiciel de gestion après une cyberattaque", s: "Un cas français récent, puis un quiz." },
               { t: "Green IT et conformité", img: "/formation/actu-green.jpg", alt: "Extrait du support : RGPD, conformité, RSE, ce que le client doit prouver", c: "4,4 %", l: "de l'empreinte carbone de la France vient du numérique", s: "RGPD, RSE, loi cyber : ce que l'acheteur va vérifier." },
             ].map((x) => (
