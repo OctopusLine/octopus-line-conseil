@@ -1,9 +1,10 @@
 "use client";
-// Cloudflare Turnstile (mode invisible). La clé publique se règle dans Vercel :
-//   NEXT_PUBLIC_TURNSTILE_SITE_KEY
-// Tant qu'elle est absente, aucun jeton n'est demandé (le serveur décide s'il l'exige).
+// Cloudflare Turnstile (mode invisible), widget « Octopus Line Conseil formulaires ».
+// La clé de site est publique par nature (elle est visible dans la page) : elle peut
+// être surchargée par NEXT_PUBLIC_TURNSTILE_SITE_KEY dans Vercel.
+// La clé secrète, elle, ne vit que dans Supabase (TURNSTILE_SECRET_KEY).
 
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAG9wZxb_6CF3IFCL";
 
 type TurnstileApi = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
