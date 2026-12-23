@@ -25,3 +25,4 @@ Pour revenir en arrière :
 | 23/12/2026 | (ce commit) | Page /formation (lien pied de page) et quiz étudiants /quiz-ibm634/ (noindex), à retirer après le 31/01/2027 |
 | 23/12/2026 | (ce commit) | Quiz IBM 634 : surnom local, envoi anonyme facultatif (Turnstile), page #classe (moyennes dès 5 envois), jeu « Choisir une solution » (#choix), mentions légales quiz |
 | 23/12/2026 | (ce commit) | Quiz #classe : garde la dernière moyenne si une actualisation échoue |
+| 23/12/2026 | (ce commit) | Page Formation (formation phare IA, Entreprises, Enseignement) et nouvelle page Méthode (/methode), liens depuis l'accueil et le pied de page |
