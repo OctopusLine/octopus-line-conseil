@@ -29,3 +29,6 @@ Pour revenir en arrière :
 | 23/12/2026 | (ce commit) | Formation : éventail de cartes cliquable ; lien Formation dans le menu (ordinateur et téléphone) |
 | 23/12/2026 | (ce commit) | Formation : libellés de l'éventail en clair, blocs « Pour qui ? » et « Formats » |
 | 23/12/2026 | (ce commit) | Éventail : ordre IA → Écoles, symboles (joker IA, pique, cœur, carreau, trèfle), couleurs alternées, offre éclairée dans la couleur de la carte, COMEX / CODIR |
+| 23/12/2026 | 0a39f94 | Formation : bandeau IA, cybersécurité, Green IT et conformité |
+| 23/12/2026 | 2d366df | Formation : bloc « L’actualité entre en classe » (85 %, 2 jours, 4,4 %) |
+| 23/12/2026 | 6c5a39b | Formation : vignettes du support dans « L’actualité entre en classe » |
