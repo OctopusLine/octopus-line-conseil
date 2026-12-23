@@ -122,7 +122,7 @@ export default function Formation() {
             ].map((x) => (
               <div key={x.t} style={{ borderLeft: `3px solid ${C.vert}`, paddingLeft: "0.9rem" }}>
                 <div style={{ fontSize: "0.8rem", fontWeight: 700, color: C.vert, letterSpacing: "0.05em" }}>{x.t.toUpperCase()}</div>
-                <div style={{ fontSize: "1.8rem", fontWeight: 900, color: "#fff", margin: "0.2rem 0" }}>{x.c}</div>
+                <div style={{ fontSize: "1.8rem", fontWeight: 900, color: "#E8C46A", margin: "0.2rem 0" }}>{x.c}</div>
                 <div style={{ color: "#fff", fontSize: "0.95rem", lineHeight: 1.5, minHeight: "3em" }}>{x.l}</div>
                 <img src={x.img} alt={x.alt} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: "8px", margin: "0.7rem 0 0.2rem", display: "block" }} />
                 <div style={{ color: C.txt, fontSize: "0.9rem", lineHeight: 1.5, marginTop: "0.4rem" }}>{x.s}</div>
