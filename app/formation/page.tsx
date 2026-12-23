@@ -106,6 +106,21 @@ export default function Formation() {
         <h2 style={titreBloc}>Enseignement</h2>
         <div style={{ marginBottom: "2.4rem" }}><Carte o={ENSEIGNEMENT} id="f-ecoles" /></div>
 
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "1.2rem", marginBottom: "1.2rem" }}>
+          <section style={{ border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)" }}>
+            <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: "0 0 0.8rem" }}>Pour qui ?</h2>
+            <p style={{ color: C.txt, lineHeight: 1.7, margin: 0 }}>Dirigeants et membres de comité de direction, directeurs financiers, DSI et responsables informatiques, responsables métiers et chefs de projet, managers et leurs équipes, étudiants.</p>
+          </section>
+          <section style={{ border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)" }}>
+            <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: "0 0 0.8rem" }}>Formats</h2>
+            <ul style={{ color: C.txt, lineHeight: 1.7, margin: 0, paddingLeft: "1.1rem", listStyle: "disc" }}>
+              <li><b style={{ color: "#fff" }}>Intra-entreprise</b> : pour vos équipes, dans vos locaux ou à distance.</li>
+              <li><b style={{ color: "#fff" }}>Sur mesure</b> : un programme construit à partir de vos cas et de vos outils.</li>
+              <li><b style={{ color: "#fff" }}>Écoles et associations</b> : modules intégrés à vos cursus.</li>
+            </ul>
+          </section>
+        </div>
+
         <section style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 4vw, 2rem)", marginBottom: "1.2rem" }}>
           <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: "0 0 0.6rem" }}>Un contenu adapté, pas un catalogue</h2>
           <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1.4rem", maxWidth: "70ch" }}>
