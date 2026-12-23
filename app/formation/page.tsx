@@ -26,7 +26,7 @@ const PHARE = {
 
 const ENTREPRISES = [
   {
-    pour: "Direction générale et COMEX",
+    pour: "Dirigeants · COMEX / CODIR",
     titre: "Les enjeux du numérique, de l'IA et de la cybersécurité",
     format: "Une matinée",
     texte: "Ce qu'un comité de direction doit savoir pour décider : faire du numérique un sujet de stratégie, porté par la direction et les métiers, pas seulement par la DSI.",
