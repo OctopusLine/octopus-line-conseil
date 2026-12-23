@@ -8,36 +8,69 @@ export const metadata: Metadata = {
 
 const C = { bg: "#020b18", card: "#071120", vert: "#6fd3bd", txt: "rgba(255,255,255,0.75)", bord: "rgba(111,211,189,0.2)" };
 
-const OFFRES = [
-  {
-    pour: "Écoles et universités",
-    titre: "Comprendre l'informatique d'entreprise",
-    format: "Une journée ou un module",
-    texte: "Une vision d'ensemble pour les futurs commerciaux et managers : les directions métiers et leurs logiciels (ERP, CRM, BI), les données, le développement, le support aux utilisateurs, l'IA, la cybersécurité, et comment on mène une transformation.",
-    points: ["Cas pratiques et jeux de rôle", "Quiz sur téléphone, moyenne de la classe en direct", "Exemples réels, chiffrés et sourcés"],
-  },
+const PHARE = {
+  pour: "Formation phare",
+  titre: "IA : usages, risques et conformité",
+  format: "Une matinée pour la direction, une journée pour les équipes",
+  texte: "Partir des usages réels de l'IA dans l'entreprise, puis regarder les risques en face, et repartir avec des règles simples.",
+  points: [
+    "Les usages qui créent de la valeur, démontrés sur ChatGPT, Copilot, NotebookLM",
+    "Shadow AI : les outils utilisés sans cadre, et ce qu'ils exposent",
+    "Données et confidentialité : ce qui ne doit jamais sortir",
+    "Conformité : règlement européen sur l'IA, RGPD",
+    "Cybersécurité : hameçonnage dopé à l'IA, fausses voix, fuites de données",
+    "Gouvernance : politique d'usage, outils autorisés, comité IA",
+  ],
+};
+
+const ENTREPRISES = [
   {
     pour: "Direction générale et COMEX",
-    titre: "Les enjeux de l'IT, de l'IA et de la cybersécurité",
-    format: "Une demi-journée, ou une journée : les enjeux le matin, quiz et cas d'usage l'après-midi",
-    texte: "Ce qu'un comité de direction doit savoir pour décider : faire du numérique un sujet de stratégie, porté par la direction et les métiers, pas seulement par la DSI. Où l'IA crée de la valeur, quels risques elle ajoute, et comment garder la main.",
-    points: ["Stratégie numérique et schéma directeur : aligner le SI sur la stratégie de l'entreprise", "IA : cas d'usage, gains réels, passage du pilote à la production", "Cybersécurité : attaques récentes, exposition de l'entreprise, réponse à incident", "RGPD et règlement européen sur l'IA", "Gouvernance : qui décide, qui pilote, qui contrôle", "Conduite du changement : former et mettre à jour les équipes"],
+    titre: "Les enjeux du numérique, de l'IA et de la cybersécurité",
+    format: "Une matinée",
+    texte: "Ce qu'un comité de direction doit savoir pour décider : faire du numérique un sujet de stratégie, porté par la direction et les métiers, pas seulement par la DSI.",
+    points: ["Stratégie numérique et schéma directeur", "IA : où elle crée de la valeur, ce qu'elle coûte, ce qu'elle expose", "Cybersécurité : attaques récentes, exposition de l'entreprise, réponse à incident", "Gouvernance : qui décide, qui pilote, qui contrôle"],
   },
   {
     pour: "Équipes métiers et managers",
-    titre: "Séminaire entreprise : le numérique et l'IA au quotidien",
-    format: "Une demi-journée, ou une journée : les repères le matin, les ateliers l'après-midi",
-    texte: "Comprendre l'informatique de son entreprise et bien utiliser l'IA, avec des cas tirés de votre métier.",
-    points: ["ERP, CRM, données, support, projets : qui fait quoi", "Ateliers ChatGPT, Copilot, NotebookLM : bien demander, vérifier, gagner du temps", "Règles d'usage : données protégées, sources vérifiées", "Cybersécurité : les bons réflexes face à l'hameçonnage et aux fuites de données"],
+    titre: "Le numérique et l'IA au quotidien",
+    format: "Une journée : les repères le matin, les ateliers l'après-midi",
+    texte: "Comprendre l'informatique de son entreprise et bien utiliser l'IA, avec des cas tirés de votre métier et des données fictives.",
+    points: ["ERP, CRM, données, support, projets : qui fait quoi", "Ateliers ChatGPT, Copilot, NotebookLM : bien demander, vérifier, gagner du temps", "Les bons réflexes cyber face à l'hameçonnage et aux fuites de données"],
   },
   {
     pour: "Directions des systèmes d'information",
-    titre: "Séminaire DSI",
-    format: "Une demi-journée ou une journée",
-    texte: "Le temps de recul de fin d'année : faire le point sur l'organisation et préparer les nouveaux enjeux avec les équipes.",
-    points: ["Bilan et organisation de la DSI", "Cybersécurité : menaces, NIS 2, continuité et plan de réponse", "IA et transformation des métiers", "Conduite du changement, acculturation et formation des métiers", "Green IT et engagements RSE"],
+    titre: "Piloter le système d'information",
+    format: "Une journée, trois ou quatre modules au choix",
+    texte: "Le temps de recul de fin d'année : où en est la DSI, et ce qu'elle doit préparer avec les métiers.",
+    points: ["Maturité et organisation de la DSI", "Schéma directeur, portefeuille projets, gouvernance avec les métiers", "Développement, données, support aux utilisateurs, ERP", "IA et conduite du changement", "Cybersécurité : NIS 2, continuité, plan de réponse", "Green IT et engagements RSE"],
   },
 ];
+
+const ENSEIGNEMENT = {
+  pour: "Écoles, universités et associations",
+  titre: "Comprendre le numérique en entreprise",
+  format: "Une journée ou un module",
+  texte: "Une vision d'ensemble pour les futurs commerciaux et managers : les directions métiers et leurs logiciels (ERP, CRM, BI), les données, le développement, le support aux utilisateurs, l'IA, la cybersécurité, et comment on mène une transformation.",
+  points: ["Cas pratiques et jeux de rôle", "Quiz sur téléphone, moyenne de la classe en direct", "Exemples réels, chiffrés et sourcés"],
+};
+
+type Offre = { pour: string; titre: string; format: string; texte: string; points: string[] };
+function Carte({ o, phare = false }: { o: Offre; phare?: boolean }) {
+  return (
+    <section style={{ background: C.card, border: `1px solid ${phare ? C.vert : C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)", display: "flex", flexDirection: "column" }}>
+      <div style={{ fontSize: "0.72rem", fontWeight: 700, color: C.vert, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "0.5rem" }}>{o.pour}</div>
+      <h3 style={{ fontSize: phare ? "1.6rem" : "1.25rem", fontWeight: 800, margin: "0 0 0.3rem" }}>{o.titre}</h3>
+      <div style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.55)", marginBottom: "0.9rem" }}>{o.format}</div>
+      <p style={{ color: C.txt, lineHeight: 1.65, margin: "0 0 1rem" }}>{o.texte}</p>
+      <ul style={{ color: C.txt, lineHeight: 1.6, margin: 0, paddingLeft: "1.1rem", listStyle: "disc", columns: phare ? "2 300px" : undefined, columnGap: "2rem" }}>
+        {o.points.map((p) => <li key={p} style={{ marginBottom: "0.35rem", breakInside: "avoid" }}>{p}</li>)}
+      </ul>
+    </section>
+  );
+}
+const titreBloc = { fontSize: "1.4rem", fontWeight: 900, margin: "2.6rem 0 1rem" } as const;
+
 
 export default function Formation() {
   return (
@@ -56,24 +89,20 @@ export default function Formation() {
           Le fil rouge : les métiers utilisent déjà l&apos;IA, souvent sans cadre. Leurs outils doivent être pilotés et gouvernés, pas interdits, et les équipes formées et mises à jour : la formation fait partie de la conduite du changement.
         </p>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.2rem", marginBottom: "2.4rem" }}>
-          {OFFRES.map((o) => (
-            <section key={o.pour} style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)", display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: "0.72rem", fontWeight: 700, color: C.vert, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "0.5rem" }}>{o.pour}</div>
-              <h2 style={{ fontSize: "1.3rem", fontWeight: 800, margin: "0 0 0.3rem" }}>{o.titre}</h2>
-              <div style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.55)", marginBottom: "0.9rem" }}>{o.format}</div>
-              <p style={{ color: C.txt, lineHeight: 1.65, margin: "0 0 1rem" }}>{o.texte}</p>
-              <ul style={{ color: C.txt, lineHeight: 1.6, margin: 0, paddingLeft: "1.1rem", listStyle: "disc" }}>
-                {o.points.map((p) => <li key={p} style={{ marginBottom: "0.35rem" }}>{p}</li>)}
-              </ul>
-            </section>
-          ))}
+        <Carte o={PHARE} phare />
+
+        <h2 style={titreBloc}>Entreprises</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "1.2rem" }}>
+          {ENTREPRISES.map((o) => <Carte key={o.pour} o={o} />)}
         </div>
+
+        <h2 style={titreBloc}>Enseignement</h2>
+        <div style={{ marginBottom: "2.4rem" }}><Carte o={ENSEIGNEMENT} /></div>
 
         <section style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 4vw, 2rem)", marginBottom: "1.2rem" }}>
           <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: "0 0 0.6rem" }}>Un contenu adapté, pas un catalogue</h2>
           <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1.4rem", maxWidth: "70ch" }}>
-            Une demi-journée ne couvre pas tout. Vous choisissez quatre thèmes au plus, selon votre contexte, et chaque intervention s&apos;appuie sur des cas publics et sourcés.
+            Une matinée ne couvre pas tout. Vous choisissez les thèmes selon votre contexte, dans vos locaux ou à distance, et chaque intervention s&apos;appuie sur des cas publics et sourcés.
           </p>
           <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#02121a", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", textDecoration: "none" }}>Organiser une intervention →</Link>
         </section>
