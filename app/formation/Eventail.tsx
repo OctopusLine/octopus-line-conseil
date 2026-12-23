@@ -2,11 +2,11 @@
 import { useState } from "react";
 
 const CARTES = [
-  { id: "f-ecoles", c: "ÉCOLES", t: "Comprendre le numérique en entreprise", s: "♠", f: "#9cc3e6", tx: "#02121a" },
-  { id: "f-dsi", c: "DSI", t: "Piloter le système d'information", s: "♥", f: "#f4f1ea", tx: "#02121a" },
-  { id: "f-metiers", c: "MÉTIERS", t: "Le numérique et l'IA au quotidien", s: "♣", f: "#16405f", tx: "#ffffff" },
-  { id: "f-comex", c: "DIRIGEANTS", t: "COMEX / CODIR : numérique, IA, cyber", s: "♦", f: "#e3b55b", tx: "#1a1200" },
-  { id: "f-ia", c: "IA", t: "Usages, risques et conformité", s: "♠", f: "#6fd3bd", tx: "#02121a" },
+  { id: "f-ecoles", c: "ÉCOLES", t: "Comprendre le numérique en entreprise", s: "♣", f: "#9cc3e6", tx: "#02121a" },
+  { id: "f-dsi", c: "DSI", t: "Piloter le système d'information", s: "♦", f: "#f4f1ea", tx: "#02121a" },
+  { id: "f-metiers", c: "MÉTIERS", t: "Le numérique et l'IA au quotidien", s: "♥", f: "#16405f", tx: "#ffffff" },
+  { id: "f-comex", c: "DIRIGEANTS", t: "COMEX / CODIR : numérique, IA, cyber", s: "♠", f: "#e3b55b", tx: "#1a1200" },
+  { id: "f-ia", c: "IA", t: "Joker · Usages, risques et conformité", s: "★", f: "#6fd3bd", tx: "#02121a" },
 ];
 
 export default function Eventail() {
