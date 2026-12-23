@@ -32,3 +32,4 @@ Pour revenir en arrière :
 | 23/12/2026 | 0a39f94 | Formation : bandeau IA, cybersécurité, Green IT et conformité |
 | 23/12/2026 | 2d366df | Formation : bloc « L’actualité entre en classe » (85 %, 2 jours, 4,4 %) |
 | 23/12/2026 | 6c5a39b | Formation : vignettes du support dans « L’actualité entre en classe » |
+| 23/12/2026 | 8dcbb4b | Formation : les trois cartes avec vignettes remontées en haut de page |
