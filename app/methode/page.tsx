@@ -25,7 +25,7 @@ function Etape({ n, titre, children }: { n: string; titre: string; children: Rea
 export default function Methode() {
   return (
     <main lang="fr" style={{ background: C.bg, color: "#fff", minHeight: "100vh", padding: "5vw 6%", fontFamily: "system-ui, sans-serif", display: "flex", flexDirection: "column" }}>
-      <div style={{ maxWidth: "1040px", width: "100%", margin: "0 auto", flex: 1 }}>
+      <div style={{ maxWidth: "1200px", width: "100%", margin: "0 auto", flex: 1 }}>
         <Link href="/" style={{ color: C.vert, textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</Link>
         <div style={{ display: "flex", alignItems: "center", gap: "14px", margin: "1.5rem 0 1rem" }}>
           <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{ borderRadius: "22%" }} />
@@ -154,7 +154,7 @@ export default function Methode() {
           <Link href="/#contact" style={{ background: C.vert, color: "#02121a", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>En parler →</Link>
         </div>
       </div>
-      <footer style={{ maxWidth: "1040px", width: "100%", margin: "3rem auto 0", fontSize: "0.85rem", color: C.gris }}>
+      <footer style={{ maxWidth: "1200px", width: "100%", margin: "3rem auto 0", fontSize: "0.85rem", color: C.gris }}>
         © 2026 Octopus Line Conseil · <Link href="/mentions-legales" style={{ color: "inherit" }}>Mentions légales</Link> · <Link href="/formation" style={{ color: "inherit" }}>Formation</Link>
       </footer>
     </main>
