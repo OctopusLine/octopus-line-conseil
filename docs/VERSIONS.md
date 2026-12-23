@@ -20,3 +20,4 @@ Pour revenir en arrière :
 | 22/12/2026 | (ce commit) | IA : chiffre Bain 5 % / 25 %, consultation du CSE |
 | 22/12/2026 | (ce commit) | Redonner du sens avant de déployer ; premier rendez-vous en 4 temps ; FAQ |
 | 22/12/2026 | (ce commit) | Quiz : coordonnées obligatoires avant de commencer (e-mail pro, téléphone, fonction, effectif), consentement décoché par défaut |
+| 23/12/2026 | (ce commit) | Anti-robot Cloudflare Turnstile (invisible) côté site sur quiz, contact et candidature ; inactif tant que TURNSTILE_SECRET_KEY n est pas réglée dans Supabase |
