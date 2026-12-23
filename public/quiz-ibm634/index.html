@@ -163,14 +163,16 @@ let classeTimer=null;
 const QL={depart:'Quiz de départ',mystere:'Logiciel mystère',ia:'IA vrai ou faux',choix:'Choisir une solution',final:'Quiz final'};
 function classe(){tete('La moyenne de la classe','En direct, sans aucun nom. Actualisation toutes les 5 secondes.');
  put(`<style>.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:8px 0 26px}.big div{background:var(--soft);border-radius:20px;padding:22px;text-align:center}.big strong{display:block;font-size:clamp(56px,11vw,120px);line-height:1;font-weight:800}.big span{font-size:clamp(17px,2.2vw,24px);font-weight:600}.big .or{background:var(--gold);color:#00143f}.qr{font-size:clamp(18px,2.4vw,26px);background:var(--soft);border-radius:14px;padding:14px 18px;margin-bottom:12px}.qr b{color:var(--ko)}</style><div id="cl"><p style="font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;margin:40px 0">Chargement…</p></div><div class="rang">${retour}</div>`);
+ let vu=false;
  const maj=async()=>{const z=$('cl');if(!z)return;try{const r=await fetch(ENVOI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'quiz_classe',quiz:'ibm634'})});const d=await r.json();if(!$('cl'))return;
-  if(!r.ok||!d.ok){z.innerHTML='<p style="font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;margin:40px 0">Résultats momentanément indisponibles</p>';return}
+  if(!r.ok||!d.ok){if(vu)return;z.innerHTML='<p style="font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;margin:40px 0">Résultats momentanément indisponibles</p>';return}
+  vu=true;
   if(!d.assez){z.innerHTML='<p style="font-size:clamp(28px,4vw,48px);font-weight:800;text-align:center;margin:50px 0">En attente des résultats</p>';return}
   const f=v=>v==null?'–':String(v).replace('.',','),pg=d.progression;
   z.innerHTML=`<div class="big"><div><strong>${f(d.depart.moyenne)}</strong><span>Quiz de départ, sur 10</span></div><div class="or"><strong>${f(d.final.moyenne)}</strong><span>Quiz final, sur 10</span></div><div><strong>${d.participants}</strong><span>participants</span></div></div>
   <div class="avis" style="font-size:clamp(18px,2.4vw,26px)"><b style="font-size:inherit">Progression : ${pg.gain==null?'–':(pg.gain>0?'+':'')+f(pg.gain)+' point'+(Math.abs(pg.gain)>=2?'s':'')}</b><p>${pg.gain==null?`En attente : ${pg.telephones} téléphone${pg.telephones>1?'s':''} sur ${d.min} nécessaires ont fait les deux quiz`:`de ${f(pg.depart)} à ${f(pg.final)} sur 10, calculée sur ${pg.telephones} téléphone${pg.telephones>1?'s':''} ayant fait les deux quiz`}.</p></div>
   ${d.top.length?`<h2 style="margin-top:26px">Les 3 questions les plus ratées</h2>${d.top.map(t=>{const q=JEUX[t.jeu]?.q[t.question-1];return `<div class="qr"><b>${t.ratees}×</b> ${esc(QL[t.jeu]||t.jeu)}, question ${t.question}${q?' : '+esc(q.q):''}</div>`}).join('')}`:''}`}
- catch{const z2=$('cl');if(z2)z2.innerHTML='<p style="font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;margin:40px 0">Pas de connexion, nouvel essai dans 5 secondes</p>'}};
+ catch{const z2=$('cl');if(z2&&!vu)z2.innerHTML='<p style="font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;margin:40px 0">Pas de connexion, nouvel essai dans 5 secondes</p>'}};
  maj();classeTimer=setInterval(()=>{if(location.hash!=='#classe'){clearInterval(classeTimer);classeTimer=null;return}maj()},5000)}
 function vue(){if(classeTimer){clearInterval(classeTimer);classeTimer=null}const h=location.hash.slice(1);JEUX[h]?quiz(h):h==='defi'?defi():h==='animateur'?anim():h==='classe'?classe():accueil()}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)aller(b.dataset.go)});addEventListener('hashchange',vue);
