@@ -35,3 +35,4 @@ Pour revenir en arrière :
 | 23/12/2026 | 8dcbb4b | Formation : les trois cartes avec vignettes remontées en haut de page |
 | 23/12/2026 | 66c1c92 | Relecture : typographie, NIS2, Data Hub, guillemets, éventail sur téléphone, mentions légales (diagnostic, Cloudflare), « Un temps de recul », majuscules |
 | 23/12/2026 | 9a4a2c1 | Menu et étiquette de section : « IA & INNOVATION » devient « IA & DATA » (titre et carte CAIO inchangés) |
+| 24/12/2026 | 35c1181 | Formation : vignette IA dans le nouveau style BD (robot qui tend un document dans un open space) |
