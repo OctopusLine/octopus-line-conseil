@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import Eventail from "./Eventail";
 
 export const metadata: Metadata = {
   title: "Formation et séminaires · Octopus Line Conseil",
@@ -56,9 +57,9 @@ const ENSEIGNEMENT = {
 };
 
 type Offre = { pour: string; titre: string; format: string; texte: string; points: string[] };
-function Carte({ o, phare = false }: { o: Offre; phare?: boolean }) {
+function Carte({ o, phare = false, id }: { o: Offre; phare?: boolean; id: string }) {
   return (
-    <section style={{ background: C.card, border: `1px solid ${phare ? C.vert : C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)", display: "flex", flexDirection: "column" }}>
+    <section id={id} className="offre" style={{ background: C.card, border: `1px solid ${phare ? C.vert : C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)", display: "flex", flexDirection: "column" }}>
       <div style={{ fontSize: "0.72rem", fontWeight: 700, color: C.vert, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "0.5rem" }}>{o.pour}</div>
       <h3 style={{ fontSize: phare ? "1.6rem" : "1.25rem", fontWeight: 800, margin: "0 0 0.3rem" }}>{o.titre}</h3>
       <div style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.55)", marginBottom: "0.9rem" }}>{o.format}</div>
@@ -81,23 +82,29 @@ export default function Formation() {
           <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{ borderRadius: "22%" }} />
           <div style={{ fontSize: "0.75rem", fontWeight: 700, color: C.vert, letterSpacing: "0.1em" }}>OCTOPUS LINE CONSEIL · FORMATION</div>
         </div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "2rem", flexWrap: "wrap", marginBottom: "2.4rem" }}>
+          <div style={{ flex: "1 1 420px" }}>
         <h1 style={{ fontSize: "clamp(2rem, 5vw, 2.8rem)", fontWeight: 900, margin: "0 0 1rem" }}>Formation et séminaires</h1>
         <p style={{ color: C.txt, lineHeight: 1.8, fontSize: "1.1rem", margin: "0 0 1rem", maxWidth: "62ch" }}>
           Transmettre fait partie du métier. J&apos;interviens auprès d&apos;étudiants, de comités de direction, d&apos;équipes métiers et d&apos;équipes informatiques, sur le numérique, l&apos;IA et la cybersécurité, avec l&apos;expérience de vingt ans en direction des systèmes d&apos;information.
         </p>
-        <p style={{ color: "#fff", lineHeight: 1.7, fontSize: "1.05rem", margin: "0 0 2.4rem", maxWidth: "62ch", borderLeft: `3px solid ${C.vert}`, paddingLeft: "1rem" }}>
+        <p style={{ color: "#fff", lineHeight: 1.7, fontSize: "1.05rem", margin: "0", maxWidth: "62ch", borderLeft: `3px solid ${C.vert}`, paddingLeft: "1rem" }}>
           Le fil rouge : les métiers utilisent déjà l&apos;IA, souvent sans cadre. Leurs outils doivent être pilotés et gouvernés, pas interdits, et les équipes formées et mises à jour : la formation fait partie de la conduite du changement.
         </p>
+          </div>
+          <Eventail />
+        </div>
 
-        <Carte o={PHARE} phare />
+
+        <Carte o={PHARE} phare id="f-ia" />
 
         <h2 style={titreBloc}>Entreprises</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "1.2rem" }}>
-          {ENTREPRISES.map((o) => <Carte key={o.pour} o={o} />)}
+          {ENTREPRISES.map((o, i) => <Carte key={o.pour} o={o} id={["f-comex", "f-metiers", "f-dsi"][i]} />)}
         </div>
 
         <h2 style={titreBloc}>Enseignement</h2>
-        <div style={{ marginBottom: "2.4rem" }}><Carte o={ENSEIGNEMENT} /></div>
+        <div style={{ marginBottom: "2.4rem" }}><Carte o={ENSEIGNEMENT} id="f-ecoles" /></div>
 
         <section style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 4vw, 2rem)", marginBottom: "1.2rem" }}>
           <h2 style={{ fontSize: "1.2rem", fontWeight: 800, margin: "0 0 0.6rem" }}>Un contenu adapté, pas un catalogue</h2>

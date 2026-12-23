@@ -264,6 +264,7 @@ export default function OctopusLineConseil() {
             <a href="#ai" onClick={(e)=>{e.preventDefault();document.getElementById('ai')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"IA & INNOVATION":"AI & INNOVATION"}</strong></a>
             <a href="#cyber" onClick={(e)=>{e.preventDefault();document.getElementById('cyber')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"CYBERSÉCURITÉ":"CYBERSECURITY"}</strong></a>
             <a href="#methode" onClick={(e)=>{e.preventDefault();document.getElementById('methode')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"MÉTHODE":"METHOD"}</strong></a>
+            <a href="/formation"><strong>FORMATION</strong></a>
             <a href="#contact" onClick={(e)=>{e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}><strong>CONTACT</strong></a>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:"14px"}}>
@@ -296,6 +297,7 @@ export default function OctopusLineConseil() {
           ))}
           <a href="/dsi-de-transition" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre DSI de transition →":"Interim CIO offer →"}</a>
           <a href="/ia-cybersecurite" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre IA & cybersécurité →":"AI & cybersecurity offer →"}</a>
+          <a href="/formation" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Formation et séminaires →":"Training & seminars →"}</a>
           <a href="/diagnostic" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0"}}>{lang==="fr"?"Évaluer mon SI en 5 minutes →":"Assess my IT in 5 minutes →"}</a>
           <a href="tel:+33623733484" style={{marginTop:"10px",textAlign:"center",background:"#6fd3bd",color:"#000",fontWeight:800,padding:"12px",borderRadius:"4px",textDecoration:"none"}}>+33 (0)6 23 73 34 84</a>
         </div>
