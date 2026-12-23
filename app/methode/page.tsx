@@ -53,8 +53,8 @@ export default function Methode() {
         </div>
 
         <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "2.2rem 0 0.4rem" }}>Lire l&apos;architecture : ce qui manque compte autant que ce qui existe</h3>
-        <p style={intro}>Chaque état des lieux passe par une carte du système d&apos;information, couche par couche. Les briques absentes, en rouge, expliquent souvent la lenteur des projets et la fragilité des échanges.</p>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(150px, 190px) 1fr", gap: "1rem" }} className="archi">
+        <p style={intro}>Chaque état des lieux passe par une carte du système d&apos;information, couche par couche, avec le nombre d&apos;applications, la part développée en interne et les flux qui passent directement d&apos;une base à l&apos;autre. Les briques absentes, en rouge, expliquent souvent la lenteur des projets et la fragilité des échanges.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(150px, 190px) 1fr minmax(150px, 200px)", gap: "1rem" }} className="archi">
           <div style={{ background: "#0d2236", borderRadius: "12px", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
             <div style={{ color: "#e3b55b", fontWeight: 800, fontSize: "0.78rem", letterSpacing: "0.1em", textAlign: "center", marginBottom: "0.3rem" }}>SÉCURITÉ ET ACCÈS</div>
             {["Accès distant et double authentification", "Annuaire et comptes", "Protection des postes", "Messagerie protégée", "Surveillance (SOC)", "Gestion des habilitations"].map((x) => (
@@ -64,8 +64,8 @@ export default function Methode() {
           <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
             {[
               { c: "POSTE DE TRAVAIL ET COLLABORATIF", b: [["Bureautique", "messagerie, partage"], ["Gestion documentaire", "documents, archives"], ["Sites et extranet", "site, portails clients"], ["IA bureautique", "assistants, création"]] },
-              { c: "APPLICATIONS", b: [["Cœur métier : ERP", "ventes, achats, stocks, production"], ["Applications spécifiques", "développements internes"], ["Finance et CRM", "comptabilité, relation client"], ["BI", "indicateurs, tableaux de bord"]] },
-              { c: "BASES DE DONNÉES", b: [["Bases applicatives", "une par application, souvent"], ["Bases bureautiques", "fichiers et petites bases"], ["Bases modernes", "à consolider"]] },
+              { c: "APPLICATIONS MÉTIER · SOCLE ERP COMMUN", b: [["Cœur de métier", "R&D, qualité, production, réglementaire, logistique, commercial"], ["Fonctions support", "achats, finance, RH, maintenance, support"], ["Développements internes", "à recenser et documenter"], ["Systèmes externes", "banques, portails, partenaires"]] },
+              { c: "BASES DE DONNÉES", b: [["Bases applicatives", "une par application, souvent"], ["Bases bureautiques", "fichiers et petites bases"], ["BI et reporting", "indicateurs, tableaux de bord"]] },
             ].map((l) => (
               <div key={l.c}>
                 <div style={{ color: "#e3b55b", fontWeight: 800, fontSize: "0.72rem", letterSpacing: "0.1em", marginBottom: "0.4rem" }}>{l.c}</div>
@@ -90,6 +90,12 @@ export default function Methode() {
                 ))}
               </div>
             </div>
+          </div>
+          <div style={{ background: "#0d2236", borderRadius: "12px", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+            <div style={{ color: "#e3b55b", fontWeight: 800, fontSize: "0.78rem", letterSpacing: "0.1em", textAlign: "center", marginBottom: "0.3rem" }}>INFRASTRUCTURE</div>
+            {["Serveurs et hébergement", "Réseau et sites", "Messagerie et collaboration", "Postes et mobilité", "Plateforme de développement", "Outils de la DSI"].map((x) => (
+              <div key={x} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", padding: "0.6rem", fontSize: "0.82rem", textAlign: "center", color: C.txt }}>{x}</div>
+            ))}
           </div>
         </div>
         <p style={{ color: "#fff", fontWeight: 700, lineHeight: 1.6, margin: "1.2rem 0 0", borderLeft: `3px solid ${C.vert}`, paddingLeft: "1rem", maxWidth: "70ch" }}>
