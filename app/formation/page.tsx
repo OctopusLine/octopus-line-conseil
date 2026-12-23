@@ -95,25 +95,9 @@ export default function Formation() {
           <Eventail />
         </div>
 
-        <div aria-label="Trois sujets d'actualité dans toutes nos formations" style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.8rem 1.4rem", border: `1px solid ${C.vert}`, borderRadius: "14px", padding: "1rem 1.4rem", margin: "0 0 2rem" }}>
-          <span style={{ fontWeight: 800, color: "#fff", fontSize: "1.05rem" }}>Trois sujets d&apos;actualité dans toutes nos formations</span>
-          {["Intelligence artificielle", "Cybersécurité", "Green IT et conformité"].map((t) => (
-            <span key={t} style={{ background: C.vert, color: "#0b1622", fontWeight: 700, borderRadius: "999px", padding: "0.35rem 0.9rem", fontSize: "0.95rem" }}>{t}</span>
-          ))}
-        </div>
-
-        <Carte o={PHARE} phare id="f-ia" />
-
-        <h2 style={titreBloc}>Entreprises</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "1.2rem" }}>
-          {ENTREPRISES.map((o, i) => <Carte key={o.pour} o={o} id={["f-comex", "f-metiers", "f-dsi"][i]} />)}
-        </div>
-
-        <h2 style={titreBloc}>Enseignement</h2>
-        <div style={{ marginBottom: "1.2rem" }}><Carte o={ENSEIGNEMENT} id="f-ecoles" /></div>
         <div style={{ background: C.card, border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)", marginBottom: "2.4rem" }}>
-          <h3 style={{ fontSize: "1.15rem", fontWeight: 800, margin: "0 0 0.3rem" }}>L&apos;actualité entre en classe</h3>
-          <p style={{ color: C.txt, margin: "0 0 1.1rem", fontSize: "0.95rem" }}>Trois sujets qui font réagir, traités pendant la matinée.</p>
+          <h3 style={{ fontSize: "1.15rem", fontWeight: 800, margin: "0 0 0.3rem" }}>L&apos;actualité dans toutes nos formations</h3>
+          <p style={{ color: C.txt, margin: "0 0 1.1rem", fontSize: "0.95rem" }}>Trois sujets qui font réagir, traités dans chaque formation, des écoles aux comités de direction.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem" }}>
             {[
               { t: "Intelligence artificielle", img: "/formation/actu-ia.jpg", alt: "Extrait du support : l'IA est déjà dans votre journée, six exemples dessinés", c: "85 %", l: "des 18-24 ans ont déjà utilisé l'IA générative", s: "Et au travail ? Trois règles pour s'en servir sans risque." },
@@ -131,6 +115,17 @@ export default function Formation() {
           </div>
           <p style={{ color: C.txt, fontSize: "0.75rem", margin: "1rem 0 0" }}>Sources : Crédoc, baromètre du numérique 2026 ; Livres Hebdo, novembre 2026 ; Ademe et Arcep, données 2022.</p>
         </div>
+
+        <Carte o={PHARE} phare id="f-ia" />
+
+        <h2 style={titreBloc}>Entreprises</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "1.2rem" }}>
+          {ENTREPRISES.map((o, i) => <Carte key={o.pour} o={o} id={["f-comex", "f-metiers", "f-dsi"][i]} />)}
+        </div>
+
+        <h2 style={titreBloc}>Enseignement</h2>
+        <div style={{ marginBottom: "2.4rem" }}><Carte o={ENSEIGNEMENT} id="f-ecoles" /></div>
+
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "1.2rem", marginBottom: "1.2rem" }}>
           <section style={{ border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 3vw, 1.7rem)" }}>
