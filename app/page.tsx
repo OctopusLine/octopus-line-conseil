@@ -40,9 +40,9 @@ export default function OctopusLineConseil() {
     fr: [
       { color: "#ff4d4d", label: "RSSI / CISO", company: "ETI de l'assurance · 100 à 250 M€", result: "Conformité NIS2 et ISO 27001 structurée, DPO désigné en 3 mois", desc: "Mise en conformité NIS2, ISO 27001, RGPD. Audit complet + PSSI." },
       { color: "#b86cff", label: "CDO · Post-fusion & IA", company: "Groupe immobilier · 250 à 500 M€", result: "-30 % de délais de traitement · +20 % de gain de temps par l'IA", desc: "Post-fusion : Data Hub sur 4 ERP, cloud Azure, carve-out SI. Puis IA générative et automatisation des processus sur les fonctions support, opérations et commerce, avec conduite du changement." },
-      { color: "#ff9800", label: "Gestion de Crise", company: "Énergies renouvelables · 50 à 100 M€", result: "PRA sous 48 h · continuité garantie", desc: "Crise COVID : plan de reprise déployé en 48 heures, continuité de l'activité pendant une levée de fonds." },
+      { color: "#ff9800", label: "Gestion de crise", company: "Énergies renouvelables · 50 à 100 M€", result: "PRA sous 48 h · continuité garantie", desc: "Crise COVID : plan de reprise déployé en 48 heures, continuité de l'activité pendant une levée de fonds." },
       { color: "#00ffd5", label: "DSI · IA & Automatisation", company: "Pharma multi-pays · 250 à 500 M€", result: "+15 à 20 % de productivité, documentés en 6 mois", desc: "Migration SAP. Déploiement ChatGPT & Claude — cas d'usage métier (support, opérations, commercial). Automatisation de 12 processus critiques. Assistants IA sur les fonctions clés." },
-      { color: "#ff9800", label: "DSI de Transition", company: "Assurance · 500 M€ à 1 Md€", result: "DSI opérationnel J+1 · ITIL", desc: "Départ soudain du DSI. Remplacement en urgence, reprise SI, restructuration de l'organisation DSI, catalogue de services et gouvernance SI. Stabilisation des équipes en 30 jours." },
+      { color: "#ff9800", label: "DSI de transition", company: "Assurance · 500 M€ à 1 Md€", result: "DSI opérationnel J+1 · ITIL", desc: "Départ soudain du DSI. Remplacement en urgence, reprise SI, restructuration de l'organisation DSI, catalogue de services et gouvernance SI. Stabilisation des équipes en 30 jours." },
       { color: "#6fd3bd", label: "Pilotage Projet", company: "Assurance · 100 à 250 M€", result: "Mise en service dans le budget et le calendrier, sans rupture pour les courtiers", desc: "Migration plateforme e-commerce & Extranet courtiers. Pilotage bout en bout, COPIL, reporting direction. Budget & délais respectés." },
     ],
     en: [
@@ -376,15 +376,15 @@ export default function OctopusLineConseil() {
             </div>
           </div>
           <div className="tag-list">
-            <div className="tag" style={{borderColor:"rgba(111,211,189,0.4)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Management de Transition":"Interim Management"}</div>
+            <div className="tag" style={{borderColor:"rgba(111,211,189,0.4)",color:"#6fd3bd",background:"rgba(111,211,189,0.06)"}}>{lang==="fr"?"Management de transition":"Interim Management"}</div>
             <div className="tag" style={{borderColor:"rgba(184,108,255,0.4)",color:"#b86cff",background:"rgba(184,108,255,0.06)"}}>{lang==="fr"?"Schéma directeur":"IT Master Plan"}</div>
             <div className="tag" style={{borderColor:"rgba(40,156,255,0.4)",color:"#289cff",background:"rgba(40,156,255,0.06)"}}>{lang==="fr"?"Cloud & Architecture":"Cloud & Architecture"}</div>
-            <div className="tag" style={{borderColor:"rgba(255,152,0,0.4)",color:"#ff9800",background:"rgba(255,152,0,0.06)"}}>{lang==="fr"?"Direction de Programme":"Programme Direction"}</div>
+            <div className="tag" style={{borderColor:"rgba(255,152,0,0.4)",color:"#ff9800",background:"rgba(255,152,0,0.06)"}}>{lang==="fr"?"Direction de programme":"Programme Direction"}</div>
             <div className="tag" style={{borderColor:"rgba(0,255,213,0.55)",color:"#00ffd5",background:"rgba(0,255,213,0.16)",fontWeight:800}}>{lang==="fr"?"IA & Gouvernance IA":"AI & AI Governance"}</div>
             <div className="tag" style={{borderColor:"rgba(53,255,156,0.4)",color:"#35ff9c",background:"rgba(53,255,156,0.06)"}}>{lang==="fr"?"Green IT":"Green IT"}</div>
             <div className="tag" style={{borderColor:"rgba(255,77,77,0.55)",color:"#ff4d4d",background:"rgba(255,77,77,0.16)",fontWeight:800}}>{lang==="fr"?"Cybersécurité":"Cybersecurity"}</div>
             <div className="tag" style={{borderColor:"rgba(184,108,255,0.4)",color:"#b86cff",background:"rgba(184,108,255,0.06)"}}>{lang==="fr"?"Fusion & M&A":"M&A"}</div>
-            <div className="tag" style={{borderColor:"rgba(255,107,107,0.4)",color:"#ff6b6b",background:"rgba(255,107,107,0.06)"}}>{lang==="fr"?"Gestion de Crise":"Crisis Management"}</div>
+            <div className="tag" style={{borderColor:"rgba(255,107,107,0.4)",color:"#ff6b6b",background:"rgba(255,107,107,0.06)"}}>{lang==="fr"?"Gestion de crise":"Crisis Management"}</div>
           </div>
           <div style={{background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:12,padding:"18px"}}>
             <p style={{fontSize:"0.78rem",color:"rgba(255,255,255,0.5)",lineHeight:1.7,marginBottom:"8px"}}>{lang==="fr"?"Missions directes ou via cabinets partenaires. Management de transition, transformation SI, gouvernance IT, cybersécurité, IA & Innovation.":"Direct assignments or partner firms. Interim management, IT transformation, IT governance, cybersecurity, AI & Innovation."}</p>
@@ -486,13 +486,13 @@ export default function OctopusLineConseil() {
         </div>
         <div style={{maxWidth:"1280px",margin:"0 auto",width:"100%",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"24px"}} className="expertises-grid reveal">
           {(lang==="fr"?[
-            {n:"01",t:"DSI de Transition",c:"#6fd3bd",i:"relais",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
+            {n:"01",t:"DSI de transition",c:"#6fd3bd",i:"relais",d:"Transition de direction, restructuration, gouvernance DSI, pilotage de la performance et alignement business."},
             {n:"02",t:"Schéma directeur & Transformation SI",c:"#b86cff",i:"carte",d:"Cartographie du SI, diagnostic, schéma directeur, feuille de route, stratégie ERP et modernisation du SI."},
             {n:"03",t:"IA & CAIO de transition",c:"#00ffd5",i:"ia",d:"Stratégie IA, IA générative et agentique, gouvernance IA et AI Act, dialogue social et consultation du CSE, passage du POC à l'industrialisation."},
             {n:"04",t:"Cybersécurité & RSSI de transition",c:"#ff4d4d",i:"bouclier",d:"Conformité et diagnostic cyber, NIS2, DORA, RGPD, ISO 27001, PCA/PRA et preuves pour l'assureur et l'auditeur."},
             {n:"05",t:"Architecture & CTO de transition",c:"#289cff",i:"cloud",d:"Architecture et urbanisation du SI, cloud hybride et Kubernetes, orchestration des API et des agents IA, pilotage de l'infogérance et réversibilité des contrats."},
-            {n:"06",t:"Direction de Programme",c:"#ff9800",i:"jalons",d:"Programmes complexes, appels d'offres et intégrateurs, maîtrise des coûts, des délais et de la qualité."},
-            {n:"07",t:"Gestion de Crise",c:"#ff6b6b",i:"phare",d:"Crise IT ou managériale, départ soudain du DSI, remédiation et stabilisation rapide."},
+            {n:"06",t:"Direction de programme",c:"#ff9800",i:"jalons",d:"Programmes complexes, appels d'offres et intégrateurs, maîtrise des coûts, des délais et de la qualité."},
+            {n:"07",t:"Gestion de crise",c:"#ff6b6b",i:"phare",d:"Crise IT ou managériale, départ soudain du DSI, remédiation et stabilisation rapide."},
             {n:"08",t:"Green IT & Optimisation des coûts",c:"#35ff9c",i:"feuille",d:"Virtualisation, rationalisation du parc et des applications, réemploi du matériel, démarche RSE."}
           ]:[
             {n:"01",t:"Interim CIO",c:"#6fd3bd",i:"relais",d:"Interim leadership, restructuring, IT governance, performance management and business alignment."},
@@ -538,7 +538,7 @@ export default function OctopusLineConseil() {
           </div>
           <h2 className="section-title">
             {lang==="fr"?"Diagnostic SI &":"IT Assessment &"}<br/>
-            <span style={{color:"#6fd3bd"}}>{lang==="fr"?"Schéma Directeur.":"IT Master Plan."}</span>
+            <span style={{color:"#6fd3bd"}}>{lang==="fr"?"Schéma directeur.":"IT Master Plan."}</span>
           </h2>
           <p className="section-sub">
             {lang==="fr"
@@ -554,13 +554,13 @@ export default function OctopusLineConseil() {
             <div style={{display:"flex",alignItems:"center",gap:"1rem",marginBottom:"1.5rem"}}>
               <Icon name="carte" size={26}/>
               <div>
-                <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Schéma Directeur SI":"IT Master Plan"}</div>
+                <div style={{fontSize:"1.1rem",fontWeight:900,color:"#fff"}}>{lang==="fr"?"Schéma directeur SI":"IT Master Plan"}</div>
                 <div style={{fontSize:"0.65rem",fontWeight:700,color:"#6fd3bd",textTransform:"uppercase",letterSpacing:"0.08em"}}>{lang==="fr"?"Aligner votre SI sur votre stratégie business":"Align your IT with your business strategy"}</div>
               </div>
             </div>
             <div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
               {(lang==="fr"?[
-                {t:"Définition du Schéma Directeur Informatique",d:"Assister la Direction pour définir le plan pluriannuel destiné à aligner le développement du Système d'Information sur la stratégie de l'entreprise."},
+                {t:"Définition du schéma directeur informatique",d:"Assister la Direction pour définir le plan pluriannuel destiné à aligner le développement du Système d'Information sur la stratégie de l'entreprise."},
                 {t:"Feuille de route SI",d:"Traduire le schéma directeur en une trajectoire à 3 ans et une feuille de route détaillée à 12 mois, en assurant la cohérence entre les projets."},
                 {t:"Pilotage du schéma directeur",d:"Garantir auprès de la Direction générale la cohérence de son exécution : arbitrage, priorisation et gouvernance des projets."},
               ]:[
@@ -990,7 +990,7 @@ export default function OctopusLineConseil() {
               <blockquote style={{fontSize:"0.95rem",fontStyle:"italic",color:"rgba(255,255,255,0.65)",lineHeight:1.8,marginBottom:"0.8rem"}}>
                 {lang==="fr"?"« ":"“"}{lang==="fr"?"La DSI ne doit pas être un centre de coûts — c'est un levier de croissance. Notre réseau transforme votre SI en avantage concurrentiel mesurable.":"IT should not be a cost center — it's a growth lever. Our network transforms your IT into measurable competitive advantage."}{lang==="fr"?" »":"”"}
               </blockquote>
-              <div style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:600}}>— Octopus Line Conseil · {lang==="fr"?"Cabinet de Conseil & Management de Transition IT":"IT Consulting & Interim Management"}</div>
+              <div style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:600}}>— Octopus Line Conseil · {lang==="fr"?"Cabinet de conseil & management de transition IT":"IT Consulting & Interim Management"}</div>
             </div>
           </div>
           <div className="principes-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>
