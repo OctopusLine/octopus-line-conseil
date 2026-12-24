@@ -159,7 +159,20 @@ export default function OctopusLineConseil() {
         .specialiste-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
         .bascule-grid { display:grid; grid-template-columns:1fr 180px 1fr; gap:1.2rem; align-items:center; }
         .marches { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; align-items:start; }
-        .marche { position:relative; text-align:left; font:inherit; color:inherit; cursor:pointer; border-radius:10px; padding:10px; margin-top:calc((7 - var(--i)) * 30px); min-height:150px; background:hsla(var(--h),85%,55%,0.10); border:1px solid hsla(var(--h),85%,60%,0.5); }
+        .marches-z { display:flex; align-items:flex-end; gap:12px; }
+        .zone { flex:var(--n); min-width:0; border:2px solid; border-radius:12px; padding:12px 8px 12px; display:flex; flex-direction:column; }
+        .zone-subir { border-color:rgba(228,87,61,0.5); background:rgba(228,87,61,0.06); }
+        .zone-decider { border-color:rgba(255,200,90,0.75); background:rgba(255,200,90,0.09); padding-top:34px; }
+        .zone-piloter { border-color:rgba(111,211,189,0.5); background:rgba(111,211,189,0.06); }
+        .zone-t { align-self:center; min-width:150px; text-align:center; font-weight:900; font-size:1.05rem; letter-spacing:0.08em; border:2.5px solid; border-radius:8px; padding:6px 12px; margin-bottom:26px; background:#101C2B; }
+        .zone-subir .zone-t { color:hsl(0,80%,62%); border-color:hsl(0,80%,62%); }
+        .zone-decider .zone-t { color:hsl(42,100%,68%); border-color:hsl(42,100%,68%); }
+        .zone-piloter .zone-t { color:hsl(166,60%,62%); border-color:hsl(166,60%,62%); }
+        .zone-row { display:flex; gap:8px; align-items:flex-end; }
+        .zone-row .marche { flex:1; min-width:0; margin-bottom:calc(var(--i) * 26px); }
+        .zone-c { text-align:center; font-weight:800; color:#fff; font-size:1rem; margin-top:16px; }
+        .marche-cta { display:block; margin-top:10px; background:#0E2A47; color:#fff; font-weight:800; font-size:0.72rem; padding:7px 6px; border-radius:6px; text-align:center; }
+        .marche { position:relative; text-align:left; font:inherit; color:inherit; cursor:pointer; border-radius:10px; padding:10px; min-height:150px; background:hsla(var(--h),85%,55%,0.10); border:1px solid hsla(var(--h),85%,60%,0.5); }
         .marche-pivot { background:hsl(42,100%,68%); border-color:hsl(42,100%,68%); color:#1a1000; }
         .marche-t { font-weight:900; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.03em; }
         .marche-t { color:hsl(var(--h),85%,70%); }
@@ -180,7 +193,7 @@ export default function OctopusLineConseil() {
         .faq-item summary::-webkit-details-marker { display:none; }
         .faq-item p { color:rgba(255,255,255,0.65); line-height:1.65; margin:0 0 1rem; max-width:860px; }
         .engagements-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1rem; }
-        @media(max-width:1100px) and (min-width:769px){ .marches { grid-template-columns:repeat(4,minmax(0,1fr)); } .marche { margin-top:0; } }
+        @media(max-width:1100px) and (min-width:769px){ .marches-z { flex-direction:column; align-items:stretch; } .zone-row .marche { margin-bottom:0; } }
 
         footer { padding:2vw 4vw; border-top:1px solid rgba(255,255,255,0.06); display:flex; justify-content:flex-start; align-items:center; color:rgba(255,255,255,0.4); font-size:0.8rem; gap:2rem; flex-wrap:wrap; }
 
@@ -229,6 +242,9 @@ export default function OctopusLineConseil() {
           .marche { margin-top:0; min-height:0; width:100%; }
           .marche-res { grid-template-columns:1fr; }
           .marches { display:flex; flex-direction:column; gap:8px; }
+          .marches-z { flex-direction:column; align-items:stretch; }
+          .zone-row { flex-direction:column; align-items:stretch; }
+          .zone-row .marche { margin-bottom:0; }
           .bascule-arrow { transform:rotate(90deg); display:inline-block; }
           .methode-grid { grid-template-columns:1fr !important; gap:2rem !important; }
           .strategie-grid { grid-template-columns:1fr !important; }
@@ -777,17 +793,30 @@ export default function OctopusLineConseil() {
               ["Protect","Sensitive data, AI agents, access.","Cybersecurity","Your framework is solid and secure. The value still has to be proven.","Deliver","Put 2 or 3 use cases into production, measure gains and drive adoption."],
               ["Deliver","Use cases in production, measured gains, teams adopting.","Go-live & change","You are among the most advanced companies. The challenge is to keep the pace and stay in control.","Stay ahead","Regular outside perspective: measured gains, compliance, new uses."]
             ];
-          const H=[0,16,30,42,75,100,130,160];
+          const H=[0,16,30,42,42,150,160,166];
           const r=marche===null?null:M[marche];
           return (<>
-          <div className="marches" role="radiogroup" aria-label={lang==="fr"?"Votre marche face à l'IA":"Your AI step"}>
-            {M.map(([t,d,o],i)=>(
-              <button type="button" role="radio" aria-checked={marche===i} key={t} onClick={()=>{setMarche(i);if(window.innerWidth<769)setTimeout(()=>document.querySelector(".marche-res")?.scrollIntoView({behavior:"smooth",block:"start"}),50);}} className={"marche"+(i===3?" marche-pivot":"")+(marche===i?" marche-sel":"")} style={{["--i" as string]:i,["--h" as string]:H[i]} as React.CSSProperties}>
-                {marche===i && <span className="marche-tag">{lang==="fr"?"VOTRE CHOIX":"YOUR PICK"}</span>}
-                <div className="marche-t">{t}</div>
-                <div className="marche-d">{d}</div>
-                {o && <div className="marche-o">{o}</div>}
-              </button>
+          <div className="marches-z" role="radiogroup" aria-label={lang==="fr"?"Votre marche face à l'IA":"Your AI step"}>
+            {[
+              {k:"subir",t:lang==="fr"?"SUBIR":"REACT",c:lang==="fr"?"L'IA s'installe sans vous":"AI moves in without you",ix:[0,1,2]},
+              {k:"decider",t:lang==="fr"?"DÉCIDER":"DECIDE",c:lang==="fr"?"Vous reprenez la main":"You take back control",ix:[3,4]},
+              {k:"piloter",t:lang==="fr"?"PILOTER":"LEAD",c:lang==="fr"?"Des gains mesurés, des risques maîtrisés":"Measured gains, risks under control",ix:[5,6,7]},
+            ].map((z)=>(
+              <div key={z.k} className={"zone zone-"+z.k} style={{["--n" as string]:z.ix.length} as React.CSSProperties}>
+                <div className="zone-t">{z.t}</div>
+                <div className="zone-row">
+                  {z.ix.map((i)=>{const [t,d,o]=M[i];return(
+                    <button type="button" role="radio" aria-checked={marche===i} key={t} onClick={()=>{setMarche(i);if(window.innerWidth<769)setTimeout(()=>document.querySelector(".marche-res")?.scrollIntoView({behavior:"smooth",block:"start"}),50);}} className={"marche"+(i===3?" marche-pivot":"")+(marche===i?" marche-sel":"")} style={{["--i" as string]:i,["--h" as string]:H[i]} as React.CSSProperties}>
+                      {marche===i && <span className="marche-tag">{lang==="fr"?"VOUS ÊTES ICI":"YOU ARE HERE"}</span>}
+                      <div className="marche-t">{t}</div>
+                      <div className="marche-d">{d}</div>
+                      {o && <div className="marche-o">{o}</div>}
+                      {i===3 && <span className="marche-cta">{lang==="fr"?"Passer la bascule →":"Make the shift →"}</span>}
+                    </button>
+                  );})}
+                </div>
+                <div className="zone-c">{z.c}</div>
+              </div>
             ))}
           </div>
           {r && (
@@ -799,6 +828,7 @@ export default function OctopusLineConseil() {
                 <p style={{color:"rgba(255,255,255,0.72)",lineHeight:1.65,margin:0}}>{r[5]}</p>
               </div>
               <div style={{display:"flex",flexDirection:"column",gap:"10px",justifyContent:"center"}}>
+                {marche===3 && <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" style={{background:"#c9a24a",color:"#101C2B",fontWeight:800,padding:"14px",borderRadius:"6px",textAlign:"center",textDecoration:"none",fontSize:"1rem"}}>{lang==="fr"?"Passer la bascule : 30 minutes pour en parler →":"Make the shift: a 30-minute call →"}</a>}
                 <button type="button" onClick={()=>goTo("contact")} style={{background:"#6fd3bd",color:"#000",fontWeight:800,padding:"14px",borderRadius:"6px",border:"none",cursor:"pointer",fontSize:"1rem"}}>{lang==="fr"?"Demander un diagnostic IA →":"Request an AI assessment →"}</button>
                 <a href="/diagnostic" style={{border:"1px solid #6fd3bd",color:"#6fd3bd",fontWeight:800,padding:"13px",borderRadius:"6px",textAlign:"center",textDecoration:"none"}}>{lang==="fr"?"Faire le diagnostic complet (5 min)":"Take the full assessment (5 min)"}</a>
                 <div style={{color:"rgba(255,255,255,0.4)",fontSize:"0.75rem"}}>{lang==="fr"?"Aucune donnée enregistrée : votre réponse reste sur votre écran.":"Nothing is stored: your answer stays on your screen."}</div>
