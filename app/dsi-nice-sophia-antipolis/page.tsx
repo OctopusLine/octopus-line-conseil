@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const fr: Offer = {
   icon: "carte",
-  label: "Nice · Sophia Antipolis · Côte d'Azur · Sur place, quand vous en avez besoin",
+  label: "Nice · Sophia Antipolis · Monaco · Côte d'Azur · Sur place, quand vous en avez besoin",
   title: "Un DSI à Nice et Sophia Antipolis,",
   accent: "de transition ou à temps partagé.",
   intro: "Basé à Nice, j'interviens auprès des PME, ETI et filiales de groupes de Sophia Antipolis, Nice, Cannes, Antibes, Grasse et Monaco. Management de transition quand la DSI doit être reprise en main, DSI à temps partagé quand vous n'avez pas besoin d'un DSI à plein temps, et accompagnement IA et cybersécurité. Un expert senior en direct, sans intermédiaire.",
@@ -40,7 +40,7 @@ const fr: Offer = {
 
 const en: Offer = {
   icon: "carte",
-  label: "Nice · Sophia Antipolis · French Riviera · On site, when you need one",
+  label: "Nice · Sophia Antipolis · Monaco · French Riviera · On site, when you need one",
   title: "A CIO in Nice and Sophia Antipolis,",
   accent: "interim or part-time.",
   intro: "Based in Nice, I work with SMEs, mid-caps and group subsidiaries in Sophia Antipolis, Nice, Cannes, Antibes, Grasse and Monaco. Interim management when the IT function needs taking over, part-time CIO when you do not need a full-time CIO, and AI and cybersecurity support. A senior expert, directly, with no intermediary.",
