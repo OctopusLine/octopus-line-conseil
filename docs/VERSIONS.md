@@ -41,3 +41,4 @@ Pour revenir en arrière :
 | 24/12/2026 | 4c73aa1 | Accueil : boutons de prise de rendez-vous Calendly (contact et temps partagé) |
 | 24/12/2026 | b0a425e | Menu : bouton Rendez-vous (ordinateur, pages d'offre) et entrée dans le menu téléphone |
 | 24/12/2026 | 70c0e65 | Fond du site en bleu nuit adouci (variante M), cartes accordées. Retour arrière possible vers ac76e97 (noir bleuté) |
+| 24/12/2026 | 15a448a | Page locale DSI à Nice et Sophia Antipolis (/dsi-nice-sophia-antipolis), lien en pied de page |
