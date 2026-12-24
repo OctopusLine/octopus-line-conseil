@@ -36,3 +36,4 @@ Pour revenir en arrière :
 | 23/12/2026 | 66c1c92 | Relecture : typographie, NIS2, Data Hub, guillemets, éventail sur téléphone, mentions légales (diagnostic, Cloudflare), « Un temps de recul », majuscules |
 | 23/12/2026 | 9a4a2c1 | Menu et étiquette de section : « IA & INNOVATION » devient « IA & DATA » (titre et carte CAIO inchangés) |
 | 24/12/2026 | 35c1181 | Formation : vignette IA dans le nouveau style BD (robot qui tend un document dans un open space) |
+| 24/12/2026 | b1c9dcc | Formation : vignettes Cybersécurité (bureau à l'arrêt après l'attaque de l'éditeur) et Green IT (reconditionnement en salle serveurs) dans le nouveau style BD |
