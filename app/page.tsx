@@ -511,6 +511,10 @@ export default function OctopusLineConseil() {
               </tbody>
             </table>
           </div>
+          <div style={{marginTop:"1.2rem",display:"flex",alignItems:"center",gap:"1rem",flexWrap:"wrap"}}>
+            <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"12px 20px",borderRadius:"6px",fontWeight:800,fontSize:"0.88rem",textDecoration:"none",background:"#c9a24a",color:"#020b18",border:"1px solid #c9a24a"}}>{lang==="fr"?"En parler 30 minutes":"Talk it over for 30 minutes"}</a>
+            <div style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.5)"}}>{lang==="fr"?"Un premier échange, en visio.":"A first conversation, by video call."}</div>
+          </div>
         </div>
 
               {/* EXPERTISES */}
@@ -1231,6 +1235,10 @@ export default function OctopusLineConseil() {
         </div>
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"0 auto",background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.15)",borderRadius:"18px",padding:"32px"}}>
           <h3 style={{fontSize:"1.4rem",fontWeight:900,marginBottom:"20px"}}>{lang==="fr"?"Échangez avec un expert":"Talk with an expert"}</h3>
+          <div style={{display:"flex",alignItems:"center",gap:"1rem",flexWrap:"wrap",marginBottom:"22px",paddingBottom:"22px",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
+            <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"12px 20px",borderRadius:"6px",fontWeight:800,fontSize:"0.88rem",textDecoration:"none",background:"#c9a24a",color:"#020b18",border:"1px solid #c9a24a"}}>{lang==="fr"?"Prendre rendez-vous : 30 minutes en visio":"Book a 30-minute video call"}</a>
+            <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.55)"}}>{lang==="fr"?"Choisissez directement un créneau dans mon agenda, ou écrivez-moi ci-dessous.":"Pick a slot in my calendar directly, or write to me below."}</div>
+          </div>
           <ContactForm lang={lang==="fr"?"fr":"en"} />
           <div style={{display:"flex",alignItems:"center",gap:"1rem",flexWrap:"wrap",marginTop:"18px"}}>
             <a href="tel:+33623733484" style={{fontSize:"0.88rem",fontWeight:700,color:"#6fd3bd",textDecoration:"none"}}>+33 (0)6 23 73 34 84</a>
