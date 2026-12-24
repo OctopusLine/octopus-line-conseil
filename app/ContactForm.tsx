@@ -15,7 +15,7 @@ const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxx
 
 const ROLE_EN: Record<string, string> = { "Direction générale": "Executive management", DSI: "CIO", RSSI: "CISO", DPO: "DPO", DAF: "CFO", Autre: "Other" };
 
-const field = { padding: "14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.1)", background: "#133232", color: "white", width: "100%" } as const;
+const field = { padding: "14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.1)", background: "#18283A", color: "white", width: "100%" } as const;
 
 // Adresse de secours assemblée ici, jamais écrite telle quelle dans la page.
 const fallbackAddress = () => ["contact", ["octopus-line-conseil", "com"].join(".")].join("@");

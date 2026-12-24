@@ -11,7 +11,7 @@ const p = { lineHeight: 1.8, color: "rgba(255,255,255,0.75)", margin: "0 0 0.6re
 
 export default function MentionsLegales() {
   return (
-    <main style={{ background: "#0C2424", color: "#fff", minHeight: "100vh", padding: "6vw 6%", fontFamily: "system-ui, sans-serif" }}>
+    <main style={{ background: "#101C2B", color: "#fff", minHeight: "100vh", padding: "6vw 6%", fontFamily: "system-ui, sans-serif" }}>
       <div style={{ maxWidth: "820px", margin: "0 auto" }}>
         <Link href="/" style={{ color: "#00bfff", textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</Link>
         <h1 style={{ fontSize: "2rem", fontWeight: 900, margin: "1.5rem 0 0.5rem" }}>Mentions légales</h1>
