@@ -58,11 +58,13 @@ export default function OctopusLineConseil() {
   const modes = {
     fr: [
       { icon: "cible", color: "#6fd3bd", title: "Mission directe", desc: "Management de transition (DSI, CTO, CAIO, RSSI), audit et diagnostic SI, IA ou cyber, direction de programme. Un expert senior intervient directement chez vous, interlocuteur du CODIR et de la DG." },
+      { icon: "relais", color: "#c9a24a", title: "DSI à temps partagé", desc: "Votre direction informatique tenue dans la durée, de 2 à 6 jours par mois, sans recruter un DSI à plein temps. On démarre par un diagnostic et un plan d'actions priorisé, puis : comité informatique mensuel avec la direction, pilotage des prestataires et renégociation des contrats, sécurité, sauvegardes et plan de reprise, feuille de route et budget, formation des équipes et encadrement des usages de l'IA. Forfait mensuel ajusté à votre activité." },
       { icon: "poignee", color: "#00ffd5", title: "Recrutement de dirigeants IT", desc: "DSI, RSSI, CAIO, en relais de nos missions : recrutement du successeur pendant la mission, recrutement des profils identifiés par un diagnostic, ou pré-embauche d'un expert de notre réseau, en lien avec un cabinet partenaire. Critères validés par votre direction, décision finale chez vous." },
       { icon: "lien", color: "#ff9800", title: "Partenariats", desc: "Co-traitance et apport d'affaires avec des cabinets de management de transition reconnus." },
     ],
     en: [
       { icon: "cible", color: "#6fd3bd", title: "Direct assignment", desc: "Interim management (CIO, CTO, CAIO, CISO), IT, AI or cyber audits and assessments, programme direction. A senior expert works directly with you, as a counterpart of the executive team." },
+      { icon: "relais", color: "#c9a24a", title: "Part-time CIO", desc: "Your IT function run over the long term, 2 to 6 days a month, without hiring a full-time CIO. We start with an assessment and a prioritised action plan, then: a monthly IT committee with the executive team, supplier management and contract renegotiation, security, backups and disaster recovery, roadmap and budget, staff training and governance of AI use. Monthly fee adjusted to your activity." },
       { icon: "poignee", color: "#00ffd5", title: "IT executive search", desc: "CIO, CISO, CAIO, alongside our assignments: hiring the successor during the interim, hiring the profiles identified by an assessment, or a try-before-you-hire with an expert from our network. Criteria approved by your executive team, final decision yours." },
       { icon: "lien", color: "#ff9800", title: "Partnerships", desc: "Co-delivery and business referrals with recognised interim management firms." },
     ]
@@ -150,7 +152,7 @@ export default function OctopusLineConseil() {
         .mission-card { background:#071120; border-radius:12px; padding:1.2rem; border:1px solid rgba(255,255,255,0.06); }
 
         /* MODES */
-        .modes-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:2rem; }
+        .modes-grid { width:100%; max-width:1280px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin-bottom:2rem; }
         .mode-card { border-radius:10px; padding:1.5rem; }
         .offres-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
         .situations-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
@@ -190,7 +192,7 @@ export default function OctopusLineConseil() {
           .expertise-grid, .cyber-grid { grid-template-columns:1fr 1fr; }
           .methode-grid { grid-template-columns:1fr; gap:2rem; }
           .missions-grid { grid-template-columns:1fr 1fr; }
-          .modes-grid { grid-template-columns:1fr; }
+          .modes-grid { grid-template-columns:1fr 1fr; }
           .engagements-grid { grid-template-columns:1fr 1fr; }
           .situations-grid { grid-template-columns:1fr 1fr; }
           .offres-grid { grid-template-columns:1fr; max-width:520px; }
@@ -216,6 +218,8 @@ export default function OctopusLineConseil() {
           .role-box { min-height:auto; }
           .missions-grid { grid-template-columns:1fr; }
           .modes-grid { grid-template-columns:1fr; }
+          .tp-table { font-size:0.72rem !important; }
+          .tp-table th, .tp-table td { padding:0.45rem 0.3rem !important; }
           .engagements-grid { grid-template-columns:1fr; }
           .situations-grid, .specialiste-grid, .offres-grid { grid-template-columns:1fr; }
           .bascule-grid { grid-template-columns:1fr; }
@@ -457,7 +461,7 @@ export default function OctopusLineConseil() {
               <div>{lang==="fr"?"COMMENT NOUS INTERVENONS":"HOW WE WORK"}</div>
             </div>
           </div>
-          <h2 className="section-title">{lang==="fr"?"Trois façons d'intervenir,":"Three ways to engage,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"une seule exigence : l'impact.":"one single requirement: impact."}</span></h2>
+          <h2 className="section-title">{lang==="fr"?"Quatre façons d'intervenir,":"Four ways to engage,"}<br/><span style={{color:"#6fd3bd"}}>{lang==="fr"?"une seule exigence : l'impact.":"one single requirement: impact."}</span></h2>
         </div>
         <div className="modes-grid reveal" style={{maxWidth:"1280px",margin:"0 auto 3rem"}}>
           {modes[lang].map((m,i)=>(
@@ -467,6 +471,46 @@ export default function OctopusLineConseil() {
               <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.55)",lineHeight:1.7}}>{m.desc}</div>
             </div>
           ))}
+        </div>
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",minWidth:0,boxSizing:"border-box",margin:"0 auto 3rem",background:"rgba(8,18,38,0.6)",border:"1px solid rgba(201,162,74,0.25)",borderRadius:"10px",padding:"1.5rem"}}>
+          <div style={{fontSize:"1rem",fontWeight:800,color:"#fff",marginBottom:"0.3rem"}}>{lang==="fr"?"Transition ou temps partagé : lequel pour vous ?":"Interim or part-time: which one for you?"}</div>
+          <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.55)",marginBottom:"1rem"}}>{lang==="fr"?"Le diagnostic flash aide à choisir. Les deux formules s'enchaînent : une transition peut se poursuivre à temps partagé.":"The flash assessment helps you choose. The two formats follow on: an interim assignment can continue part-time."}</div>
+          <div style={{overflowX:"auto",maxWidth:"100%"}}>
+            <table className="tp-table" style={{width:"100%",borderCollapse:"collapse",fontSize:"0.82rem"}}>
+              <thead>
+                <tr>
+                  <th style={{textAlign:"left",padding:"0.6rem",color:"rgba(255,255,255,0.45)",fontWeight:600,borderBottom:"1px solid rgba(255,255,255,0.08)"}}></th>
+                  <th style={{textAlign:"left",padding:"0.6rem",color:"#6fd3bd",fontWeight:800,borderBottom:"1px solid rgba(255,255,255,0.08)"}}>{lang==="fr"?"Management de transition":"Interim management"}</th>
+                  <th style={{textAlign:"left",padding:"0.6rem",color:"#c9a24a",fontWeight:800,borderBottom:"1px solid rgba(255,255,255,0.08)"}}>{lang==="fr"?"DSI à temps partagé":"Part-time CIO"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(lang==="fr"?[
+                  ["Besoin","Remplacer, redresser, conduire un projet","Piloter l'informatique en continu"],
+                  ["Démarrage","Immersion et constat dès les premiers jours","Diagnostic, puis plan d'actions priorisé"],
+                  ["Rythme","3 à 5 jours par semaine","2 à 6 jours par mois"],
+                  ["Durée","3 à 9 mois","12 mois et plus"],
+                  ["Résultat","Le projet est mené, le relais est passé","La fonction est tenue : sécurité, budget, prestataires, IA"],
+                  ["Pour le dirigeant","Un cadre opérationnel qui tient la barre","Un interlocuteur unique, sans recrutement ni gestion RH"],
+                  ["Budget","Tarif journalier, sur la durée de la mission","Forfait mensuel, ajustable selon l'activité"],
+                ]:[
+                  ["Need","Replace, turn around, lead a project","Run IT on an ongoing basis"],
+                  ["Start","Immersion and findings in the first days","Assessment, then a prioritised action plan"],
+                  ["Pace","3 to 5 days a week","2 to 6 days a month"],
+                  ["Duration","3 to 9 months","12 months or more"],
+                  ["Outcome","The project is delivered, the handover done","The function is covered: security, budget, suppliers, AI"],
+                  ["For the CEO","A hands-on executive at the helm","A single point of contact, no hiring or HR admin"],
+                  ["Budget","Daily rate, for the length of the assignment","Monthly fee, adjustable to your activity"],
+                ]).map(([k,a,b])=>(
+                  <tr key={k}>
+                    <td style={{padding:"0.6rem",color:"#fff",fontWeight:700,borderBottom:"1px solid rgba(255,255,255,0.05)"}}>{k}</td>
+                    <td style={{padding:"0.6rem",color:"rgba(255,255,255,0.65)",borderBottom:"1px solid rgba(255,255,255,0.05)"}}>{a}</td>
+                    <td style={{padding:"0.6rem",color:"rgba(255,255,255,0.65)",borderBottom:"1px solid rgba(255,255,255,0.05)"}}>{b}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
               {/* EXPERTISES */}
