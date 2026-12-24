@@ -17,7 +17,7 @@ const TJM = [...Array.from({ length: 9 }, (_, i) => `${(600 + i * 100).toLocaleS
 const TJM_EN: Record<string, string> = { "Plus de 1 500 €": "Over €1,500", "À discuter": "To be discussed" };
 const AVAIL_EN: Record<string, string> = { "Immédiate": "Immediate", "Sous 1 mois": "Within 1 month", "Sous 3 mois": "Within 3 months", "À préciser": "To be confirmed" };
 const PROFILE_EN: Record<string, string> = { "DSI / CIO": "CIO", CTO: "CTO", CAIO: "CAIO", "RSSI / CISO": "CISO", "Directeur de programme": "Programme director", "Chef de projet": "Project manager", Architecte: "Architect", Autre: "Other" };
-const field = { padding: "12px", borderRadius: "8px", border: "1px solid rgba(111,211,189,0.2)", background: "#071120", color: "white", width: "100%" } as const;
+const field = { padding: "12px", borderRadius: "8px", border: "1px solid rgba(111,211,189,0.2)", background: "#133232", color: "white", width: "100%" } as const;
 const fallbackAddress = () => ["contact", ["octopus-line-conseil", "com"].join(".")].join("@");
 
 function toBase64(file: File): Promise<string> {

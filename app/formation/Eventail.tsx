@@ -2,11 +2,11 @@
 import { useState } from "react";
 
 const CARTES = [
-  { id: "f-ia", c: "IA", t: "Le joker : usages, risques, conformité", s: "★", f: "#6fd3bd", tx: "#02121a" },
+  { id: "f-ia", c: "IA", t: "Le joker : usages, risques, conformité", s: "★", f: "#6fd3bd", tx: "#0D2525" },
   { id: "f-comex", c: "DIRIGEANTS", t: "COMEX / CODIR : numérique, IA, cyber", s: "♠", f: "#e3b55b", tx: "#1a1200" },
   { id: "f-metiers", c: "MÉTIERS", t: "Le numérique et l'IA au quotidien", s: "♥", f: "#16405f", tx: "#ffffff" },
-  { id: "f-dsi", c: "DSI", t: "Piloter le système d'information", s: "♦", f: "#f4f1ea", tx: "#02121a" },
-  { id: "f-ecoles", c: "ÉCOLES", t: "Comprendre le numérique en entreprise", s: "♣", f: "#9cc3e6", tx: "#02121a" },
+  { id: "f-dsi", c: "DSI", t: "Piloter le système d'information", s: "♦", f: "#f4f1ea", tx: "#0D2525" },
+  { id: "f-ecoles", c: "ÉCOLES", t: "Comprendre le numérique en entreprise", s: "♣", f: "#9cc3e6", tx: "#0D2525" },
 ];
 
 export default function Eventail() {
@@ -21,7 +21,7 @@ export default function Eventail() {
   };
   return (
     <div className="eventail" style={{ position: "relative", width: "420px", height: "280px", flexShrink: 0 }}>
-      <style>{`.offre{transition:box-shadow .3s,border-color .3s}.offre-choisie{border-color:var(--hl) !important;background:color-mix(in srgb,var(--hl) 12%,#071120) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--hl) 60%,transparent),0 0 44px color-mix(in srgb,var(--hl) 30%,transparent)}.eventail button:hover{transform:var(--r) translateY(-14px) !important}@media (max-width:640px){.eventail{zoom:.78;margin:0 auto}}`}</style>
+      <style>{`.offre{transition:box-shadow .3s,border-color .3s}.offre-choisie{border-color:var(--hl) !important;background:color-mix(in srgb,var(--hl) 12%,#133232) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--hl) 60%,transparent),0 0 44px color-mix(in srgb,var(--hl) 30%,transparent)}.eventail button:hover{transform:var(--r) translateY(-14px) !important}@media (max-width:640px){.eventail{zoom:.78;margin:0 auto}}`}</style>
       {CARTES.map((k, i) => {
         const a = (i - (n - 1) / 2) * 16;
         const actif = choix === k.id;

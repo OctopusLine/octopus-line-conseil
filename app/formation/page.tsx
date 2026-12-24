@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Interventions pour écoles, comités de direction et séminaires DSI : informatique, IA, cybersécurité, RGPD, conduite du changement et numérique responsable.",
 };
 
-const C = { bg: "#020b18", card: "#071120", vert: "#6fd3bd", txt: "rgba(255,255,255,0.75)", bord: "rgba(111,211,189,0.2)" };
+const C = { bg: "#0C2424", card: "#133232", vert: "#6fd3bd", txt: "rgba(255,255,255,0.75)", bord: "rgba(111,211,189,0.2)" };
 
 const PHARE = {
   pour: "Formation phare",
@@ -147,7 +147,7 @@ export default function Formation() {
           <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1.4rem", maxWidth: "70ch" }}>
             Une matinée ne couvre pas tout. Vous choisissez les thèmes selon votre contexte, dans vos locaux ou à distance, et chaque intervention s&apos;appuie sur des cas publics et sourcés.
           </p>
-          <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#02121a", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", textDecoration: "none" }}>Organiser une intervention →</Link>
+          <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#0D2525", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", textDecoration: "none" }}>Organiser une intervention →</Link>
         </section>
 
         <section style={{ border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.3rem, 4vw, 2rem)" }}>

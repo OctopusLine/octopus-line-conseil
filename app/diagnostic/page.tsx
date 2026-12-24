@@ -72,7 +72,7 @@ const NIVEAUX = [
   { max: 5.1, nom: "Partenaire stratégique", msg: "Le SI est un levier : il s'agit de sécuriser l'avance." },
 ];
 
-const C = { bg: "#020b18", card: "#071120", vert: "#6fd3bd", txt: "rgba(255,255,255,0.75)", bord: "rgba(111,211,189,0.2)" };
+const C = { bg: "#0C2424", card: "#133232", vert: "#6fd3bd", txt: "rgba(255,255,255,0.75)", bord: "rgba(111,211,189,0.2)" };
 
 
 function Radar({ values, labels }: { values: number[]; labels: string[] }) {
@@ -144,7 +144,7 @@ export default function Diagnostic() {
 
   return (
     <main style={{ background: C.bg, color: "#fff", minHeight: "100vh", padding: "5vw 6%", fontFamily: "system-ui, sans-serif" }}>
-      <style>{`.diag-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.diag-form input,.diag-form select{background:#020817;color:#fff;border:1px solid rgba(111,211,189,0.3);border-radius:8px;padding:12px;font-size:0.95rem}@media(max-width:600px){.diag-form{grid-template-columns:1fr}}`}</style>
+      <style>{`.diag-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.diag-form input,.diag-form select{background:#0A1F1F;color:#fff;border:1px solid rgba(111,211,189,0.3);border-radius:8px;padding:12px;font-size:0.95rem}@media(max-width:600px){.diag-form{grid-template-columns:1fr}}`}</style>
       <div style={{ maxWidth: "760px", margin: "0 auto" }}>
         <Link href="/" style={{ color: C.vert, textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</Link>
         <div style={{ display: "flex", alignItems: "center", gap: "14px", margin: "1.5rem 0 1rem" }}>
@@ -194,7 +194,7 @@ export default function Diagnostic() {
                 <span>J&apos;accepte qu&apos;Octopus Line Conseil utilise ces informations et mes résultats pour me recontacter. Ni revente ni newsletter. Voir les <Link href="/mentions-legales" style={{ color: C.vert }}>mentions légales</Link>.</span>
               </label>
               {err && <div style={{ color: "#ff9b9b", fontSize: "0.88rem", marginBottom: "0.8rem" }}>{err}</div>}
-              <button type="submit" disabled={sending} style={{ background: C.vert, color: "#02121a", border: "none", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", cursor: "pointer", opacity: sending ? 0.6 : 1 }}>{sending ? "Envoi…" : "Commencer le diagnostic →"}</button>
+              <button type="submit" disabled={sending} style={{ background: C.vert, color: "#0D2525", border: "none", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, fontSize: "1rem", cursor: "pointer", opacity: sending ? 0.6 : 1 }}>{sending ? "Envoi…" : "Commencer le diagnostic →"}</button>
             </form>
           </section>
         )}
@@ -231,7 +231,7 @@ export default function Diagnostic() {
             <div style={{ marginTop: "2rem", padding: "1.5rem", border: `1px solid ${C.bord}`, borderRadius: "12px", background: C.card }}>
               <div style={{ fontWeight: 800, marginBottom: "0.4rem" }}>Aller plus loin</div>
               <p style={{ color: C.txt, lineHeight: 1.7, margin: "0 0 1rem" }}>Ce résultat est une première photographie. Un diagnostic sur site, de 30 jours à 3 mois selon le périmètre, permet de le confirmer et de chiffrer votre feuille de route.</p>
-              <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#02121a", padding: "12px 22px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>Parler de votre situation (30 min) →</Link>
+              <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#0D2525", padding: "12px 22px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>Parler de votre situation (30 min) →</Link>
             </div>
             <button onClick={() => { setRep([]); setI(0); sentRes.current = false; }} style={{ marginTop: "1rem", background: "transparent", color: C.txt, border: "none", cursor: "pointer" }}>Refaire le diagnostic</button>
             <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", marginTop: "2rem" }}>Résultat indicatif, calculé sur vos seules réponses. Il ne constitue ni un audit ni une certification.</p>

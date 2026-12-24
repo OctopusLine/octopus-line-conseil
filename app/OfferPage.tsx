@@ -17,7 +17,7 @@ export type Offer = {
   icon: string;
 };
 
-const C = { bg: "#020817", card: "#071120", vert: "#6fd3bd", txt: "rgba(255,255,255,0.68)", bord: "rgba(111,211,189,0.18)" };
+const C = { bg: "#0A1F1F", card: "#133232", vert: "#6fd3bd", txt: "rgba(255,255,255,0.68)", bord: "rgba(111,211,189,0.18)" };
 
 export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
   const [lang, setLang] = useState<"fr" | "en">("fr");
@@ -34,7 +34,7 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           <span>Octopus <span style={{ color: C.vert }}>Line</span> Conseil</span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" className="offer-rdv" style={{ fontSize: "0.72rem", fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap", background: "#c9a24a", color: "#020b18", padding: "8px 12px", borderRadius: 4 }}>{L("RENDEZ-VOUS", "BOOK A CALL")}</a>
+        <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" className="offer-rdv" style={{ fontSize: "0.72rem", fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap", background: "#c9a24a", color: "#0C2424", padding: "8px 12px", borderRadius: 4 }}>{L("RENDEZ-VOUS", "BOOK A CALL")}</a>
         <div style={{ display: "flex", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 4, overflow: "hidden" }}>
           {(["fr", "en"] as const).map((l) => (
             <button key={l} onClick={() => setLang(l)} style={{ background: lang === l ? C.vert : "transparent", color: lang === l ? "#000" : "#fff", border: "none", padding: "8px 10px", fontWeight: 800, cursor: "pointer" }}>{l.toUpperCase()}</button>

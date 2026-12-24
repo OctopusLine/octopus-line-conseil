@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "État des lieux de la DSI, bilan de l'organisation, plan d'action, maturité de la DSI, schéma directeur et pilotage : la méthode Octopus Line Conseil.",
 };
 
-const C = { bg: "#020b18", card: "#071120", vert: "#6fd3bd", txt: "rgba(255,255,255,0.75)", gris: "rgba(255,255,255,0.55)", bord: "rgba(111,211,189,0.2)" };
+const C = { bg: "#0C2424", card: "#133232", vert: "#6fd3bd", txt: "rgba(255,255,255,0.75)", gris: "rgba(255,255,255,0.55)", bord: "rgba(111,211,189,0.2)" };
 const carte = { background: C.card, border: `1px solid ${C.bord}`, borderRadius: "14px", padding: "clamp(1.2rem, 3vw, 1.6rem)" } as const;
 const grille = (min: number) => ({ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))`, gap: "1rem" }) as const;
 const h2 = { fontSize: "clamp(1.4rem, 3vw, 1.8rem)", fontWeight: 900, margin: "3rem 0 0.5rem" } as const;
@@ -55,7 +55,7 @@ export default function Methode() {
         <h3 style={{ fontSize: "1.25rem", fontWeight: 800, margin: "2.2rem 0 0.4rem" }}>Lire l&apos;architecture : ce qui manque compte autant que ce qui existe</h3>
         <p style={intro}>Chaque état des lieux passe par une carte du système d&apos;information, couche par couche, avec le nombre d&apos;applications, la part développée en interne et les flux qui passent directement d&apos;une base à l&apos;autre. Les briques absentes, en rouge, expliquent souvent la lenteur des projets et la fragilité des échanges.</p>
         <div style={{ display: "grid", gridTemplateColumns: "minmax(150px, 190px) 1fr minmax(150px, 200px)", gap: "1rem" }} className="archi">
-          <div style={{ background: "#0d2236", borderRadius: "12px", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+          <div style={{ background: "#173838", borderRadius: "12px", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
             <div style={{ color: "#e3b55b", fontWeight: 800, fontSize: "0.78rem", letterSpacing: "0.1em", textAlign: "center", marginBottom: "0.3rem" }}>SÉCURITÉ ET ACCÈS</div>
             {["Accès distant et double authentification", "Annuaire et comptes", "Protection des postes", "Messagerie protégée", "Surveillance (SOC)", "Gestion des habilitations"].map((x) => (
               <div key={x} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", padding: "0.6rem", fontSize: "0.82rem", textAlign: "center", color: C.txt }}>{x}</div>
@@ -91,7 +91,7 @@ export default function Methode() {
               </div>
             </div>
           </div>
-          <div style={{ background: "#0d2236", borderRadius: "12px", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+          <div style={{ background: "#173838", borderRadius: "12px", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
             <div style={{ color: "#e3b55b", fontWeight: 800, fontSize: "0.78rem", letterSpacing: "0.1em", textAlign: "center", marginBottom: "0.3rem" }}>INFRASTRUCTURE</div>
             {["Serveurs et hébergement", "Réseau et sites", "Messagerie et collaboration", "Postes et mobilité", "Plateforme de développement", "Outils de la DSI"].map((x) => (
               <div key={x} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "8px", padding: "0.6rem", fontSize: "0.82rem", textAlign: "center", color: C.txt }}>{x}</div>
@@ -202,7 +202,7 @@ export default function Methode() {
 
         <div style={{ ...carte, marginTop: "3rem", display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center", justifyContent: "space-between" }}>
           <p style={{ margin: 0, color: "#fff", fontSize: "1.05rem", fontWeight: 700, maxWidth: "52ch" }}>Un état des lieux de votre DSI, restitué en quatre semaines à votre comité de direction.</p>
-          <Link href="/#contact" style={{ background: C.vert, color: "#02121a", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>En parler →</Link>
+          <Link href="/#contact" style={{ background: C.vert, color: "#0D2525", padding: "14px 26px", borderRadius: "6px", fontWeight: 800, textDecoration: "none" }}>En parler →</Link>
         </div>
       </div>
       <footer style={{ maxWidth: "1200px", width: "100%", margin: "3rem auto 0", fontSize: "0.85rem", color: C.gris }}>
