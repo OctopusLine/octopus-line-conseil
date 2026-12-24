@@ -1255,7 +1255,7 @@ export default function OctopusLineConseil() {
           <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
           <strong>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
-        <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a> · <a href="/formation" style={{color:"inherit"}}>Formation</a> · <a href="/methode" style={{color:"inherit"}}>{lang==="fr"?"Méthode":"Method"}</a></div>
+        <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a> · <a href="/formation" style={{color:"inherit"}}>Formation</a> · <a href="/methode" style={{color:"inherit"}}>{lang==="fr"?"Méthode":"Method"}</a> · <a href="/dsi-nice-sophia-antipolis" style={{color:"inherit"}}>{lang==="fr"?"DSI à Nice et Sophia Antipolis":"CIO in Nice & Sophia Antipolis"}</a></div>
         <div style={{color:"rgba(255,255,255,0.3)"}}>{lang==="fr"?"DSI · CAIO · RSSI / CISO · CTO · ":"CIO · CAIO · CISO · CTO · "}{lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
       </footer>
     </>
