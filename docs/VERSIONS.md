@@ -46,3 +46,4 @@ Pour revenir en arrière :
 | 24/12/2026 | 1b7a935 | Page Nice et Sophia Antipolis : bloc « Mes services » (6 offres cliquables) et formulaire de contact sur la page (rendez-vous, formulaire, téléphone) |
 | 24/12/2026 | 71423c2 | Pages d'offre (Nice, DSI de transition, IA et cybersécurité) au style de l'accueil : police Inter, fond quadrillé en haut, bandes alternées, menu fixe |
 | 24/12/2026 | 678af7b | Page Actualités (/actualites), veille du mois : première actualité ISO 42001 ; liens menu, menu téléphone et pied de page. Retour arrière possible vers d4b89a0 |
+| 24/12/2026 | 24fb334 | Escalier IA en trois zones encadrées (Subir, Décider, Piloter / React, Decide, Lead), libellés en gras, bouton « Passer la bascule » vers Calendly. Retour arrière possible vers 87d8895 |
