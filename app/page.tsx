@@ -58,13 +58,13 @@ export default function OctopusLineConseil() {
   const modes = {
     fr: [
       { icon: "cible", color: "#6fd3bd", title: "Mission directe", desc: "Management de transition (DSI, CTO, CAIO, RSSI), audit et diagnostic SI, IA ou cyber, direction de programme. Un expert senior intervient directement chez vous, interlocuteur du CODIR et de la DG." },
-      { icon: "relais", color: "#c9a24a", title: "DSI à temps partagé", desc: "Votre direction informatique tenue dans la durée, de 2 à 6 jours par mois, sans recruter un DSI à plein temps. On démarre par un diagnostic et un plan d'actions priorisé, puis : comité informatique mensuel avec la direction, pilotage des prestataires et renégociation des contrats, sécurité, sauvegardes et plan de reprise, feuille de route et budget, formation des équipes et encadrement des usages de l'IA. Forfait mensuel ajusté à votre activité." },
+      { icon: "relais", color: "#c9a24a", title: "DSI à temps partagé", desc: "Votre direction informatique tenue dans la durée, de 2 à 6 jours par mois, sans recruter un DSI à plein temps. On démarre par un diagnostic et un plan d'actions priorisé, puis : comité informatique mensuel avec la direction, pilotage des prestataires et renégociation des contrats, sécurité, sauvegardes et plan de reprise, feuille de route et budget, formation des équipes et encadrement des usages de l'IA. Forfait mensuel adapté à votre taille et à vos besoins." },
       { icon: "poignee", color: "#00ffd5", title: "Recrutement de dirigeants IT", desc: "DSI, RSSI, CAIO, en relais de nos missions : recrutement du successeur pendant la mission, recrutement des profils identifiés par un diagnostic, ou pré-embauche d'un expert de notre réseau, en lien avec un cabinet partenaire. Critères validés par votre direction, décision finale chez vous." },
       { icon: "lien", color: "#ff9800", title: "Partenariats", desc: "Co-traitance et apport d'affaires avec des cabinets de management de transition reconnus." },
     ],
     en: [
       { icon: "cible", color: "#6fd3bd", title: "Direct assignment", desc: "Interim management (CIO, CTO, CAIO, CISO), IT, AI or cyber audits and assessments, programme direction. A senior expert works directly with you, as a counterpart of the executive team." },
-      { icon: "relais", color: "#c9a24a", title: "Part-time CIO", desc: "Your IT function run over the long term, 2 to 6 days a month, without hiring a full-time CIO. We start with an assessment and a prioritised action plan, then: a monthly IT committee with the executive team, supplier management and contract renegotiation, security, backups and disaster recovery, roadmap and budget, staff training and governance of AI use. Monthly fee adjusted to your activity." },
+      { icon: "relais", color: "#c9a24a", title: "Part-time CIO", desc: "Your IT function run over the long term, 2 to 6 days a month, without hiring a full-time CIO. We start with an assessment and a prioritised action plan, then: a monthly IT committee with the executive team, supplier management and contract renegotiation, security, backups and disaster recovery, roadmap and budget, staff training and governance of AI use. Monthly fee tailored to your size and needs." },
       { icon: "poignee", color: "#00ffd5", title: "IT executive search", desc: "CIO, CISO, CAIO, alongside our assignments: hiring the successor during the interim, hiring the profiles identified by an assessment, or a try-before-you-hire with an expert from our network. Criteria approved by your executive team, final decision yours." },
       { icon: "lien", color: "#ff9800", title: "Partnerships", desc: "Co-delivery and business referrals with recognised interim management firms." },
     ]
@@ -492,7 +492,7 @@ export default function OctopusLineConseil() {
                   ["Durée","3 à 9 mois","12 mois et plus"],
                   ["Résultat","Le projet est mené, le relais est passé","La fonction est tenue : sécurité, budget, prestataires, IA"],
                   ["Pour le dirigeant","Un cadre opérationnel qui tient la barre","Un interlocuteur unique, sans recrutement ni gestion RH"],
-                  ["Budget","Tarif journalier, sur la durée de la mission","Forfait mensuel, ajustable selon l'activité"],
+                  ["Budget","Tarif journalier, sur la durée de la mission","Forfait mensuel adapté à votre taille et à vos besoins, défini ensemble au premier échange"],
                 ]:[
                   ["Need","Replace, turn around, lead a project","Run IT on an ongoing basis"],
                   ["Start","Immersion and findings in the first days","Assessment, then a prioritised action plan"],
@@ -500,7 +500,7 @@ export default function OctopusLineConseil() {
                   ["Duration","3 to 9 months","12 months or more"],
                   ["Outcome","The project is delivered, the handover done","The function is covered: security, budget, suppliers, AI"],
                   ["For the CEO","A hands-on executive at the helm","A single point of contact, no hiring or HR admin"],
-                  ["Budget","Daily rate, for the length of the assignment","Monthly fee, adjustable to your activity"],
+                  ["Budget","Daily rate, for the length of the assignment","Monthly fee tailored to your size and needs, agreed together at the first meeting"],
                 ]).map(([k,a,b])=>(
                   <tr key={k}>
                     <td style={{padding:"0.6rem",color:"#fff",fontWeight:700,borderBottom:"1px solid rgba(255,255,255,0.05)"}}>{k}</td>
