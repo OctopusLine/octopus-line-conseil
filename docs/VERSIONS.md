@@ -39,3 +39,4 @@ Pour revenir en arrière :
 | 24/12/2026 | b1c9dcc | Formation : vignettes Cybersécurité (bureau à l'arrêt après l'attaque de l'éditeur) et Green IT (reconditionnement en salle serveurs) dans le nouveau style BD |
 | 24/12/2026 | 494194d | Accueil : offre DSI à temps partagé et comparatif transition / temps partagé (sans prix affiché) |
 | 24/12/2026 | 4c73aa1 | Accueil : boutons de prise de rendez-vous Calendly (contact et temps partagé) |
+| 24/12/2026 | b0a425e | Menu : bouton Rendez-vous (ordinateur, pages d'offre) et entrée dans le menu téléphone |
