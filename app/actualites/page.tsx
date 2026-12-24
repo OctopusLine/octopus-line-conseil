@@ -13,6 +13,24 @@ const C = { bg: "#101C2B", card: "#18283A", vert: "#6fd3bd", or: "#c9a24a", txt:
 const NEWS = [
   {
     date: "Décembre 2026",
+    theme: "IA · Modèles",
+    titre: "Claude et ChatGPT : une nouvelle génération de modèles, encore plus puissants",
+    source: "Économie Matin · publié le 22 décembre 2026",
+    url: "https://www.economiematin.fr/intelligence-artificielle-openai-anthropic-claude-5-6-gpt-6-2-cyber",
+    resume: "Le 21 décembre, Anthropic a lancé Claude Opus 5.6 et Sonnet 5.6, en progrès sur la programmation, le raisonnement et les tâches complexes, à prix inchangés. OpenAI a présenté le même jour GPT-6.2 Cyber, spécialisé dans la recherche et la correction de failles de sécurité, réservé à des clients sélectionnés. Les chiffres de performance cités viennent pour l'essentiel des éditeurs eux-mêmes.",
+    lecture: "Un nouveau modèle sort presque chaque mois : choisir « le meilleur » n'est plus le sujet. Ce qui crée de la valeur, c'est de tester les modèles sur vos propres cas d'usage, de ne pas dépendre d'un seul éditeur et de piloter les coûts. Et des modèles capables de trouver des failles servent aussi aux attaquants : c'est un argument de plus pour traiter NIS2 sans attendre.",
+  },
+  {
+    date: "Décembre 2026",
+    theme: "Cybersécurité · NIS2",
+    titre: "NIS2 : la loi française est adoptée, place à la mise en œuvre",
+    source: "Le Monde Informatique · publié le 16 décembre 2026",
+    url: "https://www.lemondeinformatique.fr/it-direction/nis-2-la-france-adopte-enfin-son-projet-de-loi-sur-la-cybersecurite",
+    resume: "Le Parlement a définitivement adopté le 15 décembre la loi Résilience, qui transpose NIS2 avec les directives REC et DORA. Environ 15 000 organisations de 18 secteurs sont concernées, contre 500 auparavant, avec une alerte d'incident sous 24 h, une notification sous 72 h et des amendes jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial. Les décrets d'application doivent encore préciser les objectifs de sécurité.",
+    lecture: "Les décrets ne sont pas encore publiés, mais il ne faut pas attendre : le référentiel de l'ANSSI (ReCyF) donne déjà les mesures attendues. Trois chantiers à ouvrir dès maintenant : vérifier si vous êtes entité essentielle ou importante, mesurer l'écart avec le ReCyF, et tester la procédure de notification sous 24 h et 72 h. La direction générale est responsable : le sujet se traite en CODIR, pas seulement à la DSI.",
+  },
+  {
+    date: "Décembre 2026",
     theme: "IA · Gouvernance",
     titre: "Le guide ISO 42001 : système de management de l'IA",
     source: "IT Social · livre blanc FeelAgile, publié le 15 janvier 2026",
