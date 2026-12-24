@@ -207,6 +207,7 @@ export default function OctopusLineConseil() {
           .nav-logo-img { width:44px !important; height:44px !important; }
           .nav-links { display:none; }
           .nav-phone { display:none !important; }
+          .nav-rdv { display:none !important; }
           .nav-burger { display:block; }
           .hero, section { padding-left:4% !important; padding-right:4% !important; }
           .hero { padding-top:96px; min-height:auto; }
@@ -275,6 +276,7 @@ export default function OctopusLineConseil() {
             <div className="nav-dispo" style={{fontSize:"0.72rem",color:"rgba(255,255,255,0.65)",whiteSpace:"nowrap"}}>
               <span style={{color:"#00ff9d"}}>●</span> {lang==="fr"?"Disponible · démarrage sous 1 à 2 semaines":"Available · start within 1 to 2 weeks"}
             </div>
+            <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" className="nav-rdv" style={{fontSize:"0.72rem",fontWeight:800,textDecoration:"none",whiteSpace:"nowrap",background:"#c9a24a",color:"#020b18",padding:"8px 12px",borderRadius:"4px"}}>{lang==="fr"?"RENDEZ-VOUS":"BOOK A CALL"}</a>
             <a href="tel:+33623733484" className="nav-phone" style={{fontSize:"0.72rem",color:"#6fd3bd",fontWeight:700,textDecoration:"none",whiteSpace:"nowrap"}}>+33 (0)6 23 73 34 84</a>
             <div style={{display:"flex",border:"1px solid rgba(255,255,255,0.08)",borderRadius:"4px",overflow:"hidden"}}>
               <button onClick={()=>setLang("fr")} style={{background:lang==="fr"?"#6fd3bd":"transparent",color:lang==="fr"?"#000":"#fff",border:"none",padding:"8px 10px",fontWeight:800,cursor:"pointer"}}>FR</button>
@@ -304,6 +306,7 @@ export default function OctopusLineConseil() {
           <a href="/formation" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Formation et séminaires →":"Training & seminars →"}</a>
           <a href="/diagnostic" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0"}}>{lang==="fr"?"Évaluer mon SI en 5 minutes →":"Assess my IT in 5 minutes →"}</a>
           <a href="tel:+33623733484" style={{marginTop:"10px",textAlign:"center",background:"#6fd3bd",color:"#000",fontWeight:800,padding:"12px",borderRadius:"4px",textDecoration:"none"}}>+33 (0)6 23 73 34 84</a>
+          <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" style={{marginTop:"10px",textAlign:"center",background:"#c9a24a",color:"#020b18",textDecoration:"none",fontWeight:800,padding:"12px",borderRadius:"6px"}}>{lang==="fr"?"Prendre rendez-vous : 30 minutes":"Book a 30-minute call"}</a>
         </div>
       )}
 

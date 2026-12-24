@@ -33,10 +33,13 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={44} height={44} style={{ borderRadius: "22%" }} />
           <span>Octopus <span style={{ color: C.vert }}>Line</span> Conseil</span>
         </Link>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" className="offer-rdv" style={{ fontSize: "0.72rem", fontWeight: 800, textDecoration: "none", whiteSpace: "nowrap", background: "#c9a24a", color: "#020b18", padding: "8px 12px", borderRadius: 4 }}>{L("RENDEZ-VOUS", "BOOK A CALL")}</a>
         <div style={{ display: "flex", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 4, overflow: "hidden" }}>
           {(["fr", "en"] as const).map((l) => (
             <button key={l} onClick={() => setLang(l)} style={{ background: lang === l ? C.vert : "transparent", color: lang === l ? "#000" : "#fff", border: "none", padding: "8px 10px", fontWeight: 800, cursor: "pointer" }}>{l.toUpperCase()}</button>
           ))}
+        </div>
         </div>
       </nav>
 
