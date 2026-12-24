@@ -102,7 +102,7 @@ export default function Formation() {
             {[
               { t: "Intelligence artificielle", img: "/formation/actu-ia.jpg", alt: "Dessin : un robot assistant tend un document à un collaborateur dans un open space", c: "85 %", l: "des 18-24 ans ont déjà utilisé l'IA générative", s: "Et au travail ? Trois règles pour s'en servir sans risque." },
               { t: "Cybersécurité", img: "/formation/actu-cyber.jpg", alt: "Dessin : un dirigeant et sa directrice financière devant des écrans bloqués après l'attaque de leur éditeur de logiciels", c: "2 jours", l: "sans logiciel de gestion après une cyberattaque", s: "Un cas français récent, puis un quiz." },
-              { t: "Green IT et conformité", img: "/formation/actu-green.jpg", alt: "Dessin : en salle serveurs, une cheffe de projet coche une liste pendant qu'un collègue envoie d'anciens ordinateurs au reconditionnement", c: "4,4 %", l: "de l'empreinte carbone de la France vient du numérique", s: "RGPD, RSE, loi cyber : ce que l'acheteur va vérifier." },
+              { t: "Green IT et conformité", img: "/formation/actu-green.jpg", alt: "Dessin : en salle serveurs, une cheffe de projet coche une liste pendant qu'un consultant envoie d'anciens ordinateurs au reconditionnement", c: "4,4 %", l: "de l'empreinte carbone de la France vient du numérique", s: "RGPD, RSE, loi cyber : ce que l'acheteur va vérifier." },
             ].map((x) => (
               <div key={x.t} style={{ borderLeft: `3px solid ${C.vert}`, paddingLeft: "0.9rem" }}>
                 <div style={{ fontSize: "0.8rem", fontWeight: 700, color: C.vert, letterSpacing: "0.05em" }}>{x.t.toUpperCase()}</div>
