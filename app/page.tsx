@@ -270,6 +270,7 @@ export default function OctopusLineConseil() {
             <a href="#cyber" onClick={(e)=>{e.preventDefault();document.getElementById('cyber')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"CYBERSÉCURITÉ":"CYBERSECURITY"}</strong></a>
             <a href="#methode" onClick={(e)=>{e.preventDefault();document.getElementById('methode')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"MÉTHODE":"METHOD"}</strong></a>
             <a href="/formation"><strong>FORMATION</strong></a>
+            <a href="/actualites"><strong>{lang==="fr"?"ACTUALITÉS":"NEWS"}</strong></a>
             <a href="#contact" onClick={(e)=>{e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}><strong>CONTACT</strong></a>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:"14px"}}>
@@ -304,6 +305,7 @@ export default function OctopusLineConseil() {
           <a href="/dsi-de-transition" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre DSI de transition →":"Interim CIO offer →"}</a>
           <a href="/ia-cybersecurite" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre IA & cybersécurité →":"AI & cybersecurity offer →"}</a>
           <a href="/formation" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Formation et séminaires →":"Training & seminars →"}</a>
+          <a href="/actualites" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Actualités : la veille du mois →":"News: monthly watch →"}</a>
           <a href="/diagnostic" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0"}}>{lang==="fr"?"Évaluer mon SI en 5 minutes →":"Assess my IT in 5 minutes →"}</a>
           <a href="tel:+33623733484" style={{marginTop:"10px",textAlign:"center",background:"#6fd3bd",color:"#000",fontWeight:800,padding:"12px",borderRadius:"4px",textDecoration:"none"}}>+33 (0)6 23 73 34 84</a>
           <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" style={{marginTop:"10px",textAlign:"center",background:"#c9a24a",color:"#101C2B",textDecoration:"none",fontWeight:800,padding:"12px",borderRadius:"6px"}}>{lang==="fr"?"Prendre rendez-vous : 30 minutes":"Book a 30-minute call"}</a>
@@ -1255,7 +1257,7 @@ export default function OctopusLineConseil() {
           <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={84} height={84} style={{flexShrink:0,borderRadius:"22%"}}/>
           <strong>Octopus <span style={{color:"#6fd3bd"}}>Line</span> <strong style={{color:"#fff"}}>Conseil</strong></strong>
         </div>
-        <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a> · <a href="/formation" style={{color:"inherit"}}>Formation</a> · <a href="/methode" style={{color:"inherit"}}>{lang==="fr"?"Méthode":"Method"}</a> · <a href="/dsi-nice-sophia-antipolis" style={{color:"inherit"}}>{lang==="fr"?"DSI à Nice et Sophia Antipolis":"CIO in Nice & Sophia Antipolis"}</a></div>
+        <div>© 2026 Octopus Line Conseil · {lang==="fr"?"Tous droits réservés":"All rights reserved"} · <a href="/mentions-legales" style={{color:"inherit"}}>{lang==="fr"?"Mentions légales":"Legal notice"}</a> · <a href="/formation" style={{color:"inherit"}}>Formation</a> · <a href="/actualites" style={{color:"inherit"}}>{lang==="fr"?"Actualités":"News"}</a> · <a href="/methode" style={{color:"inherit"}}>{lang==="fr"?"Méthode":"Method"}</a> · <a href="/dsi-nice-sophia-antipolis" style={{color:"inherit"}}>{lang==="fr"?"DSI à Nice et Sophia Antipolis":"CIO in Nice & Sophia Antipolis"}</a></div>
         <div style={{color:"rgba(255,255,255,0.3)"}}>{lang==="fr"?"DSI · CAIO · RSSI / CISO · CTO · ":"CIO · CAIO · CISO · CTO · "}{lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
       </footer>
     </>
