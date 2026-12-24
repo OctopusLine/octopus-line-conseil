@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import OfferPage, { type Offer } from "../OfferPage";
 
 export const metadata: Metadata = {
-  title: "DSI à Nice et Sophia Antipolis : transition, temps partagé, IA et cybersécurité · Octopus Line Conseil",
+  title: "DSI de transition et à temps partagé à Nice et Sophia Antipolis · Octopus Line Conseil",
   description: "DSI de transition ou à temps partagé à Nice, Sophia Antipolis, Cannes, Monaco et sur toute la Côte d'Azur. Basé à Nice, sur place rapidement. IA, cybersécurité, ERP.",
   alternates: { canonical: "/dsi-nice-sophia-antipolis" },
 };
 
 const fr: Offer = {
   icon: "carte",
-  label: "Nice · Sophia Antipolis · Côte d'Azur",
+  label: "Nice · Sophia Antipolis · Côte d'Azur · Sur place, quand vous en avez besoin",
   title: "Un DSI à Nice et Sophia Antipolis,",
-  accent: "sur place, quand vous en avez besoin.",
+  accent: "de transition ou à temps partagé.",
   intro: "Basé à Nice, j'interviens auprès des PME, ETI et filiales de groupes de Sophia Antipolis, Nice, Cannes, Antibes, Grasse et Monaco. Management de transition quand la DSI doit être reprise en main, DSI à temps partagé quand vous n'avez pas besoin d'un DSI à plein temps, et accompagnement IA et cybersécurité. Un expert senior en direct, sans intermédiaire.",
   signals: [
     "Votre DSI part, ou le poste est vacant, et l'activité ne peut pas attendre.",
@@ -40,9 +40,9 @@ const fr: Offer = {
 
 const en: Offer = {
   icon: "carte",
-  label: "Nice · Sophia Antipolis · French Riviera",
+  label: "Nice · Sophia Antipolis · French Riviera · On site, when you need one",
   title: "A CIO in Nice and Sophia Antipolis,",
-  accent: "on site, when you need one.",
+  accent: "interim or part-time.",
   intro: "Based in Nice, I work with SMEs, mid-caps and group subsidiaries in Sophia Antipolis, Nice, Cannes, Antibes, Grasse and Monaco. Interim management when the IT function needs taking over, part-time CIO when you do not need a full-time CIO, and AI and cybersecurity support. A senior expert, directly, with no intermediary.",
   signals: [
     "Your CIO is leaving, or the role is vacant, and the business cannot wait.",
