@@ -30,10 +30,10 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
   const sec = { maxWidth: 1080, margin: "0 auto", padding: "3.5rem 5%" } as const;
 
   return (
-    <main style={{ background: C.bg, color: "#fff", minHeight: "100vh", fontFamily: "inherit" }}>
-      <nav style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 5%", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+    <main className="offer" style={{ background: C.bg, color: "#fff", minHeight: "100vh", fontFamily: "Inter, sans-serif" }}>
+      <nav style={{ position: "sticky", top: 0, zIndex: 100, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 5%", background: "rgba(13,24,36,0.95)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#fff", fontWeight: 800 }}>
-          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={44} height={44} style={{ borderRadius: "22%" }} />
+          <img src="/logo-symbole.svg" alt="Octopus Line Conseil" width={56} height={56} style={{ borderRadius: "22%" }} />
           <span>Octopus <span style={{ color: C.vert }}>Line</span> Conseil</span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -46,7 +46,7 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
         </div>
       </nav>
 
-      <section style={{ ...sec, paddingTop: "4rem" }}>
+      <div className="offer-hero"><div className="offer-grid-bg" /><section style={{ ...sec, paddingTop: "4.5rem", paddingBottom: "4.5rem", position: "relative", zIndex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: "1.2rem" }}>
           <Icon name={o.icon} size={28} />
           <span style={{ color: C.vert, fontWeight: 900, letterSpacing: "0.12em", fontSize: "0.85rem", textTransform: "uppercase" }}>{o.label}</span>
@@ -56,8 +56,9 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
         </h1>
         <p style={{ color: C.txt, lineHeight: 1.8, maxWidth: 720, fontSize: "1.05rem" }}>{o.intro}</p>
         <Link href={o.contactForm ? "#contact" : "/#contact"} style={{ display: "inline-block", marginTop: "1.6rem", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Parler de votre situation (30 min) →", "Discuss your situation (30 min) →")}</Link>
-      </section>
+      </section></div>
 
+      <div className="offer-band" style={{ background: "#101C2B" }}>
       <section style={sec}>
         <h2 style={h2}>{L("Vous reconnaissez-vous ?", "Sound familiar?")}</h2>
         <div className="offer-grid-2">
@@ -68,7 +69,9 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           ))}
         </div>
       </section>
+      </div>
 
+      <div className="offer-band" style={{ background: "#13212F" }}>
       <section style={sec}>
         <h2 style={h2}>{L("Comment nous intervenons", "How we work")}</h2>
         <div className="offer-grid-3">
@@ -81,8 +84,10 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           ))}
         </div>
       </section>
+      </div>
 
       {o.services && (
+        <div className="offer-band" style={{ background: "#101C2B" }}>
         <section style={sec}>
           <h2 style={h2}>{L("Mes services", "My services")}</h2>
           <div className="offer-grid-3">
@@ -95,8 +100,10 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
             ))}
           </div>
         </section>
+        </div>
       )}
 
+      <div className="offer-band" style={{ background: "#13212F" }}>
       <section style={sec}>
         <div className="offer-grid-2">
           <div style={{ background: "rgba(111,211,189,0.05)", border: `1px solid ${C.bord}`, borderRadius: 14, padding: "1.5rem" }}>
@@ -116,8 +123,10 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           </div>
         </div>
       </section>
+      </div>
 
       {o.contactForm ? (
+        <div className="offer-band" style={{ background: "#0D1824" }}>
         <section id="contact" style={{ ...sec, paddingBottom: "5rem" }}>
           <h2 style={h2}>{L("Parlons de votre situation.", "Let's discuss your situation.")}</h2>
           <p style={{ color: C.txt, marginBottom: "1.5rem", lineHeight: 1.7 }}>{L("Échange confidentiel, en visio ou dans vos locaux à Nice, Sophia Antipolis ou Monaco.", "Confidential discussion, by video or at your offices in Nice, Sophia Antipolis or Monaco.")}</p>
@@ -131,18 +140,24 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           </div>
           <div style={{ marginTop: "2rem", textAlign: "center" }}><Link href="/" style={{ color: C.vert, textDecoration: "none" }}>{L("← Retour au site", "← Back to site")}</Link></div>
         </section>
+        </div>
       ) : (
+      <div className="offer-band" style={{ background: "#0D1824" }}>
       <section style={{ ...sec, textAlign: "center", paddingBottom: "5rem" }}>
           <h2 style={h2}>{L("Parlons de votre situation.", "Let's discuss your situation.")}</h2>
           <p style={{ color: C.txt, marginBottom: "1.5rem" }}>{L("Échange confidentiel · Sophia Antipolis, Nice, Monaco, Aix-Marseille", "Confidential discussion · Sophia Antipolis, Nice, Monaco, Aix-Marseille")}</p>
           <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Parler de votre situation (30 min) →", "Discuss your situation (30 min) →")}</Link>
           <div style={{ marginTop: "2rem" }}><Link href="/" style={{ color: C.vert, textDecoration: "none" }}>{L("← Retour au site", "← Back to site")}</Link></div>
         </section>
+      </div>
       )}
 
       <style>{`
         #contact .btn-primary { background:#6fd3bd; color:#000; padding:14px 24px; border-radius:4px; font-weight:800; border:none; cursor:pointer; font-size:0.95rem; }
         @media(max-width:768px){ #contact .btn-primary { width:100%; } }
+                .offer-hero { position:relative; background: radial-gradient(circle at top right, rgba(111,211,189,0.12), transparent 35%), linear-gradient(#0D1824,#101C2B); }
+        .offer-grid-bg { position:absolute; inset:0; pointer-events:none; background-image: linear-gradient(rgba(111,211,189,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(111,211,189,0.04) 1px, transparent 1px); background-size:60px 60px; }
+        .offer-band { border-top:1px solid rgba(255,255,255,0.04); }
         .offer-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
         .offer-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
         @media(max-width:768px){ .offer-grid-2, .offer-grid-3 { grid-template-columns:1fr; } }
