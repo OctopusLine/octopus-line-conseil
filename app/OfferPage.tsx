@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { useState } from "react";
 import Icon from "./Icons";
+import ContactForm from "./ContactForm";
 
 export type Offer = {
   label: string;
@@ -15,6 +16,8 @@ export type Offer = {
   duration: string;
   proof: { ctx: string; res: string }[];
   icon: string;
+  services?: { t: string; d: string; href: string }[];
+  contactForm?: boolean;
 };
 
 const C = { bg: "#0D1824", card: "#18283A", vert: "#6fd3bd", txt: "rgba(255,255,255,0.68)", bord: "rgba(111,211,189,0.18)" };
@@ -52,7 +55,7 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           {o.title}<br /><span style={{ color: C.vert }}>{o.accent}</span>
         </h1>
         <p style={{ color: C.txt, lineHeight: 1.8, maxWidth: 720, fontSize: "1.05rem" }}>{o.intro}</p>
-        <Link href="/#contact" style={{ display: "inline-block", marginTop: "1.6rem", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Parler de votre situation (30 min) →", "Discuss your situation (30 min) →")}</Link>
+        <Link href={o.contactForm ? "#contact" : "/#contact"} style={{ display: "inline-block", marginTop: "1.6rem", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Parler de votre situation (30 min) →", "Discuss your situation (30 min) →")}</Link>
       </section>
 
       <section style={sec}>
@@ -79,6 +82,21 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
         </div>
       </section>
 
+      {o.services && (
+        <section style={sec}>
+          <h2 style={h2}>{L("Mes services", "My services")}</h2>
+          <div className="offer-grid-3">
+            {o.services.map((v) => (
+              <Link key={v.t} href={v.href} style={{ display: "block", background: C.card, border: `1px solid ${C.bord}`, borderRadius: 14, padding: "1.4rem", textDecoration: "none" }}>
+                <div style={{ color: "#fff", fontWeight: 800, fontSize: "1.05rem", marginBottom: 8 }}>{v.t}</div>
+                <div style={{ color: C.txt, lineHeight: 1.6, fontSize: "0.92rem", marginBottom: 12 }}>{v.d}</div>
+                <div style={{ color: C.vert, fontWeight: 800, fontSize: "0.88rem" }}>{L("En savoir plus →", "Learn more →")}</div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section style={sec}>
         <div className="offer-grid-2">
           <div style={{ background: "rgba(111,211,189,0.05)", border: `1px solid ${C.bord}`, borderRadius: 14, padding: "1.5rem" }}>
@@ -99,14 +117,32 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
         </div>
       </section>
 
+      {o.contactForm ? (
+        <section id="contact" style={{ ...sec, paddingBottom: "5rem" }}>
+          <h2 style={h2}>{L("Parlons de votre situation.", "Let's discuss your situation.")}</h2>
+          <p style={{ color: C.txt, marginBottom: "1.5rem", lineHeight: 1.7 }}>{L("Échange confidentiel, en visio ou dans vos locaux à Nice, Sophia Antipolis ou Monaco.", "Confidential discussion, by video or at your offices in Nice, Sophia Antipolis or Monaco.")}</p>
+          <div style={{ background: "rgba(111,211,189,0.04)", border: `1px solid ${C.bord}`, borderRadius: 18, padding: "28px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap", marginBottom: 22, paddingBottom: 22, borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+              <a href="https://calendly.com/woilide_nagmar" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 20px", borderRadius: 6, fontWeight: 800, fontSize: "0.88rem", textDecoration: "none", background: "#c9a24a", color: "#101C2B" }}>{L("Prendre rendez-vous : 30 minutes en visio", "Book a 30-minute video call")}</a>
+              <div style={{ fontSize: "0.82rem", color: "rgba(255,255,255,0.55)" }}>{L("Choisissez directement un créneau dans mon agenda, ou écrivez-moi ci-dessous.", "Pick a slot in my calendar directly, or write to me below.")}</div>
+            </div>
+            <ContactForm lang={lang} />
+            <div style={{ marginTop: 18 }}><a href="tel:+33623733484" style={{ fontSize: "0.88rem", fontWeight: 700, color: C.vert, textDecoration: "none" }}>+33 (0)6 23 73 34 84</a></div>
+          </div>
+          <div style={{ marginTop: "2rem", textAlign: "center" }}><Link href="/" style={{ color: C.vert, textDecoration: "none" }}>{L("← Retour au site", "← Back to site")}</Link></div>
+        </section>
+      ) : (
       <section style={{ ...sec, textAlign: "center", paddingBottom: "5rem" }}>
-        <h2 style={h2}>{L("Parlons de votre situation.", "Let's discuss your situation.")}</h2>
-        <p style={{ color: C.txt, marginBottom: "1.5rem" }}>{L("Échange confidentiel · Sophia Antipolis, Nice, Monaco, Aix-Marseille", "Confidential discussion · Sophia Antipolis, Nice, Monaco, Aix-Marseille")}</p>
-        <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Parler de votre situation (30 min) →", "Discuss your situation (30 min) →")}</Link>
-        <div style={{ marginTop: "2rem" }}><Link href="/" style={{ color: C.vert, textDecoration: "none" }}>{L("← Retour au site", "← Back to site")}</Link></div>
-      </section>
+          <h2 style={h2}>{L("Parlons de votre situation.", "Let's discuss your situation.")}</h2>
+          <p style={{ color: C.txt, marginBottom: "1.5rem" }}>{L("Échange confidentiel · Sophia Antipolis, Nice, Monaco, Aix-Marseille", "Confidential discussion · Sophia Antipolis, Nice, Monaco, Aix-Marseille")}</p>
+          <Link href="/#contact" style={{ display: "inline-block", background: C.vert, color: "#000", padding: "14px 24px", borderRadius: 4, fontWeight: 800, textDecoration: "none" }}>{L("Parler de votre situation (30 min) →", "Discuss your situation (30 min) →")}</Link>
+          <div style={{ marginTop: "2rem" }}><Link href="/" style={{ color: C.vert, textDecoration: "none" }}>{L("← Retour au site", "← Back to site")}</Link></div>
+        </section>
+      )}
 
       <style>{`
+        #contact .btn-primary { background:#6fd3bd; color:#000; padding:14px 24px; border-radius:4px; font-weight:800; border:none; cursor:pointer; font-size:0.95rem; }
+        @media(max-width:768px){ #contact .btn-primary { width:100%; } }
         .offer-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
         .offer-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
         @media(max-width:768px){ .offer-grid-2, .offer-grid-3 { grid-template-columns:1fr; } }

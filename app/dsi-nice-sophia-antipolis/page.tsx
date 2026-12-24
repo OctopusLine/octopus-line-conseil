@@ -36,6 +36,15 @@ const fr: Offer = {
     { ctx: "Énergies renouvelables · 50 à 100 M€ · crise COVID", res: "PRA déployé sous 48 h, continuité garantie" },
     { ctx: "Groupe immobilier · 250 à 500 M€ · post-fusion", res: "Data Hub sur 4 ERP, -30 % de délais de traitement" },
   ],
+  services: [
+    { t: "DSI de transition", d: "Reprendre la DSI en main quand le poste est vacant ou en crise, opérationnel dès le premier jour.", href: "/dsi-de-transition" },
+    { t: "DSI à temps partagé", d: "Quelques jours par mois pour piloter votre informatique sans recruter un DSI à plein temps.", href: "/#modes" },
+    { t: "Diagnostic flash", d: "Un état des lieux de votre SI en quelques semaines, restitué en comité de direction.", href: "/diagnostic" },
+    { t: "IA et cybersécurité", d: "Encadrer l'usage de l'IA, protéger l'entreprise et répondre à NIS 2.", href: "/ia-cybersecurite" },
+    { t: "Projets ERP, CRM et data", d: "Choisir, lancer ou redresser un projet, du cahier des charges à la mise en service.", href: "/#expertises" },
+    { t: "Formation", d: "Former dirigeants et équipes à l'IA, à la cybersécurité et au numérique.", href: "/formation" },
+  ],
+  contactForm: true,
 };
 
 const en: Offer = {
@@ -67,6 +76,15 @@ const en: Offer = {
     { ctx: "Renewable energy · €50–100M · COVID crisis", res: "DRP deployed within 48h, continuity guaranteed" },
     { ctx: "Real estate group · €250–500M · post-merger", res: "4 ERPs harmonised, -30% processing delays" },
   ],
+  services: [
+    { t: "Interim CIO", d: "Taking over the IT function when the role is vacant or in crisis, operational from day one.", href: "/dsi-de-transition" },
+    { t: "Part-time CIO", d: "A few days a month to lead your IT without hiring a full-time CIO.", href: "/#modes" },
+    { t: "Flash diagnostic", d: "An assessment of your IT in a few weeks, presented to the management committee.", href: "/diagnostic" },
+    { t: "AI and cybersecurity", d: "Governing the use of AI, protecting the company and meeting NIS 2.", href: "/ia-cybersecurite" },
+    { t: "ERP, CRM and data projects", d: "Choosing, launching or turning around a project, from specification to go-live.", href: "/#expertises" },
+    { t: "Training", d: "Training executives and teams in AI, cybersecurity and digital.", href: "/formation" },
+  ],
+  contactForm: true,
 };
 
 export default function Page() {
