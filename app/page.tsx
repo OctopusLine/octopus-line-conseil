@@ -858,10 +858,12 @@ export default function OctopusLineConseil() {
                 {t:"Évaluation de la maturité IA",d:"Audit des capacités data, SI et humaines. Positionnement sur l'échelle de maturité IA (0 → 5)."},
                 {t:"Identification des quick wins",d:"Cartographie des processus à fort potentiel IA. ROI rapide vs projets structurants."},
                 {t:"Qualité & disponibilité des données",d:"Cartographie data, niveau de qualité, gouvernance et prérequis techniques pour l'IA."},
+                {t:"Dépendances & exposition cyber",d:"Quels outils, agents et automatisations, sur quels modèles et dans quel pays. Clés d'API, droits des agents, shadow AI : ce qui s'arrête si un fournisseur coupe l'accès, et ce qui peut fuir."},
               ]:[
                 {t:"AI maturity assessment",d:"Audit of data, IT and human capabilities. Positioning on the AI maturity scale (0 → 5)."},
                 {t:"Quick win identification",d:"Mapping processes with high AI potential. Fast ROI vs structural projects."},
                 {t:"Data quality & availability",d:"Data mapping, quality level, governance and technical prerequisites for AI."},
+                {t:"Dependencies & cyber exposure",d:"Which tools, agents and automations, on which models and in which country. API keys, agent rights, shadow AI: what stops if a provider cuts access, and what can leak."},
               ]).map((item,i)=>(
                 <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"rgba(111,211,189,0.04)",border:"1px solid rgba(111,211,189,0.1)",borderRadius:"8px"}}>
                   <span style={{color:"#6fd3bd",fontWeight:900,flexShrink:0}}>→</span>
@@ -888,10 +890,12 @@ export default function OctopusLineConseil() {
                 {t:"Vision IA & ROI mesuré",d:"Définir la vision IA alignée sur la stratégie business. Objectifs de gains documentés et mesurables."},
                 {t:"Feuille de route IA",d:"Plan de déploiement priorisé, jalons, ressources, budget et KPIs de suivi."},
                 {t:"Gouvernance IA & adoption",d:"Cadre éthique, gestion des risques IA, conformité réglementaire et conduite du changement."},
+                {t:"Continuité & compétences IA",d:"Modèle de secours pour chaque usage critique, comptes au nom de l'entreprise, binôme sur chaque automatisation : le savoir ne repose plus sur une seule personne. Preuves pour NIS2, l'AI Act et l'assureur."},
               ]:[
                 {t:"AI vision & measured ROI",d:"Define AI vision aligned with business strategy. Documented and measurable gain objectives."},
                 {t:"AI roadmap",d:"Prioritized deployment plan, milestones, resources, budget and tracking KPIs."},
                 {t:"AI governance & adoption",d:"Ethical framework, AI risk management, regulatory compliance and change management."},
+                {t:"AI continuity & skills",d:"A fallback model for every critical use, company-owned accounts, a backup person for every automation: knowledge no longer rests on one person. Evidence for NIS2, the AI Act and your insurer."},
               ]).map((item,i)=>(
                 <div key={i} style={{display:"flex",gap:"0.8rem",alignItems:"flex-start",padding:"1rem",background:"rgba(0,255,213,0.04)",border:"1px solid rgba(0,255,213,0.1)",borderRadius:"8px"}}>
                   <span style={{color:"#00ffd5",fontWeight:900,flexShrink:0}}>→</span>
