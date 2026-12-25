@@ -48,3 +48,4 @@ Pour revenir en arrière :
 | 24/12/2026 | 678af7b | Page Actualités (/actualites), veille du mois : première actualité ISO 42001 ; liens menu, menu téléphone et pied de page. Retour arrière possible vers d4b89a0 |
 | 24/12/2026 | 24fb334 | Escalier IA en trois zones encadrées (Subir, Décider, Piloter / React, Decide, Lead), libellés en gras, bouton « Passer la bascule » vers Calendly. Retour arrière possible vers 87d8895 |
 | 24/12/2026 | 98d23bb | Actualités : 3 publications (nouveaux modèles Claude et ChatGPT, loi NIS2 adoptée, guide ISO 42001). Retour arrière possible vers 7165ae1 |
+| 25/12/2026 | 92b7d4e | Actualités : ajout AI Act (omnibus), lecture cyber renforcée sur les nouveaux modèles. Retour arrière possible vers 03eccf4 |
