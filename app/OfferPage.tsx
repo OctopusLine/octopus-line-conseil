@@ -136,12 +136,13 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
           </div>
           <div className="offer-grid-3">
             {NEWS.slice(0, 3).map((n) => (
-              <Link key={n.titre} href="/actualites" style={{ display: "flex", flexDirection: "column", background: C.card, border: `1px solid ${C.bord}`, borderRadius: 14, padding: "1.3rem", textDecoration: "none" }}>
+              <div key={n.titre} style={{ display: "flex", flexDirection: "column", background: C.card, border: `1px solid ${C.bord}`, borderRadius: 14, padding: "1.3rem" }}>
                 <div style={{ color: "#c9a24a", fontSize: "0.7rem", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>{n.theme}</div>
-                <div style={{ color: "#fff", fontWeight: 800, fontSize: "1.02rem", lineHeight: 1.35, marginBottom: 10 }}>{n.titre}</div>
-                <div style={{ color: C.txt, lineHeight: 1.6, fontSize: "0.88rem", marginBottom: 12, flex: 1 }}>{n.accroche}</div>
-                <div style={{ color: C.vert, fontWeight: 800, fontSize: "0.85rem" }}>{L("Lire notre lecture →", "Read our take →")}</div>
-              </Link>
+                <Link href="/actualites" style={{ color: "#fff", fontWeight: 800, fontSize: "1.02rem", lineHeight: 1.35, marginBottom: 10, textDecoration: "none" }}>{n.titre}</Link>
+                <div style={{ color: C.txt, lineHeight: 1.6, fontSize: "0.88rem", marginBottom: 10, flex: 1 }}>{n.accroche}</div>
+                <a href={n.url} target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.75rem", marginBottom: 12, textDecoration: "underline", textUnderlineOffset: 3 }}>{L("Source : ", "Source: ")}{n.source} ↗</a>
+                <Link href="/actualites" style={{ color: C.vert, fontWeight: 800, fontSize: "0.85rem", textDecoration: "none" }}>{L("Lire notre lecture →", "Read our take →")}</Link>
+              </div>
             ))}
           </div>
         </section>

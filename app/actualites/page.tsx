@@ -35,7 +35,7 @@ export default function Actualites() {
                 <span style={{ color: C.vert }}>{n.theme}</span>
               </div>
               <h2 style={{ fontSize: "clamp(1.25rem, 2.6vw, 1.55rem)", fontWeight: 900, margin: "0 0 0.4rem" }}>{n.titre}</h2>
-              <div style={{ color: C.gris, fontSize: "0.85rem", marginBottom: "1rem" }}>{n.source}</div>
+              <a href={n.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", color: C.gris, fontSize: "0.85rem", marginBottom: "1rem", textDecoration: "underline", textUnderlineOffset: 3 }}>Source : {n.source} ↗</a>
               <p style={{ color: C.txt, lineHeight: 1.65, margin: "0 0 1rem" }}>{n.resume}</p>
               <div style={{ background: "rgba(111,211,189,0.06)", borderLeft: `3px solid ${C.vert}`, borderRadius: "6px", padding: "0.9rem 1rem", margin: "0 0 1.1rem" }}>
                 <div style={{ fontSize: "0.72rem", fontWeight: 800, color: C.vert, letterSpacing: "0.08em", marginBottom: "0.35rem" }}>NOTRE LECTURE</div>
