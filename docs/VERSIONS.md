@@ -54,3 +54,4 @@ Pour revenir en arrière :
 | 25/12/2026 | e6c8885 | Section IA : ajout « Dépendances & exposition cyber » (Diagnostic IA) et « Continuité & compétences IA » (Stratégie IA), FR/EN. Retour arrière possible vers 95241bc |
 | 25/12/2026 | e5cbb68 | Actualités : incident d'agents IA chez OpenAI (gouvernance des agents), en tête de /actualites et de la veille page Nice. Retour arrière possible vers 640695a |
 | 25/12/2026 | 04182a2 | Schéma directeur et cybersécurité : 4e volet dans chaque cadre (IA, cyber et conformité intégrées ; coûts et dépendances fournisseurs ; fournisseurs et shadow IT ; sensibilisation), relecture FR/EN. Retour arrière possible vers d243d0d |
+| 25/12/2026 | 624f67d | robots.txt, sitemap.xml (9 pages publiques, sans le quiz) et .well-known/security.txt. Retour arrière possible vers c8e5ffd |
