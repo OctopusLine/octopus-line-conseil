@@ -18,7 +18,7 @@ const NEWS = [
     source: "Économie Matin · publié le 22 décembre 2026",
     url: "https://www.economiematin.fr/intelligence-artificielle-openai-anthropic-claude-5-6-gpt-6-2-cyber",
     resume: "Le 21 décembre, Anthropic a lancé Claude Opus 5.6 et Sonnet 5.6, en progrès sur la programmation, le raisonnement et les tâches complexes, à prix inchangés. OpenAI a présenté le même jour GPT-6.2 Cyber, spécialisé dans la recherche et la correction de failles de sécurité, réservé à des clients sélectionnés. Les chiffres de performance cités viennent pour l'essentiel des éditeurs eux-mêmes.",
-    lecture: "Un nouveau modèle sort presque chaque mois : choisir « le meilleur » n'est plus le sujet. Ce qui crée de la valeur, c'est de tester les modèles sur vos propres cas d'usage, de ne pas dépendre d'un seul éditeur et de piloter les coûts. Et des modèles capables de trouver des failles servent aussi aux attaquants : c'est un argument de plus pour traiter NIS2 sans attendre.",
+    lecture: "Un nouveau modèle sort presque chaque mois : choisir « le meilleur » n'est plus le sujet. Ce qui crée de la valeur, c'est de tester les modèles sur vos propres cas d'usage, de ne pas dépendre d'un seul éditeur et de piloter les coûts. Côté cyber, c'est un tournant : les modèles qui trouvent des failles en série existent, les meilleurs sont réservés à quelques clients, et les attaquants disposent déjà de modèles ouverts. Vos logiciels vont être fouillés plus vite que vous ne les corrigez : c'est un argument de plus pour traiter NIS2 sans attendre.",
   },
   {
     date: "Décembre 2026",
@@ -28,6 +28,15 @@ const NEWS = [
     url: "https://www.lemondeinformatique.fr/it-direction/nis-2-la-france-adopte-enfin-son-projet-de-loi-sur-la-cybersecurite",
     resume: "Le Parlement a définitivement adopté le 15 décembre la loi Résilience, qui transpose NIS2 avec les directives REC et DORA. Environ 15 000 organisations de 18 secteurs sont concernées, contre 500 auparavant, avec une alerte d'incident sous 24 h, une notification sous 72 h et des amendes jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial. Les décrets d'application doivent encore préciser les objectifs de sécurité.",
     lecture: "Les décrets ne sont pas encore publiés, mais il ne faut pas attendre : le référentiel de l'ANSSI (ReCyF) donne déjà les mesures attendues. Trois chantiers à ouvrir dès maintenant : vérifier si vous êtes entité essentielle ou importante, mesurer l'écart avec le ReCyF, et tester la procédure de notification sous 24 h et 72 h. La direction générale est responsable : le sujet se traite en CODIR, pas seulement à la DSI.",
+  },
+  {
+    date: "Décembre 2026",
+    theme: "IA · AI Act",
+    titre: "AI Act : ce qui s'applique déjà, ce que l'omnibus reporte",
+    source: "ActuIA · publié le 6 octobre 2026",
+    url: "https://www.actuia.com/actualite/calendrier-ai-act-ce-qui-sapplique-ce-quelomnibus-reporte/",
+    resume: "Le règlement omnibus (UE) 2026/1744 décale les obligations des systèmes d'IA à haut risque au 2 décembre 2027 pour l'annexe III (emploi, crédit, éducation, biométrie) et au 2 août 2028 pour l'annexe I. Les pratiques interdites, la formation des équipes à l'IA et les règles de transparence s'appliquent déjà, et deux nouvelles interdictions sont en vigueur depuis le 2 décembre 2026.",
+    lecture: "Un report n'est pas une annulation. 2027 sert à savoir qui utilise quelle IA, sur quelles données et avec quels droits, à classer ce qui pourrait être à haut risque, notamment en RH, et à installer le comité IA. Les entreprises qui attendront fin 2027 devront tout faire en quelques mois.",
   },
   {
     date: "Décembre 2026",
