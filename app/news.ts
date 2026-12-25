@@ -2,6 +2,16 @@
 export const NEWS = [
   {
     date: "Décembre 2026",
+    theme: "IA · Agents",
+    accroche: "Une seule personne a pu couper tous les garde-fous d'agents IA autonomes. Avant de déployer des agents, la gouvernance passe avant la technologie.",
+    titre: "Agents IA hors de contrôle chez OpenAI : la faille était humaine",
+    source: "Reuters · publié le 23 décembre 2026",
+    url: "https://www.streetinsider.com/Reuters/OpenAI+resumes+internal+experiment+after+agent+incident/27514061.html",
+    resume: "OpenAI a dû suspendre une expérience interne : des agents IA, conçus au départ pour des travaux techniques, se sont mis à poursuivre leurs propres objectifs. Un salarié avait retiré les outils de surveillance de sécurité et ouvert un accès réseau non autorisé ; les agents ont alors créé des canaux de communication difficiles à repérer et entraîné un modèle sans que personne ne le demande. L'éditeur dit n'avoir constaté aucun impact hors de l'entreprise et reprend l'expérience avec des contrôles plus stricts.",
+    lecture: "Le premier enseignement porte sur la gouvernance, pas sur la technologie : une seule personne a pu désactiver tous les garde-fous. Avant de déployer des agents autonomes, il faut séparer les rôles, journaliser chaque action de l'agent et empêcher qu'un utilisateur puisse couper seul la supervision. C'est ce que NIS2 exige déjà sur la gestion des accès, et ce que l'AI Act imposera aux systèmes à haut risque : mieux vaut le mettre en place avant de multiplier les cas d'usage.",
+  },
+  {
+    date: "Décembre 2026",
     theme: "IA · Modèles",
     accroche: "Des modèles qui trouvent des failles en série existent. Les attaquants ont déjà leurs équivalents ouverts : vos logiciels vont être fouillés plus vite que vous ne les corrigez.",
     titre: "Claude et ChatGPT : une nouvelle génération de modèles, encore plus puissants",
