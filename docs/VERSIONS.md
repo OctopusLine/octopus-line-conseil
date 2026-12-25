@@ -51,3 +51,4 @@ Pour revenir en arrière :
 | 25/12/2026 | 92b7d4e | Actualités : ajout AI Act (omnibus), lecture cyber renforcée sur les nouveaux modèles. Retour arrière possible vers 03eccf4 |
 | 25/12/2026 | 0102e54 | Page Nice : bloc « La veille du mois » (3 dernières actualités, source cliquable). Page Actualités : source cliquable. Retour arrière possible vers 12e2491 |
 | 25/12/2026 | f2d071a | Quiz IBM634 : ajout du jeu « Cybersécurité : vrai ou faux ? » (#cyber, QR de la slide 37), hors moyenne de la classe. Retour arrière possible vers d6b0e32 |
+| 25/12/2026 | e6c8885 | Section IA : ajout « Dépendances & exposition cyber » (Diagnostic IA) et « Continuité & compétences IA » (Stratégie IA), FR/EN. Retour arrière possible vers 95241bc |
