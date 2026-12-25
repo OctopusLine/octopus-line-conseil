@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Icon from "./Icons";
 import ContactForm from "./ContactForm";
+import { NEWS } from "./news";
 
 export type Offer = {
   label: string;
@@ -18,6 +19,7 @@ export type Offer = {
   icon: string;
   services?: { t: string; d: string; href: string }[];
   contactForm?: boolean;
+  news?: boolean;
 };
 
 const C = { bg: "#0D1824", card: "#18283A", vert: "#6fd3bd", txt: "rgba(255,255,255,0.68)", bord: "rgba(111,211,189,0.18)" };
@@ -124,6 +126,27 @@ export default function OfferPage({ fr, en }: { fr: Offer; en: Offer }) {
         </div>
       </section>
       </div>
+
+      {o.news && (
+        <div className="offer-band" style={{ background: "#101C2B" }}>
+        <section style={sec}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.8rem" }}>
+            <h2 style={h2}>{L("La veille du mois, lue par un DSI", "This month's watch, read by a CIO")}</h2>
+            <Link href="/actualites" style={{ color: C.vert, fontWeight: 800, textDecoration: "none", fontSize: "0.92rem" }}>{L("Toutes les actualités →", "All news (in French) →")}</Link>
+          </div>
+          <div className="offer-grid-3">
+            {NEWS.slice(0, 3).map((n) => (
+              <Link key={n.titre} href="/actualites" style={{ display: "flex", flexDirection: "column", background: C.card, border: `1px solid ${C.bord}`, borderRadius: 14, padding: "1.3rem", textDecoration: "none" }}>
+                <div style={{ color: "#c9a24a", fontSize: "0.7rem", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>{n.theme}</div>
+                <div style={{ color: "#fff", fontWeight: 800, fontSize: "1.02rem", lineHeight: 1.35, marginBottom: 10 }}>{n.titre}</div>
+                <div style={{ color: C.txt, lineHeight: 1.6, fontSize: "0.88rem", marginBottom: 12, flex: 1 }}>{n.accroche}</div>
+                <div style={{ color: C.vert, fontWeight: 800, fontSize: "0.85rem" }}>{L("Lire notre lecture →", "Read our take →")}</div>
+              </Link>
+            ))}
+          </div>
+        </section>
+        </div>
+      )}
 
       {o.contactForm ? (
         <div className="offer-band" style={{ background: "#0D1824" }}>

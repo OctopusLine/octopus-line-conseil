@@ -45,6 +45,7 @@ const fr: Offer = {
     { t: "Formation", d: "Former dirigeants et équipes à l'IA, à la cybersécurité et au numérique.", href: "/formation" },
   ],
   contactForm: true,
+  news: true,
 };
 
 const en: Offer = {
@@ -85,6 +86,7 @@ const en: Offer = {
     { t: "Training", d: "Training executives and teams in AI, cybersecurity and digital.", href: "/formation" },
   ],
   contactForm: true,
+  news: true,
 };
 
 export default function Page() {

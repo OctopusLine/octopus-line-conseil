@@ -1,0 +1,43 @@
+// Pour ajouter une actualité : copier un bloc en tête de liste (la plus récente en premier).
+export const NEWS = [
+  {
+    date: "Décembre 2026",
+    theme: "IA · Modèles",
+    accroche: "Des modèles qui trouvent des failles en série existent. Les attaquants ont déjà leurs équivalents ouverts : vos logiciels vont être fouillés plus vite que vous ne les corrigez.",
+    titre: "Claude et ChatGPT : une nouvelle génération de modèles, encore plus puissants",
+    source: "Économie Matin · publié le 22 décembre 2026",
+    url: "https://www.economiematin.fr/intelligence-artificielle-openai-anthropic-claude-5-6-gpt-6-2-cyber",
+    resume: "Le 21 décembre, Anthropic a lancé Claude Opus 5.6 et Sonnet 5.6, en progrès sur la programmation, le raisonnement et les tâches complexes, à prix inchangés. OpenAI a présenté le même jour GPT-6.2 Cyber, spécialisé dans la recherche et la correction de failles de sécurité, réservé à des clients sélectionnés. Les chiffres de performance cités viennent pour l'essentiel des éditeurs eux-mêmes.",
+    lecture: "Un nouveau modèle sort presque chaque mois : choisir « le meilleur » n'est plus le sujet. Ce qui crée de la valeur, c'est de tester les modèles sur vos propres cas d'usage, de ne pas dépendre d'un seul éditeur et de piloter les coûts. Côté cyber, c'est un tournant : les modèles qui trouvent des failles en série existent, les meilleurs sont réservés à quelques clients, et les attaquants disposent déjà de modèles ouverts. Vos logiciels vont être fouillés plus vite que vous ne les corrigez : c'est un argument de plus pour traiter NIS2 sans attendre.",
+  },
+  {
+    date: "Décembre 2026",
+    theme: "Cybersécurité · NIS2",
+    accroche: "15 000 organisations concernées, alerte sous 24 h, amendes jusqu'à 2 % du chiffre d'affaires. Les décrets arrivent : trois chantiers à ouvrir dès janvier.",
+    titre: "NIS2 : la loi française est adoptée, place à la mise en œuvre",
+    source: "Le Monde Informatique · publié le 16 décembre 2026",
+    url: "https://www.lemondeinformatique.fr/it-direction/nis-2-la-france-adopte-enfin-son-projet-de-loi-sur-la-cybersecurite",
+    resume: "Le Parlement a définitivement adopté le 15 décembre la loi Résilience, qui transpose NIS2 avec les directives REC et DORA. Environ 15 000 organisations de 18 secteurs sont concernées, contre 500 auparavant, avec une alerte d'incident sous 24 h, une notification sous 72 h et des amendes jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial. Les décrets d'application doivent encore préciser les objectifs de sécurité.",
+    lecture: "Les décrets ne sont pas encore publiés, mais il ne faut pas attendre : le référentiel de l'ANSSI (ReCyF) donne déjà les mesures attendues. Trois chantiers à ouvrir dès maintenant : vérifier si vous êtes entité essentielle ou importante, mesurer l'écart avec le ReCyF, et tester la procédure de notification sous 24 h et 72 h. La direction générale est responsable : le sujet se traite en CODIR, pas seulement à la DSI.",
+  },
+  {
+    date: "Décembre 2026",
+    theme: "IA · AI Act",
+    accroche: "Haut risque reporté à décembre 2027, mais un report n'est pas une annulation : 2027 sert à savoir qui utilise quelle IA, sur quelles données.",
+    titre: "AI Act : ce qui s'applique déjà, ce que l'omnibus reporte",
+    source: "ActuIA · publié le 6 octobre 2026",
+    url: "https://www.actuia.com/actualite/calendrier-ai-act-ce-qui-sapplique-ce-quelomnibus-reporte/",
+    resume: "Le règlement omnibus (UE) 2026/1744 décale les obligations des systèmes d'IA à haut risque au 2 décembre 2027 pour l'annexe III (emploi, crédit, éducation, biométrie) et au 2 août 2028 pour l'annexe I. Les pratiques interdites, la formation des équipes à l'IA et les règles de transparence s'appliquent déjà, et deux nouvelles interdictions sont en vigueur depuis le 2 décembre 2026.",
+    lecture: "Un report n'est pas une annulation. 2027 sert à savoir qui utilise quelle IA, sur quelles données et avec quels droits, à classer ce qui pourrait être à haut risque, notamment en RH, et à installer le comité IA. Les entreprises qui attendront fin 2027 devront tout faire en quelques mois.",
+  },
+  {
+    date: "Décembre 2026",
+    theme: "IA · Gouvernance",
+    accroche: "L'ISO 42001 fait pour l'IA ce que l'ISO 27001 fait pour la sécurité : le moyen le plus simple de prouver que l'usage de l'IA est maîtrisé.",
+    titre: "Le guide ISO 42001 : système de management de l'IA",
+    source: "IT Social · livre blanc FeelAgile, publié le 15 janvier 2026",
+    url: "https://itsocial.fr/contenus/livres-blancs/le-guide-iso-42001-systeme-de-management-de-lia-lb-landing-feelagile/",
+    resume: "Les principes de la norme ISO/IEC 42001, une méthode pour structurer un système de management de l'IA, les liens avec l'AI Act et le RGPD, et une feuille de route vers la certification.",
+    lecture: "L'ISO 42001 fait pour l'IA ce que l'ISO 27001 fait pour la sécurité : des rôles, des risques, des contrôles et une amélioration continue. Pour un dirigeant, c'est le moyen le plus simple de montrer à un client, un auditeur ou un assureur que l'usage de l'IA est maîtrisé, et de se préparer à l'AI Act sans partir de zéro.",
+  },
+];
