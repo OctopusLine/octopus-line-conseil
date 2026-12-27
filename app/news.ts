@@ -3,6 +3,16 @@ export const NEWS = [
   {
     date: "Décembre 2026",
     theme: "IA · Agents",
+    accroche: "Un quart des failles de sécurité viendront des agents d'IA d'ici 2028, selon Gartner. Un agent se gouverne comme un compte à privilèges.",
+    titre: "Gartner 2027 : gouverner les agents d'IA devient une priorité",
+    source: "Gartner · Top 10 des tendances technologiques stratégiques 2027",
+    url: "https://www.gartner.com/en/articles/top-technology-trends-2027",
+    resume: "Gartner publie ses dix tendances stratégiques pour 2027, regroupées en trois thèmes : l'IA au-delà du texte, la gouvernance des agents autonomes et l'agilité durable. Parmi elles, l'identité des agents d'IA : Gartner prévoit que d'ici 2028, 25 % des failles de sécurité en entreprise seront liées à un usage abusif d'agents. La souveraineté numérique y figure aussi : plus de 75 % des organisations hors des États-Unis devraient adopter une stratégie de souveraineté d'ici 2030.",
+    lecture: "La tendance à traiter en premier n'est pas la plus spectaculaire. Avant de multiplier les agents, une DSI doit savoir lesquels ont des accès au SI, avec quels droits, et qui en répond : une identité propre, des droits limités, une validation humaine pour les actions irréversibles et des journaux. Côté souveraineté, l'enjeu n'est pas de tout rapatrier, mais de repérer les dépendances inacceptables et de prévoir une solution de repli pour les usages critiques.",
+  },
+  {
+    date: "Décembre 2026",
+    theme: "IA · Agents",
     accroche: "Une seule personne a pu couper tous les garde-fous d'agents IA autonomes. Avant de déployer des agents, la gouvernance passe avant la technologie.",
     titre: "Agents IA hors de contrôle chez OpenAI : la faille était humaine",
     source: "Reuters · publié le 23 décembre 2026",
