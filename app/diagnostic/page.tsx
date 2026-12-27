@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { getTurnstileToken } from "../turnstile";
+import { checkEmail, EmailInput } from "../emailCheck";
 import { ROLES, isValidEmail, normalizePhone } from "../../supabase/functions/_shared/validate";
 const FAKE = ["toto.com","toto.fr","test.com","test.fr","example.com","example.fr","exemple.com","exemple.fr","demo.com","fake.com","aaa.com","abc.com","azerty.com","qwerty.com","yopmail.com","yopmail.fr","mailinator.com","guerrillamail.com","10minutemail.com","tempmail.com","temp-mail.org","trashmail.com","jetable.org","sharklasers.com","dispostable.com","maildrop.cc","getnada.com","throwawaymail.com"];
 const WEBMAIL = ["gmail.com","googlemail.com","hotmail.com","hotmail.fr","live.com","live.fr","outlook.com","outlook.fr","msn.com","yahoo.com","yahoo.fr","ymail.com","icloud.com","me.com","mac.com","aol.com","orange.fr","wanadoo.fr","free.fr","sfr.fr","neuf.fr","laposte.net","bbox.fr","gmx.fr","gmx.com","gmx.de","proton.me","protonmail.com","zoho.com","mail.com"];
@@ -144,7 +145,7 @@ export default function Diagnostic() {
 
   return (
     <main style={{ background: C.bg, color: "#fff", minHeight: "100vh", padding: "5vw 6%", fontFamily: "system-ui, sans-serif" }}>
-      <style>{`.diag-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.diag-form input,.diag-form select{background:#0D1824;color:#fff;border:1px solid rgba(111,211,189,0.3);border-radius:8px;padding:12px;font-size:0.95rem}@media(max-width:600px){.diag-form{grid-template-columns:1fr}}`}</style>
+      <style>{`.diag-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.diag-form input,.diag-form select{background:#0D1824;color:#fff;border:1px solid rgba(111,211,189,0.3);border-radius:8px;padding:12px;font-size:0.95rem}@media(max-width:600px){.diag-form{grid-template-columns:1fr}}`}</style>
       <div style={{ maxWidth: "760px", margin: "0 auto" }}>
         <Link href="/" style={{ color: C.vert, textDecoration: "none", fontSize: "0.9rem" }}>← Retour au site</Link>
         <div style={{ display: "flex", alignItems: "center", gap: "14px", margin: "1.5rem 0 1rem" }}>
@@ -172,6 +173,8 @@ export default function Diagnostic() {
               if (miss.length) { setErr("Merci de compléter : " + miss.join(", ") + "."); return; }
               const c = { prenom: g("prenom"), nom: g("nom"), email: g("email"), phone: phone!, company: g("company"), role: g("role"), effectif: g("effectif"), website: g("website") };
               setSending(true);
+              const emailErr = await checkEmail(c.email, true, { pro: true });
+              if (emailErr) { setErr(emailErr); setSending(false); return; }
               try {
                 const r = await envoyer(c, `[Diagnostic SI en ligne] Démarré\nEffectif : ${c.effectif}`);
                 if (r.ok) { setContact(c); setI(0); } else setErr(r.status === 403 ? "La vérification anti-robot a échoué. Merci de recharger la page et de réessayer." : r.status === 429 ? "Trop de demandes depuis votre connexion. Merci de réessayer dans une heure." : "L'envoi n'a pas abouti. Merci de réessayer dans un instant.");
@@ -182,7 +185,7 @@ export default function Diagnostic() {
               <div className="diag-form">
                 <input name="prenom" placeholder="Prénom *" autoComplete="given-name" />
                 <input name="nom" placeholder="Nom *" autoComplete="family-name" />
-                <input name="email" type="email" placeholder="E-mail professionnel *" autoComplete="email" />
+                <span style={{ display: "block" }}><EmailInput fr placeholder="E-mail professionnel *" style={{ width: "100%", boxSizing: "border-box" }} /></span>
                 <input name="phone" type="tel" placeholder="Téléphone *" autoComplete="tel" />
                 <input name="company" placeholder="Entreprise *" autoComplete="organization" />
                 <select name="role" defaultValue=""><option value="">Fonction *</option>{ROLES.map((r) => <option key={r} value={r}>{r}</option>)}</select>

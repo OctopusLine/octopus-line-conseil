@@ -11,6 +11,7 @@ type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error" | "info"; text: string; mailto?: string } | null;
 
 import { getTurnstileToken } from "./turnstile";
+import { checkEmail, EmailInput } from "./emailCheck";
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 
 const ROLE_EN: Record<string, string> = { "Direction générale": "Executive management", DSI: "CIO", RSSI: "CISO", DPO: "DPO", DAF: "CFO", Autre: "Other" };
@@ -57,6 +58,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     };
 
     setSending(true);
+    const emailErr = await checkEmail(email, fr);
+    if (emailErr) { setSending(false); return show({ kind: "error", text: emailErr }); }
     try {
       if (!ENDPOINT) throw new Error("endpoint");
       payload.turnstile = await getTurnstileToken("contact");
@@ -101,7 +104,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         </label>
         {role === "Autre" && <label>{label(fr ? "Précisez votre fonction" : "Specify your role")}<input name="role_other" maxLength={LIMITS.role} style={field} /></label>}
         <label>{label(fr ? "Entreprise *" : "Company *")}<input name="company" required maxLength={LIMITS.company} autoComplete="organization" style={field} /></label>
-        <label>{label(fr ? "E-mail professionnel *" : "Business email *")}<input name="email" type="email" required maxLength={LIMITS.email} autoComplete="email" style={field} /></label>
+        <label>{label(fr ? "E-mail professionnel *" : "Business email *")}<EmailInput fr={fr} maxLength={LIMITS.email} style={field} /></label>
         <label>{label(fr ? "Téléphone *" : "Phone *")}<input name="phone" type="tel" required maxLength={25} autoComplete="tel" placeholder="06 12 34 56 78" style={field} /></label>
       </div>
 

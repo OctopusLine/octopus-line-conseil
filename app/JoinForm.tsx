@@ -11,6 +11,7 @@ type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error"; text: string; mailto?: string } | null;
 
 import { getTurnstileToken } from "./turnstile";
+import { checkEmail, EmailInput } from "./emailCheck";
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 const STATUS_EN: Record<string, string> = { "Indépendant (société)": "Self-employed (company)", "Portage salarial": "Umbrella company", "Salarié en poste": "Currently employed", "En recherche / fin de contrat": "Looking / end of contract", Autre: "Other" };
 const TJM = [...Array.from({ length: 9 }, (_, i) => `${(600 + i * 100).toLocaleString("fr-FR").replace(/\u202f|\s/g, " ")} à ${(700 + i * 100).toLocaleString("fr-FR").replace(/\u202f|\s/g, " ")} €`), "Plus de 1 500 €", "À discuter"];
@@ -60,6 +61,8 @@ export default function JoinForm({ lang }: { lang: Lang }) {
       daily_rate: get("daily_rate"), availability: get("availability"), status: get("status"), summary: get("summary"), profile_url: url, consent: true, website: get("website"), turnstile: "",
       cv: undefined as undefined | { type: string; data: string } };
     setSending(true);
+    const emailErr = await checkEmail(email, fr);
+    if (emailErr) { setSending(false); return show({ kind: "error", text: emailErr }); }
     try {
       if (file) payload.cv = { type: file.type, data: await toBase64(file) };
       payload.turnstile = await getTurnstileToken("candidature");
@@ -90,7 +93,7 @@ export default function JoinForm({ lang }: { lang: Lang }) {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: "12px" }}>
         <label>{label(fr ? "Nom et prénom *" : "Full name *")}<input name="name" maxLength={CANDIDATE_LIMITS.name} autoComplete="name" style={field} /></label>
-        <label>{label(fr ? "E-mail *" : "Email *")}<input name="email" type="email" maxLength={CANDIDATE_LIMITS.email} autoComplete="email" style={field} /></label>
+        <label>{label(fr ? "E-mail *" : "Email *")}<EmailInput fr={fr} maxLength={CANDIDATE_LIMITS.email} style={field} /></label>
         <label>{label(fr ? "Téléphone" : "Phone")}<input name="phone" type="tel" maxLength={25} autoComplete="tel" style={field} /></label>
         <label>{label(fr ? "Profil *" : "Profile *")}
           <select name="profile" value={profile} onChange={(e) => setProfile(e.target.value)} style={field}>
