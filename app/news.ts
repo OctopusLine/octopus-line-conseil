@@ -2,6 +2,16 @@
 export const NEWS = [
   {
     date: "Décembre 2026",
+    theme: "Cybersécurité · Fournisseurs",
+    accroche: "L'aéroport n'a pas été piraté : son prestataire l'a été. Votre sécurité vaut celle de vos fournisseurs, et NIS2 le rappelle.",
+    titre: "Aéroport Nice Côte d'Azur : des données clients exposées via un prestataire",
+    source: "Aéroports de la Côte d'Azur · communiqué du 24 décembre 2026",
+    url: "https://www.nice.aeroport.fr/actualites/information-relative-a-une-violation-de-donnees-personnelles-chez-un-prestataire-externe",
+    resume: "Aéroports de la Côte d'Azur a été informé par l'un de ses prestataires, Isoskèle (groupe La Poste), d'une cyberattaque sur les systèmes de ce dernier, qui a touché plusieurs grandes entreprises et organismes publics. L'aéroport, qui lui confie certaines prestations en ligne pour ses clients, a suspendu tous les flux de données avec ce prestataire et suit les investigations. Les mêmes jours, d'autres attaques passées par des prestataires ont visé la gestion du stationnement à Versailles, Lyon et Dijon.",
+    lecture: "C'est exactement le scénario que vise NIS2 : la sécurité d'une entreprise vaut celle de ses fournisseurs. Trois réflexes : savoir quels prestataires détiennent des données de vos clients, prévoir dans les contrats une notification rapide des incidents et un droit d'audit, et avoir préparé la coupure des flux avec un prestataire compromis, comme l'a fait l'aéroport. Pour les entreprises de la Côte d'Azur, la question n'est plus de savoir si un fournisseur sera touché, mais quand.",
+  },
+  {
+    date: "Décembre 2026",
     theme: "IA · Agents",
     accroche: "Un quart des failles de sécurité viendront des agents d'IA d'ici 2028, selon Gartner. Un agent se gouverne comme un compte à privilèges.",
     titre: "Gartner 2027 : gouverner les agents d'IA devient une priorité",
