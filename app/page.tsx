@@ -72,6 +72,7 @@ export default function OctopusLineConseil() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment répondre au shadow AI sans tout interdire ?", "acceptedAnswer": {"@type": "Answer", "text": "Interdire ne fait pas disparaître les usages : cela les rend invisibles. La bonne réponse est un cadre officiel plus simple que le contournement : des outils autorisés, une politique d'usage d'une page, un registre des usages, et une DSI qui répond aux demandes en jours plutôt qu'en semaines."}}, {"@type": "Question", "name": "Pourquoi tant de projets pilotes d'IA ne passent-ils pas en production ?", "acceptedAnswer": {"@type": "Answer", "text": "Un pilote prouve qu'une chose est possible, pas qu'elle est utile, sûre et rentable. Il manque souvent un responsable métier, une mesure de départ, des données prêtes et un budget d'exploitation. Nous cadrons ces quatre points dès le pilote."}}, {"@type": "Question", "name": "Comment mesurer la valeur de l'IA générative ?", "acceptedAnswer": {"@type": "Answer", "text": "Le nombre d'utilisateurs ou de requêtes ne dit rien de la valeur. Il faut mesurer avant et après, sur deux ou trois indicateurs : le temps, la qualité, puis le résultat. Et décider à l'avance à quoi servira le temps gagné, sinon il ne se voit nulle part."}}, {"@type": "Question", "name": "Un cas d'usage d'IA, c'est un projet ou un produit ?", "acceptedAnswer": {"@type": "Answer", "text": "Un produit. Un projet se termine à la mise en production, et c'est justement là que commencent les vraies questions : qualité des réponses, coût par usage, évolutions, changement de modèle, décision d'arrêt. Chaque cas d'usage mérite un responsable, des objectifs et une revue régulière."}}, {"@type": "Question", "name": "Faut-il centraliser les compétences en IA à la DSI ?", "acceptedAnswer": {"@type": "Answer", "text": "Ni tout centraliser, ni tout laisser aux métiers. Des référents dans les équipes repèrent les usages là où ils naissent ; une équipe centrale les sécurise et les industrialise. L'enjeu est d'organiser le passage de l'un à l'autre."}}]})}} />
       <style>{`
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family: Inter, sans-serif; background: #0D1824; color: white; overflow-x: hidden; }
@@ -934,6 +935,29 @@ export default function OctopusLineConseil() {
           ))}
         </div>
 
+
+        {/* FAQ IA */}
+        <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"2.4rem auto 0"}}>
+          <h3 style={{fontSize:"1.3rem",fontWeight:900,color:"#fff",margin:"0 0 1rem"}}>{lang==="fr"?"L'IA en entreprise : questions fréquentes":"AI in business: frequently asked questions"}</h3>
+          {(lang==="fr"?[
+              ["Comment répondre au shadow AI sans tout interdire ?","Interdire ne fait pas disparaître les usages : cela les rend invisibles. La bonne réponse est un cadre officiel plus simple que le contournement : des outils autorisés, une politique d'usage d'une page, un registre des usages, et une DSI qui répond aux demandes en jours plutôt qu'en semaines."],
+              ["Pourquoi tant de projets pilotes d'IA ne passent-ils pas en production ?","Un pilote prouve qu'une chose est possible, pas qu'elle est utile, sûre et rentable. Il manque souvent un responsable métier, une mesure de départ, des données prêtes et un budget d'exploitation. Nous cadrons ces quatre points dès le pilote."],
+              ["Comment mesurer la valeur de l'IA générative ?","Le nombre d'utilisateurs ou de requêtes ne dit rien de la valeur. Il faut mesurer avant et après, sur deux ou trois indicateurs : le temps, la qualité, puis le résultat. Et décider à l'avance à quoi servira le temps gagné, sinon il ne se voit nulle part."],
+              ["Un cas d'usage d'IA, c'est un projet ou un produit ?","Un produit. Un projet se termine à la mise en production, et c'est justement là que commencent les vraies questions : qualité des réponses, coût par usage, évolutions, changement de modèle, décision d'arrêt. Chaque cas d'usage mérite un responsable, des objectifs et une revue régulière."],
+              ["Faut-il centraliser les compétences en IA à la DSI ?","Ni tout centraliser, ni tout laisser aux métiers. Des référents dans les équipes repèrent les usages là où ils naissent ; une équipe centrale les sécurise et les industrialise. L'enjeu est d'organiser le passage de l'un à l'autre."]
+            ]:[
+              ["How do you respond to shadow AI without banning everything?","Bans do not make usage disappear: they make it invisible. The right answer is an official framework that is simpler than working around it: approved tools, a one-page usage policy, a register of uses, and an IT department that answers requests in days rather than weeks."],
+              ["Why do so many AI pilots never reach production?","A pilot proves that something is possible, not that it is useful, safe and profitable. What is often missing is a business owner, a baseline measurement, ready data and a run budget. We frame these four points from the pilot onward."],
+              ["How do you measure the value of generative AI?","The number of users or prompts says nothing about value. Measure before and after, on two or three indicators: time, quality, then business results. And decide in advance what the time saved will be used for, otherwise it shows up nowhere."],
+              ["Is an AI use case a project or a product?","A product. A project ends at go-live, and that is exactly when the real questions begin: answer quality, cost per use, changes, model switches, the decision to stop. Every use case deserves an owner, objectives and a regular review."],
+              ["Should AI skills be centralised in the IT department?","Neither fully centralised nor left entirely to the business. Champions in the teams spot uses where they emerge; a central team secures and industrialises them. The challenge is to organise the path from one to the other."]
+            ]).map(([q,a])=>(
+            <details key={q} className="faq-item">
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
             {/* CYBERSÉCURITÉ */}
