@@ -7,7 +7,7 @@ export const NEWS = [
     titre: "Aéroport Nice Côte d'Azur : des données clients exposées via un prestataire",
     source: "Aéroports de la Côte d'Azur · communiqué du 24 décembre 2026",
     url: "https://www.nice.aeroport.fr/actualites/information-relative-a-une-violation-de-donnees-personnelles-chez-un-prestataire-externe",
-    resume: "Aéroports de la Côte d'Azur a été informé par l'un de ses prestataires, Isoskèle (groupe La Poste), d'une cyberattaque sur les systèmes de ce dernier, qui a touché plusieurs grandes entreprises et organismes publics. L'aéroport, qui lui confie certaines prestations en ligne pour ses clients, a suspendu tous les flux de données avec ce prestataire et suit les investigations. Les mêmes jours, d'autres attaques passées par des prestataires ont visé la gestion du stationnement à Versailles, Lyon et Dijon.",
+    resume: "Aéroports de la Côte d'Azur a été informé par l'un de ses prestataires, Isoskèle (groupe La Poste), d'une cyberattaque sur les systèmes de ce dernier, qui a touché plusieurs grandes entreprises et organismes publics. L'aéroport, qui lui confie certaines prestations en ligne pour ses clients, a suspendu tous les flux de données avec ce prestataire et suit les investigations. Les mêmes jours, selon Le Monde Informatique, d'autres attaques passées par des prestataires ont visé la gestion du stationnement à Versailles, Lyon et Dijon.",
     lecture: "C'est exactement le scénario que vise NIS2 : la sécurité d'une entreprise vaut celle de ses fournisseurs. Trois réflexes : savoir quels prestataires détiennent des données de vos clients, prévoir dans les contrats une notification rapide des incidents et un droit d'audit, et avoir préparé la coupure des flux avec un prestataire compromis, comme l'a fait l'aéroport. Pour les entreprises de la Côte d'Azur, la question n'est plus de savoir si un fournisseur sera touché, mais quand.",
   },
   {
@@ -47,7 +47,7 @@ export const NEWS = [
     titre: "NIS2 : la loi française est adoptée, place à la mise en œuvre",
     source: "Le Monde Informatique · publié le 16 décembre 2026",
     url: "https://www.lemondeinformatique.fr/it-direction/nis-2-la-france-adopte-enfin-son-projet-de-loi-sur-la-cybersecurite",
-    resume: "Le Parlement a définitivement adopté le 15 décembre la loi Résilience, qui transpose NIS2 avec les directives REC et DORA. Environ 15 000 organisations de 18 secteurs sont concernées, contre 500 auparavant, avec une alerte d'incident sous 24 h, une notification sous 72 h et des amendes jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial. Les décrets d'application doivent encore préciser les objectifs de sécurité.",
+    resume: "Le Parlement a définitivement adopté le 15 décembre la loi Résilience, qui transpose NIS2, la directive REC et la directive accompagnant le règlement DORA. Environ 15 000 organisations de 18 secteurs sont concernées, contre 500 auparavant, avec une alerte d'incident sous 24 h, une notification sous 72 h et des amendes jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial. Les décrets d'application doivent encore préciser les objectifs de sécurité.",
     lecture: "Les décrets ne sont pas encore publiés, mais il ne faut pas attendre : le référentiel de l'ANSSI (ReCyF) donne déjà les mesures attendues. Trois chantiers à ouvrir dès maintenant : vérifier si vous êtes entité essentielle ou importante, mesurer l'écart avec le ReCyF, et tester la procédure de notification sous 24 h et 72 h. La direction générale est responsable : le sujet se traite en CODIR, pas seulement à la DSI.",
   },
   {
@@ -56,7 +56,7 @@ export const NEWS = [
     accroche: "Haut risque reporté à décembre 2027, mais un report n'est pas une annulation : 2027 sert à savoir qui utilise quelle IA, sur quelles données.",
     titre: "AI Act : ce qui s'applique déjà, ce que l'omnibus reporte",
     source: "ActuIA · publié le 6 octobre 2026",
-    url: "https://www.actuia.com/actualite/calendrier-ai-act-ce-qui-sapplique-ce-quelomnibus-reporte/",
+    url: "https://www.actuia.com/actualite/calendrier-ai-act-ce-qui-sapplique-ce-que-lomnibus-reporte/",
     resume: "Le règlement omnibus (UE) 2026/1744 décale les obligations des systèmes d'IA à haut risque au 2 décembre 2027 pour l'annexe III (emploi, crédit, éducation, biométrie) et au 2 août 2028 pour l'annexe I. Les pratiques interdites, la formation des équipes à l'IA et les règles de transparence s'appliquent déjà, et deux nouvelles interdictions sont en vigueur depuis le 2 décembre 2026.",
     lecture: "Un report n'est pas une annulation. 2027 sert à savoir qui utilise quelle IA, sur quelles données et avec quels droits, à classer ce qui pourrait être à haut risque, notamment en RH, et à installer le comité IA. Les entreprises qui attendront fin 2027 devront tout faire en quelques mois.",
   },

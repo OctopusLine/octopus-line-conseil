@@ -214,6 +214,17 @@ export default function OctopusLineConseil() {
           .diagnostic-grid { grid-template-columns:1fr !important; }
           .role-grid { grid-template-columns:1fr 1fr; }
         }
+        @media(max-width:1180px){
+          .nav-dispo { display:none; }
+          .nav-phone { display:none !important; }
+        }
+        @media(max-width:1024px){
+          nav { padding:10px 24px; }
+          .nav-logo-img { width:44px !important; height:44px !important; }
+          .nav-links { display:none; }
+          .nav-rdv { display:none !important; }
+          .nav-burger { display:block; }
+        }
         @media(max-width:768px){
           .two-col-grid { grid-template-columns:1fr !important; }
           .expertises-grid { grid-template-columns:1fr 1fr !important; }
@@ -286,7 +297,7 @@ export default function OctopusLineConseil() {
             <a href="#ai" onClick={(e)=>{e.preventDefault();document.getElementById('ai')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"IA & DATA":"AI & DATA"}</strong></a>
             <a href="#cyber" onClick={(e)=>{e.preventDefault();document.getElementById('cyber')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"CYBERSÉCURITÉ":"CYBERSECURITY"}</strong></a>
             <a href="#methode" onClick={(e)=>{e.preventDefault();document.getElementById('methode')?.scrollIntoView({behavior:'smooth'})}}><strong>{lang==="fr"?"MÉTHODE":"METHOD"}</strong></a>
-            <a href="/formation"><strong>FORMATION</strong></a>
+            <a href="/formation"><strong>{lang==="fr"?"FORMATION":"TRAINING"}</strong></a>
             <a href="/actualites"><strong>{lang==="fr"?"ACTUALITÉS":"NEWS"}</strong></a>
             <a href="#contact" onClick={(e)=>{e.preventDefault();document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}}><strong>CONTACT</strong></a>
           </div>
@@ -940,13 +951,13 @@ export default function OctopusLineConseil() {
         <div className="reveal" style={{maxWidth:"1280px",width:"100%",margin:"2.4rem auto 0"}}>
           <h3 style={{fontSize:"1.3rem",fontWeight:900,color:"#fff",margin:"0 0 1rem"}}>{lang==="fr"?"L'IA en entreprise : questions fréquentes":"AI in business: frequently asked questions"}</h3>
           {(lang==="fr"?[
-              ["Comment répondre au shadow AI sans tout interdire ?","Interdire ne fait pas disparaître les usages : cela les rend invisibles. La bonne réponse est un cadre officiel plus simple que le contournement : des outils autorisés, une politique d'usage d'une page, un registre des usages, et une DSI qui répond aux demandes en jours plutôt qu'en semaines."],
-              ["Pourquoi tant de projets pilotes d'IA ne passent-ils pas en production ?","Un pilote prouve qu'une chose est possible, pas qu'elle est utile, sûre et rentable. Il manque souvent un responsable métier, une mesure de départ, des données prêtes et un budget d'exploitation. Nous cadrons ces quatre points dès le pilote."],
-              ["Comment mesurer la valeur de l'IA générative ?","Le nombre d'utilisateurs ou de requêtes ne dit rien de la valeur. Il faut mesurer avant et après, sur deux ou trois indicateurs : le temps, la qualité, puis le résultat. Et décider à l'avance à quoi servira le temps gagné, sinon il ne se voit nulle part."],
-              ["Un cas d'usage d'IA, c'est un projet ou un produit ?","Un produit. Un projet se termine à la mise en production, et c'est justement là que commencent les vraies questions : qualité des réponses, coût par usage, évolutions, changement de modèle, décision d'arrêt. Chaque cas d'usage mérite un responsable, des objectifs et une revue régulière."],
-              ["Faut-il centraliser les compétences en IA à la DSI ?","Ni tout centraliser, ni tout laisser aux métiers. Des référents dans les équipes repèrent les usages là où ils naissent ; une équipe centrale les sécurise et les industrialise. L'enjeu est d'organiser le passage de l'un à l'autre."],
-              ["Qui répond des agents d'IA qui ont accès à votre SI ?","Un agent d'IA agit avec des droits : il lit, écrit, envoie, parfois paie. Il se gère donc comme un compte à privilèges : une identité propre, des droits limités au strict nécessaire, une validation humaine pour toute action irréversible et un journal de ses actions. Avec un responsable nommé, côté métier comme côté DSI."],
-              ["Quand faut-il arrêter un cas d'usage d'IA ?","Avant même de le lancer, il faut écrire ce qui justifierait de l'arrêter : une qualité insuffisante, un coût par usage trop élevé, une adoption trop faible. Deux moments comptent : avant de passer un pilote en production, puis lors des revues régulières une fois en production. Arrêter ce qui ne crée pas de valeur libère du budget pour ce qui en crée."]
+              ["Comment répondre au shadow AI sans tout interdire ?","Interdire ne fait pas disparaître les usages : cela les rend invisibles. La bonne réponse est un cadre officiel plus simple que le contournement : des outils autorisés, une politique d'usage d'une page, un registre des usages, et une DSI qui répond aux demandes en jours plutôt qu'en semaines."],
+              ["Pourquoi tant de projets pilotes d'IA ne passent-ils pas en production ?","Un pilote prouve qu'une chose est possible, pas qu'elle est utile, sûre et rentable. Il manque souvent un responsable métier, une mesure de départ, des données prêtes et un budget d'exploitation. Nous cadrons ces quatre points dès le pilote."],
+              ["Comment mesurer la valeur de l'IA générative ?","Le nombre d'utilisateurs ou de requêtes ne dit rien de la valeur. Il faut mesurer avant et après, sur deux ou trois indicateurs : le temps, la qualité, puis le résultat. Et décider à l'avance à quoi servira le temps gagné, sinon il ne se voit nulle part."],
+              ["Un cas d'usage d'IA, c'est un projet ou un produit ?","Un produit. Un projet se termine à la mise en production, et c'est justement là que commencent les vraies questions : qualité des réponses, coût par usage, évolutions, changement de modèle, décision d'arrêt. Chaque cas d'usage mérite un responsable, des objectifs et une revue régulière."],
+              ["Faut-il centraliser les compétences en IA à la DSI ?","Ni tout centraliser, ni tout laisser aux métiers. Des référents dans les équipes repèrent les usages là où ils naissent ; une équipe centrale les sécurise et les industrialise. L'enjeu est d'organiser le passage de l'un à l'autre."],
+              ["Qui répond des agents d'IA qui ont accès à votre SI ?","Un agent d'IA agit avec des droits : il lit, écrit, envoie, parfois paie. Il se gère donc comme un compte à privilèges : une identité propre, des droits limités au strict nécessaire, une validation humaine pour toute action irréversible et un journal de ses actions. Avec un responsable nommé, côté métier comme côté DSI."],
+              ["Quand faut-il arrêter un cas d'usage d'IA ?","Avant même de le lancer, il faut écrire ce qui justifierait de l'arrêter : une qualité insuffisante, un coût par usage trop élevé, une adoption trop faible. Deux moments comptent : avant de passer un pilote en production, puis lors des revues régulières une fois en production. Arrêter ce qui ne crée pas de valeur libère du budget pour ce qui en crée."]
             ]:[
               ["How do you respond to shadow AI without banning everything?","Bans do not make usage disappear: they make it invisible. The right answer is an official framework that is simpler than working around it: approved tools, a one-page usage policy, a register of uses, and an IT department that answers requests in days rather than weeks."],
               ["Why do so many AI pilots never reach production?","A pilot proves that something is possible, not that it is useful, safe and profitable. What is often missing is a business owner, a baseline measurement, ready data and a run budget. We frame these four points from the pilot onward."],
