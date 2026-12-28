@@ -11,6 +11,7 @@ type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error"; text: string; mailto?: string } | null;
 
 import { getTurnstileToken } from "./turnstile";
+import { getVia } from "./provenance";
 import { checkEmail, EmailInput } from "./emailCheck";
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 const STATUS_EN: Record<string, string> = { "Indépendant (société)": "Self-employed (company)", "Portage salarial": "Umbrella company", "Salarié en poste": "Currently employed", "En recherche / fin de contrat": "Looking / end of contract", Autre: "Other" };
@@ -58,7 +59,7 @@ export default function JoinForm({ lang }: { lang: Lang }) {
     if (f.get("consent") !== "on") missing.push(fr ? "consentement" : "consent");
     if (missing.length) return show({ kind: "error", text: (fr ? "Merci de compléter : " : "Please complete: ") + missing.join(", ") + "." });
 
-    const payload = { type: "candidature", name, email, phone: rawPhone, profile: get("profile"), profile_other: get("profile_other"),
+    const payload = { type: "candidature", name, first_name: first, last_name: last, source: "Site Octopus Line Conseil", via: getVia(), email, phone: rawPhone, profile: get("profile"), profile_other: get("profile_other"),
       daily_rate: get("daily_rate"), availability: get("availability"), status: get("status"), summary: get("summary"), profile_url: url, consent: true, website: get("website"), turnstile: "",
       cv: undefined as undefined | { type: string; data: string } };
     setSending(true);

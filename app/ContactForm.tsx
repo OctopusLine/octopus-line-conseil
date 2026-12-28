@@ -11,6 +11,7 @@ type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error" | "info"; text: string; mailto?: string } | null;
 
 import { getTurnstileToken } from "./turnstile";
+import { getVia } from "./provenance";
 import { checkEmail, EmailInput } from "./emailCheck";
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "https://dgsibkgqxxxhywlxbdpm.supabase.co/functions/v1/quick-worker";
 
@@ -54,7 +55,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     const extra = [get("situation"), get("timeline")].filter(Boolean).join(" · ");
     const message = [extra && `[${extra}]`, get("message")].filter(Boolean).join("\n").slice(0, LIMITS.message);
     const payload = {
-      name, email, phone, company, role: get("role"), role_other: get("role_other"),
+      name, first_name: first, last_name: last, source: "Site Octopus Line Conseil", via: getVia(),
+      email, phone, company, role: get("role"), role_other: get("role_other"),
       message, consent: true, website: get("website"), turnstile: "",
     };
 

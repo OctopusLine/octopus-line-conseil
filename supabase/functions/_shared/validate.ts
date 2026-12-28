@@ -8,11 +8,12 @@ export const ROLES = ["Direction générale", "DSI", "RSSI", "DPO", "DAF", "Autr
 export type ContactInput = {
   name?: unknown; email?: unknown; phone?: unknown; company?: unknown;
   role?: unknown; role_other?: unknown; message?: unknown; consent?: unknown; website?: unknown;
+  first_name?: unknown; last_name?: unknown; source?: unknown; via?: unknown;
 };
 
 export type ContactClean = {
   name: string; email: string; phone: string; company: string; role: string; message: string; consent: true;
-};
+} & Origin;
 
 export type ValidationResult =
   | { ok: true; bot: false; data: ContactClean }
@@ -53,7 +54,8 @@ export function validateContact(input: ContactInput): ValidationResult {
   if (typeof input.website === "string" && input.website.trim() !== "") return { ok: true, bot: true };
 
   const errors: string[] = [];
-  const name = text(input.name, LIMITS.name);
+  const o = readOrigin(input as Record<string, unknown>, errors);
+  const name = o.name;
   const email = text(input.email, LIMITS.email).toLowerCase();
   const company = text(input.company, LIMITS.company);
   const rawRole = text(input.role, LIMITS.role);
@@ -71,7 +73,7 @@ export function validateContact(input: ContactInput): ValidationResult {
   if (input.consent !== true) errors.push("consent");
 
   if (errors.length) return { ok: false, errors };
-  return { ok: true, bot: false, data: { name, email, phone: phone!, company, role, message, consent: true } };
+  return { ok: true, bot: false, data: { name, email, phone: phone!, company, role, message, consent: true, first_name: o.first_name, last_name: o.last_name, source: o.source, via: o.via } };
 }
 
 /** Prénom pour le message de remerciement. */
@@ -79,6 +81,30 @@ export function validateContact(input: ContactInput): ValidationResult {
 export function isValidPersonName(v: string): boolean {
   const t = v.trim();
   return t.length >= 1 && t.length <= 60 && /^\p{L}[\p{L}\p{M}'’ .-]*$/u.test(t);
+}
+
+/** Sites autorisés à se déclarer comme source d'un formulaire. */
+export const SOURCES = ["Site Octopus Line Conseil", "Site Trust IA"] as const;
+
+export type Origin = { first_name: string | null; last_name: string | null; source: string; via: string | null };
+
+/**
+ * Prénom, nom et provenance, communs aux deux formulaires.
+ * Si prénom et nom sont fournis, ils sont contrôlés et forment le champ « name ».
+ * Sans eux, l'ancien champ « name » reste accepté (compatibilité).
+ */
+export function readOrigin(input: Record<string, unknown>, errors: string[]): Origin & { name: string } {
+  const first = text(input.first_name, 60), last = text(input.last_name, 60);
+  let name = text(input.name, LIMITS.name);
+  if (first || last) {
+    if (!isValidPersonName(first)) errors.push("first_name");
+    if (!isValidPersonName(last)) errors.push("last_name");
+    name = `${first} ${last}`.trim().slice(0, LIMITS.name);
+  }
+  const rawSource = text(input.source, 60);
+  const source = (SOURCES as readonly string[]).includes(rawSource) ? rawSource : "Site Octopus Line Conseil";
+  const via = text(input.via, 120).replace(/[<>]/g, "") || null;
+  return { name, first_name: first || null, last_name: last || null, source, via };
 }
 
 export function firstName(name: string): string {
@@ -97,7 +123,7 @@ export const CANDIDATE_LIMITS = { name: 120, email: 200, profile: 120, rate: 40,
 
 export type CandidateClean = {
   name: string; email: string; phone: string | null; profile: string; daily_rate: string; availability: string | null; status: string | null; summary: string; profile_url: string | null; consent: true;
-};
+} & Origin;
 
 export type CandidateResult =
   | { ok: true; bot: false; data: CandidateClean }
@@ -116,7 +142,8 @@ export function isValidProfileUrl(url: string): boolean {
 export function validateCandidate(input: Record<string, unknown>, hasCv = false): CandidateResult {
   if (typeof input.website === "string" && input.website.trim() !== "") return { ok: true, bot: true };
   const errors: string[] = [];
-  const name = text(input.name, CANDIDATE_LIMITS.name);
+  const o = readOrigin(input, errors);
+  const name = o.name;
   const email = text(input.email, CANDIDATE_LIMITS.email).toLowerCase();
   const rawProfile = text(input.profile, CANDIDATE_LIMITS.profile);
   const profileOther = text(input.profile_other, CANDIDATE_LIMITS.profile);
@@ -139,7 +166,7 @@ export function validateCandidate(input: Record<string, unknown>, hasCv = false)
   const profile = rawProfile === "Autre" && profileOther ? `Autre : ${profileOther}`.slice(0, CANDIDATE_LIMITS.profile) : rawProfile;
 
   if (errors.length) return { ok: false, errors };
-  return { ok: true, bot: false, data: { name, email, phone, profile, daily_rate, availability: availability || null, status: status || null, summary, profile_url: profile_url || null, consent: true } };
+  return { ok: true, bot: false, data: { name, email, phone, profile, daily_rate, availability: availability || null, status: status || null, summary, profile_url: profile_url || null, consent: true, first_name: o.first_name, last_name: o.last_name, source: o.source, via: o.via } };
 }
 
 // ---------- CV joint ----------
