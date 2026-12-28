@@ -57,3 +57,4 @@ Pour revenir en arrière :
 | 25/12/2026 | 624f67d | robots.txt, sitemap.xml (9 pages publiques, sans le quiz) et .well-known/security.txt. Retour arrière possible vers c8e5ffd |
 | 27/12/2026 | 505398f | Formulaires (contact, page Nice, candidature, diagnostic) : contrôle des e-mails côté navigateur (format, jetables, fictives, domaine sans e-mail via DNS Cloudflare, suggestion de correction) ; mention RGPD ajoutée. Retour arrière possible vers 1cb3343 |
 | 28/12/2026 | e4d38a0 | Accueil : FAQ « L'IA en entreprise » (7 questions FR/EN, balisage FAQPage) ; actualités Gartner tendances 2027 et aéroport Nice Côte d'Azur (communiqué du 24/12). Retour arrière possible vers 3f2a6bd |
+| 28/12/2026 | 026b04e | Corrections relecture : en-tête (badge et téléphone masqués sous 1180 px, menu burger sous 1024 px), lien FORMATION traduit, titre de /diagnostic, espaces insécables FAQ, actualités (source LMI, DORA, URL ActuIA). Retour arrière possible vers e4d38a0 |
