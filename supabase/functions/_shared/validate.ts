@@ -75,6 +75,12 @@ export function validateContact(input: ContactInput): ValidationResult {
 }
 
 /** Prénom pour le message de remerciement. */
+/** Prénom ou nom : lettres (accents compris), espaces, tirets, apostrophes et points, 1 à 60 caractères. */
+export function isValidPersonName(v: string): boolean {
+  const t = v.trim();
+  return t.length >= 1 && t.length <= 60 && /^\p{L}[\p{L}\p{M}'’ .-]*$/u.test(t);
+}
+
 export function firstName(name: string): string {
   return name.trim().split(/\s+/)[0] ?? "";
 }

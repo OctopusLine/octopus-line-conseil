@@ -5,7 +5,7 @@
 // Pas de dépôt de CV : un lien (LinkedIn, Drive, Dropbox) suffit, ce qui limite les données stockées.
 
 import { useRef, useState } from "react";
-import { AVAILABILITY, STATUSES, PROFILES, CANDIDATE_LIMITS, CV_MAX_BYTES, CV_TYPES, isValidEmail, isValidProfileUrl, normalizePhone, firstName } from "../supabase/functions/_shared/validate";
+import { AVAILABILITY, STATUSES, PROFILES, CANDIDATE_LIMITS, CV_MAX_BYTES, CV_TYPES, isValidEmail, isValidProfileUrl, normalizePhone, isValidPersonName } from "../supabase/functions/_shared/validate";
 
 type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error"; text: string; mailto?: string } | null;
@@ -44,11 +44,12 @@ export default function JoinForm({ lang }: { lang: Lang }) {
     if (sending) return;
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
-    const name = get("name"), email = get("email"), url = get("profile_url"), rawPhone = get("phone");
+    const first = get("first_name"), last = get("last_name"), name = `${first} ${last}`.trim(), email = get("email"), url = get("profile_url"), rawPhone = get("phone");
     const file = f.get("cv") instanceof File && (f.get("cv") as File).size > 0 ? (f.get("cv") as File) : null;
     const phone = rawPhone ? normalizePhone(rawPhone) : "";
     const missing: string[] = [];
-    if (name.length < 2) missing.push(fr ? "nom" : "name");
+    if (!isValidPersonName(first)) missing.push(fr ? "prénom" : "first name");
+    if (!isValidPersonName(last)) missing.push(fr ? "nom" : "last name");
     if (!isValidEmail(email)) missing.push(fr ? "e-mail valide" : "valid email");
     if (!get("profile")) missing.push(fr ? "profil" : "profile");
     if (rawPhone && !phone) missing.push(fr ? "téléphone valide" : "valid phone");
@@ -69,7 +70,7 @@ export default function JoinForm({ lang }: { lang: Lang }) {
       const res = await fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       if (res.ok) {
         (e.target as HTMLFormElement).reset(); setProfile("");
-        show({ kind: "ok", text: fr ? `Merci ${firstName(name)}, votre profil a bien été reçu. Nous revenons vers vous si une mission correspond.` : `Thank you ${firstName(name)}, your profile has been received. We will be in touch if an assignment matches.` });
+        show({ kind: "ok", text: fr ? `Merci ${first}, votre profil a bien été reçu. Nous revenons vers vous si une mission correspond.` : `Thank you ${first}, your profile has been received. We will be in touch if an assignment matches.` });
       } else if (res.status === 429) {
         show({ kind: "error", text: fr ? "Trop de demandes depuis votre connexion. Merci de réessayer dans une heure." : "Too many requests. Please try again in an hour." });
       } else if (res.status === 403) {
@@ -91,8 +92,9 @@ export default function JoinForm({ lang }: { lang: Lang }) {
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}>
         <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: "12px" }}>
-        <label>{label(fr ? "Nom et prénom *" : "Full name *")}<input name="name" maxLength={CANDIDATE_LIMITS.name} autoComplete="name" style={field} /></label>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,240px),1fr))", gap: "12px" }}>
+        <label>{label(fr ? "Prénom *" : "First name *")}<input name="first_name" required maxLength={60} autoComplete="given-name" style={field} /></label>
+        <label>{label(fr ? "Nom *" : "Last name *")}<input name="last_name" required maxLength={60} autoComplete="family-name" style={field} /></label>
         <label>{label(fr ? "E-mail *" : "Email *")}<EmailInput fr={fr} maxLength={CANDIDATE_LIMITS.email} style={field} /></label>
         <label>{label(fr ? "Téléphone" : "Phone")}<input name="phone" type="tel" maxLength={25} autoComplete="tel" style={field} /></label>
         <label>{label(fr ? "Profil *" : "Profile *")}

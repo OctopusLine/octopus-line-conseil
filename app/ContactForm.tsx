@@ -5,7 +5,7 @@
 //   NEXT_PUBLIC_CONTACT_ENDPOINT = https://<projet>.supabase.co/functions/v1/contact
 
 import { useRef, useState } from "react";
-import { ROLES, LIMITS, isValidEmail, normalizePhone, firstName } from "../supabase/functions/_shared/validate";
+import { ROLES, LIMITS, isValidEmail, normalizePhone, isValidPersonName } from "../supabase/functions/_shared/validate";
 
 type Lang = "fr" | "en";
 type Status = { kind: "ok" | "error" | "info"; text: string; mailto?: string } | null;
@@ -39,11 +39,12 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
 
-    const name = get("name"), email = get("email"), company = get("company");
+    const first = get("first_name"), last = get("last_name"), name = `${first} ${last}`.trim(), email = get("email"), company = get("company");
     const phone = normalizePhone(get("phone"));
     const consent = f.get("consent") === "on";
     const missing: string[] = [];
-    if (name.length < 2) missing.push(fr ? "nom" : "name");
+    if (!isValidPersonName(first)) missing.push(fr ? "prénom" : "first name");
+    if (!isValidPersonName(last)) missing.push(fr ? "nom" : "last name");
     if (company.length < 2) missing.push(fr ? "entreprise" : "company");
     if (!isValidEmail(email)) missing.push(fr ? "e-mail professionnel valide" : "valid business email");
     if (!phone) missing.push(fr ? "téléphone valide" : "valid phone number");
@@ -66,7 +67,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
       const res = await fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       if (res.ok) {
         (e.target as HTMLFormElement).reset(); setRole("");
-        show({ kind: "ok", text: fr ? `Merci ${firstName(name)}, nous vous recontactons sous deux jours ouvrés.` : `Thank you ${firstName(name)}, we will get back to you within two business days.` });
+        show({ kind: "ok", text: fr ? `Merci ${first}, nous vous recontactons sous deux jours ouvrés.` : `Thank you ${first}, we will get back to you within two business days.` });
       } else if (res.status === 429) {
         show({ kind: "error", text: fr ? "Trop de demandes depuis votre connexion. Merci de réessayer dans une heure." : "Too many requests from your connection. Please try again in an hour." });
       } else if (res.status === 403) {
@@ -94,8 +95,9 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: "14px" }}>
-        <label>{label(fr ? "Nom et prénom *" : "Full name *")}<input name="name" required maxLength={LIMITS.name} autoComplete="name" style={field} /></label>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "14px" }}>
+        <label>{label(fr ? "Prénom *" : "First name *")}<input name="first_name" required maxLength={60} autoComplete="given-name" style={field} /></label>
+        <label>{label(fr ? "Nom *" : "Last name *")}<input name="last_name" required maxLength={60} autoComplete="family-name" style={field} /></label>
         <label>{label(fr ? "Fonction" : "Role")}
           <select name="role" value={role} onChange={(e) => setRole(e.target.value)} style={field}>
             <option value="">{fr ? "— Choisir —" : "— Select —"}</option>
