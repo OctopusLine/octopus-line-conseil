@@ -6,7 +6,7 @@
 //   CONTACT_ORIGINS        origines autorisées, séparées par des virgules
 //   CONTACT_SALT           sel aléatoire pour le hachage des adresses IP
 //   RESEND_API_KEY         facultatif : notification par e-mail via Resend
-//   CONTACT_NOTIFY_EMAIL   facultatif : destinataire de la notification
+//   CONTACT_NOTIFY_EMAIL   destinataire(s) de la notification, séparés par une virgule
 //   CONTACT_FROM           facultatif : expéditeur validé dans Resend
 //   CONTACT_WEBHOOK        facultatif : webhook Teams ou Slack
 //   SHEET_WEBHOOK_URL      facultatif : adresse du script Google rattaché au Google Sheet « Suivi prospection »
@@ -153,7 +153,9 @@ Deno.serve(async (req) => {
 
   // Notification e-mail. Un réglage manquant est signalé dans les journaux : plus de panne silencieuse.
   const key = Deno.env.get("RESEND_API_KEY");
-  const to = Deno.env.get("CONTACT_NOTIFY_EMAIL");
+  // Un ou plusieurs destinataires, séparés par une virgule : "contact@…,moi@…".
+  const toList = (Deno.env.get("CONTACT_NOTIFY_EMAIL") ?? "").split(",").map((x) => x.trim()).filter((x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)).slice(0, 5);
+  const to = toList.length ? toList : null;
   const from = Deno.env.get("CONTACT_FROM");
   const missing = [!key && "RESEND_API_KEY", !to && "CONTACT_NOTIFY_EMAIL", !from && "CONTACT_FROM"].filter(Boolean);
   if (missing.length) {
@@ -176,7 +178,7 @@ Deno.serve(async (req) => {
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-        body: JSON.stringify({ from, to: [to], reply_to: d.email, subject, html, text }),
+        body: JSON.stringify({ from, to, reply_to: d.email, subject, html, text }),
       });
       if (r.ok) console.log("contact: notification e-mail", r.status);
       else console.error("contact: ALERTE notification e-mail refusée par Resend", r.status);

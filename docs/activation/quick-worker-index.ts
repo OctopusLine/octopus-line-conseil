@@ -269,7 +269,8 @@ Deno.serve(async (req) => {
     cvLink = signed?.signedUrl ?? "";
   }
   const key = Deno.env.get("RESEND_API_KEY");
-  const to = Deno.env.get("CONTACT_NOTIFY_EMAIL");
+  const toList = (Deno.env.get("CONTACT_NOTIFY_EMAIL") ?? "").split(",").map((x) => x.trim()).filter((x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)).slice(0, 5);
+  const to = toList.length ? toList : null;
   const from = Deno.env.get("CONTACT_FROM");
   const missing = [!key && "RESEND_API_KEY", !to && "CONTACT_NOTIFY_EMAIL", !from && "CONTACT_FROM"].filter(Boolean);
   if (missing.length) {
@@ -302,7 +303,7 @@ Deno.serve(async (req) => {
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-        body: JSON.stringify({ from, to: [to], reply_to: d.email, subject, html, text: text2 })
+        body: JSON.stringify({ from, to, reply_to: d.email, subject, html, text: text2 })
       });
       if (r.ok) console.log("contact: notification e-mail", r.status);
       else console.error("contact: ALERTE notification e-mail refus\xE9e par Resend", r.status);
