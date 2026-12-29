@@ -439,12 +439,12 @@ export default function OctopusLineConseil() {
           {(lang==="fr"?[
             ["20 ans","de direction SI en CODIR et COMEX","ETI et groupes de 50 M€ à 1,5 Md€"],
             ["+15 à 20 %","de productivité grâce à l'IA","Pharma multi-pays, documentés en 6 mois"],
-            ["-30 %","de délais de traitement","Groupe immobilier, après fusion de 4 ERP"],
+            ["-30 %","de délais de traitement","Groupe immobilier, données de 4 ERP réunies"],
             ["48 h","pour déployer un plan de reprise","Énergies renouvelables, en pleine crise"]
           ]:[
             ["20 years","leading IT at executive-committee level","Mid-caps and groups from €50M to €1.5B"],
             ["+15 to 20%","productivity from AI","Multi-country pharma, documented in 6 months"],
-            ["-30%","processing delays","Real estate group, after merging 4 ERPs"],
+            ["-30%","processing delays","Real estate group, data from 4 ERPs combined"],
             ["48h","to deploy a recovery plan","Renewable energy, in the middle of a crisis"]
           ]).map(([n,t,c])=>(
             <div key={n} style={{borderLeft:"3px solid #6fd3bd",paddingLeft:"1rem"}}>
