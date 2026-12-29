@@ -157,6 +157,7 @@ export default function OctopusLineConseil() {
         .mode-card { border-radius:10px; padding:1.5rem; }
         .offres-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
         .situations-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+        .resultats-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5rem; }
         .specialiste-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
         .bascule-grid { display:grid; grid-template-columns:1fr 180px 1fr; gap:1.2rem; align-items:center; }
         .marches { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; align-items:start; }
@@ -209,6 +210,7 @@ export default function OctopusLineConseil() {
           .modes-grid { grid-template-columns:1fr 1fr; }
           .engagements-grid { grid-template-columns:1fr 1fr; }
           .situations-grid { grid-template-columns:1fr 1fr; }
+          .resultats-grid { grid-template-columns:1fr 1fr; }
           .offres-grid { grid-template-columns:1fr; max-width:520px; }
           .strategie-grid { grid-template-columns:1fr !important; }
           .diagnostic-grid { grid-template-columns:1fr !important; }
@@ -331,6 +333,7 @@ export default function OctopusLineConseil() {
             <a key={id} href={"#"+id} onClick={(e)=>{e.preventDefault();goTo(id)}} style={{color:"#fff",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{label}</a>
           ))}
           <a href="/dsi-de-transition" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre DSI de transition →":"Interim CIO offer →"}</a>
+          <a href="/schema-directeur" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre schéma directeur SI →":"IT master plan offer →"}</a>
           <a href="/ia-cybersecurite" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Offre IA & cybersécurité →":"AI & cybersecurity offer →"}</a>
           <a href="/formation" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Formation et séminaires →":"Training & seminars →"}</a>
           <a href="/actualites" style={{color:"#6fd3bd",textDecoration:"none",fontWeight:700,padding:"12px 0",borderBottom:"1px solid rgba(255,255,255,0.06)"}}>{lang==="fr"?"Actualités : la veille du mois →":"News: monthly watch →"}</a>
@@ -427,6 +430,29 @@ export default function OctopusLineConseil() {
             <p style={{fontSize:"0.78rem",color:"rgba(255,255,255,0.5)",lineHeight:1.7,marginBottom:"8px"}}>{lang==="fr"?"Missions directes ou via cabinets partenaires. Management de transition, transformation SI, gouvernance IT, cybersécurité, IA & Innovation.":"Direct assignments or partner firms. Interim management, IT transformation, IT governance, cybersecurity, AI & Innovation."}</p>
             <div style={{fontSize:"0.72rem",fontWeight:800,color:"#6fd3bd"}}>{lang==="fr"?"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Suisse · International":"Sophia Antipolis · Nice · Monaco · Aix-Marseille · Paris · Switzerland · International"}</div>
           </div>
+        </div>
+      </section>
+
+      {/* RÉSULTATS EN CHIFFRES */}
+      <section id="resultats" aria-label={lang==="fr"?"Résultats obtenus":"Results delivered"} style={{background:"#0D1824",borderTop:"1px solid rgba(111,211,189,0.08)",padding:"2.2rem 1.5rem",minHeight:"auto"}}>
+        <div className="resultats-grid" style={{maxWidth:"1280px",width:"100%",margin:"0 auto"}}>
+          {(lang==="fr"?[
+            ["20 ans","de direction SI en CODIR et COMEX","ETI et groupes de 50 M€ à 1,5 Md€"],
+            ["+15 à 20 %","de productivité grâce à l'IA","Pharma multi-pays, documentés en 6 mois"],
+            ["-30 %","de délais de traitement","Groupe immobilier, après fusion de 4 ERP"],
+            ["48 h","pour déployer un plan de reprise","Énergies renouvelables, en pleine crise"]
+          ]:[
+            ["20 years","leading IT at executive-committee level","Mid-caps and groups from €50M to €1.5B"],
+            ["+15 to 20%","productivity from AI","Multi-country pharma, documented in 6 months"],
+            ["-30%","processing delays","Real estate group, after merging 4 ERPs"],
+            ["48h","to deploy a recovery plan","Renewable energy, in the middle of a crisis"]
+          ]).map(([n,t,c])=>(
+            <div key={n} style={{borderLeft:"3px solid #6fd3bd",paddingLeft:"1rem"}}>
+              <div style={{fontSize:"clamp(1.45rem,3.4vw,2.6rem)",fontWeight:900,color:"#6fd3bd",lineHeight:1.05,whiteSpace:"nowrap"}}>{n}</div>
+              <div style={{fontSize:"0.92rem",fontWeight:700,color:"#fff",marginTop:"0.3rem"}}>{t}</div>
+              <div style={{fontSize:"0.75rem",color:"rgba(255,255,255,0.5)",marginTop:"0.2rem",lineHeight:1.5}}>{c}</div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -712,6 +738,9 @@ export default function OctopusLineConseil() {
               <div style={{fontSize:"0.65rem",color:"rgba(255,255,255,0.3)",textTransform:"uppercase",letterSpacing:"0.06em",marginTop:"0.3rem"}}>{s.l}</div>
             </div>
           ))}
+        </div>
+        <div style={{maxWidth:"1280px",width:"100%",margin:"2rem auto 0"}}>
+          <a href="/schema-directeur" style={{display:"inline-block",padding:"12px 20px",borderRadius:"6px",fontWeight:800,fontSize:"0.88rem",textDecoration:"none",color:"#6fd3bd",border:"1px solid rgba(111,211,189,0.6)"}}>{lang==="fr"?"Voir l'offre schéma directeur →":"See the IT master plan offer →"}</a>
         </div>
       </section>
 

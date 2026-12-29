@@ -7,6 +7,7 @@ const PAGES: { path: string; priority: number; freq: "weekly" | "monthly" | "yea
   { path: "/dsi-nice-sophia-antipolis", priority: 0.9, freq: "monthly" },
   { path: "/dsi-de-transition", priority: 0.9, freq: "monthly" },
   { path: "/ia-cybersecurite", priority: 0.9, freq: "monthly" },
+  { path: "/schema-directeur", priority: 0.9, freq: "monthly" },
   { path: "/methode", priority: 0.7, freq: "monthly" },
   { path: "/diagnostic", priority: 0.7, freq: "monthly" },
   { path: "/actualites", priority: 0.7, freq: "weekly" },
