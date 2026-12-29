@@ -31,7 +31,6 @@ const fr: Offer = {
   ],
   duration: "Durée type : 2 à 4 mois",
   proof: [
-    { ctx: "ETI industrielle internationale", res: "Diagnostic SI et schéma directeur 2026-2030 présentés à la direction générale" },
     { ctx: "Groupe immobilier · 250 à 500 M€ · post-fusion", res: "Trajectoire de 4 ERP vers une plateforme de données unique, -30 % de délais de traitement" },
     { ctx: "Pharma multi-pays · 250 à 500 M€", res: "Schéma directeur, Data et IA, +15 à 20 % de productivité documentés" },
   ],
@@ -62,7 +61,6 @@ const en: Offer = {
   ],
   duration: "Typical duration: 2 to 4 months",
   proof: [
-    { ctx: "International industrial mid-cap", res: "IT assessment and 2026-2030 master plan presented to the executive board" },
     { ctx: "Real estate group · €250–500M · post-merger", res: "Trajectory from 4 ERPs to a single data platform, -30% processing delays" },
     { ctx: "Multi-country pharma · €250–500M", res: "Master plan, data and AI, +15 to 20% productivity documented" },
   ],
