@@ -39,9 +39,9 @@ const fr: Offer = {
   services: [
     { t: "DSI de transition", d: "Reprendre la DSI en main quand le poste est vacant ou en crise, opérationnel dès le premier jour.", href: "/dsi-de-transition" },
     { t: "DSI à temps partagé", d: "Quelques jours par mois pour piloter votre informatique sans recruter un DSI à plein temps.", href: "/#modes" },
-    { t: "Diagnostic SI et IA, schéma directeur", d: "Un état des lieux de votre SI et de vos usages de l'IA, puis une feuille de route chiffrée sur 3 à 5 ans, présentée en comité de direction.", href: "/schema-directeur" },
+    { t: "Diagnostic et schéma directeur", d: "État des lieux du SI et des usages de l'IA, puis une feuille de route chiffrée, présentée en comité de direction.", href: "/schema-directeur" },
     { t: "IA et cybersécurité", d: "Encadrer l'usage de l'IA, protéger l'entreprise et répondre à NIS 2.", href: "/ia-cybersecurite" },
-    { t: "Projets ERP, CRM et data", d: "Choisir, lancer ou redresser un projet, du cahier des charges à la mise en service.", href: "/#expertises" },
+    { t: "Direction de programme", d: "Piloter ou redresser un programme ERP, CRM ou data, du cahier des charges à la mise en service.", href: "/#expertises" },
     { t: "Formation", d: "Former dirigeants et équipes à l'IA, à la cybersécurité et au numérique.", href: "/formation" },
   ],
   contactForm: true,
@@ -80,9 +80,9 @@ const en: Offer = {
   services: [
     { t: "Interim CIO", d: "Taking over the IT function when the role is vacant or in crisis, operational from day one.", href: "/dsi-de-transition" },
     { t: "Part-time CIO", d: "A few days a month to lead your IT without hiring a full-time CIO.", href: "/#modes" },
-    { t: "IT and AI assessment, IT master plan", d: "An assessment of your IT and your use of AI, then a costed 3 to 5-year roadmap, presented to the management committee.", href: "/schema-directeur" },
+    { t: "Assessment and IT master plan", d: "Assessment of your IT and use of AI, then a costed roadmap, presented to the management committee.", href: "/schema-directeur" },
     { t: "AI and cybersecurity", d: "Governing the use of AI, protecting the company and meeting NIS 2.", href: "/ia-cybersecurite" },
-    { t: "ERP, CRM and data projects", d: "Choosing, launching or turning around a project, from specification to go-live.", href: "/#expertises" },
+    { t: "Programme management", d: "Leading or turning around an ERP, CRM or data programme, from specification to go-live.", href: "/#expertises" },
     { t: "Training", d: "Training executives and teams in AI, cybersecurity and digital.", href: "/formation" },
   ],
   contactForm: true,
