@@ -821,7 +821,7 @@ export default function OctopusLineConseil() {
           <p style={{color:"rgba(255,255,255,0.6)",lineHeight:1.7,margin:"0 0 1.6rem",maxWidth:"860px"}}>{lang==="fr"?"L'outil seul plafonne autour de 5 % de productivité ; en repensant le travail, les entreprises les plus avancées atteignent jusqu'à 25 % (Bain & Company, 2026). Une seule question : cliquez sur la marche qui ressemble le plus à votre entreprise aujourd'hui.":"Tools alone plateau at around 5% productivity; by redesigning work, the most advanced companies reach up to 25% (Bain & Company, 2026). One question: click the step that looks most like your company today."}</p>
           {(()=>{const M=lang==="fr"?[
               ["Ignorer","« Personne n'utilise l'IA ici, ce n'est pas un risque pour nous. »","","Vos équipes utilisent très probablement déjà l'IA sans que vous le sachiez, et vos données en sortent peut-être sans aucune règle.","Voir","Recenser les usages réels, shadow AI compris. En quelques semaines, vous savez où vous en êtes."],
-              ["Freiner","Bloquer ChatGPT, ou attendre l'AI Act.","","Un réflexe fréquent et compréhensible. Mais l'IA passe alors sur les téléphones personnels, et les premières obligations de l'AI Act s'appliquent depuis février 2025.","Voir","Faire un état des lieux : usages, données, obligations qui vous concernent déjà."],
+              ["Freiner","Bloquer ChatGPT, ou remettre l'AI Act à plus tard.","","Un réflexe fréquent et compréhensible. Mais l'IA passe alors sur les téléphones personnels, et les premières obligations de l'AI Act s'appliquent depuis février 2025.","Voir","Faire un état des lieux : usages, données, obligations qui vous concernent déjà."],
               ["Dériver","Des outils IA déployés partout, mais rien n'est piloté : la valeur reste invisible.","","L'IA est bien déployée, mais chacun avance de son côté : des outils et des abonnements qui s'accumulent, des risques que personne ne mesure et des gains que personne ne voit.","Voir","Recenser outils et usages, mesurer ce qu'ils rapportent et ce qu'ils exposent."],
               ["La bascule","L'IA est là, on la pilote.","","Vous avez décidé de piloter l'IA. Le plus difficile reste de passer de l'intention aux actes.","Voir","Partir des usages réels pour bâtir une feuille de route réaliste."],
               ["Voir","Recenser tous les usages, shadow AI compris.","Diagnostic IA","Vous connaissez vos usages. Sans règles, chacun continue pourtant à sa façon.","Encadrer","Un comité IA, une politique d'usage, vos cas d'usage classés selon l'AI Act."],
@@ -830,7 +830,7 @@ export default function OctopusLineConseil() {
               ["Produire","Cas d'usage en production, gains mesurés, équipes qui adoptent.","Production & changement","Vous êtes parmi les entreprises les plus avancées. L'enjeu est de garder le rythme et la maîtrise.","Tenir dans la durée","Un regard extérieur régulier : gains mesurés, conformité, nouveaux usages."]
             ]:[
               ["Ignore","“Nobody uses AI here, it's not a risk for us.”","","Your teams are very likely already using AI without your knowing, and your data may be leaving with no rules.","Assess","Map real usage, shadow AI included. Within a few weeks, you know where you stand."],
-              ["Hold back","Block ChatGPT, or wait for the AI Act.","","A common and understandable reflex. But AI then moves to personal phones, and the first AI Act obligations have applied since February 2025.","Assess","A quick assessment: usage, data, and the obligations that already apply to you."],
+              ["Hold back","Block ChatGPT, or put the AI Act off until later.","","A common and understandable reflex. But AI then moves to personal phones, and the first AI Act obligations have applied since February 2025.","Assess","A quick assessment: usage, data, and the obligations that already apply to you."],
               ["Drift","AI tools deployed everywhere, but nothing is steered: the value stays invisible.","","AI is deployed, but everyone goes their own way: tools and subscriptions pile up, risks nobody measures and gains nobody sees.","Assess","Map tools and usage, measure what they deliver and what they expose."],
               ["The shift","AI is here, we steer it.","","You have decided to steer AI. The hardest part is turning intent into action.","Assess","Start from real usage to build a realistic roadmap."],
               ["Assess","Map every use, shadow AI included.","AI assessment","You know your usage. Without rules, everyone still does it their own way.","Govern","An AI committee, a usage policy, your use cases classified under the AI Act."],
@@ -881,6 +881,11 @@ export default function OctopusLineConseil() {
             </div>
           )}
           </>);})()}
+          <div className="marches-chaine" style={{display:"flex",flexWrap:"wrap",gap:"10px",marginTop:"1.4rem"}}>
+            {(lang==="fr"?[["Semaines 1 à 4","voir vos usages"],["Jusqu'à 90 jours","encadrer et protéger"],["Ensuite","produire et mesurer les gains"],["À chaque étape","des preuves pour NIS2, l'AI Act et l'assureur"]]:[["Weeks 1 to 4","see your usage"],["Within 90 days","govern and protect"],["Then","deliver and measure the gains"],["At every step","evidence for NIS2, the AI Act and your insurer"]]).map(([w,t])=>(
+              <div key={w} style={{border:"1px solid rgba(111,211,189,0.5)",borderRadius:"999px",padding:"8px 16px",fontSize:"0.85rem",color:"rgba(255,255,255,0.8)"}}><strong style={{color:"#6fd3bd"}}>{w}</strong> · {t}</div>
+            ))}
+          </div>
           <div style={{display:"flex",justifyContent:"flex-end",marginTop:"0.8rem"}}>
             <div style={{color:"rgba(255,255,255,0.3)",fontSize:"0.72rem"}}>{lang==="fr"?"Inspiré du « Responsibility Process » de Christopher Avery.":"Inspired by Christopher Avery's Responsibility Process."}</div>
           </div>
